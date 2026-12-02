@@ -122,3 +122,36 @@ test('administrators can update their name from the profile form', function () {
         ->and($admin->fresh()->email)->toBe($originalEmail)
         ->and($admin->fresh()->hasVerifiedEmail())->toBeTrue();
 });
+
+test('the integrated dashboard renders the authenticated identity and functional account navigation', function () {
+    $admin = User::factory()->create(['name' => 'Test <Administrator>']);
+    $admin->forceFill(['is_admin' => true])->save();
+
+    $this->actingAs($admin)->get(route('backend.dashboard'))
+        ->assertOk()
+        ->assertSee('Welcome, Test <Administrator>.')
+        ->assertDontSee('Test <Administrator>', false)
+        ->assertSee('aria-current="page"', false)
+        ->assertSee('href="'.route('profile.edit').'"', false)
+        ->assertSee('href="'.route('frontend.home').'"', false)
+        ->assertSee('method="POST" action="'.route('logout').'"', false)
+        ->assertSee('name="_token"', false)
+        ->assertSee(asset('assets/backend/css/bootstrap.min.css'))
+        ->assertSee(asset('assets/backend/js/admin.js'))
+        ->assertDontSee('Total Revenue')
+        ->assertDontSee('admin_panel_html');
+
+    $this->get(route('profile.edit'))->assertOk();
+    $this->post(route('logout'))->assertRedirect('/');
+    $this->get(route('backend.dashboard'))->assertRedirect(route('login'));
+});
+
+test('the public login renders the company identity and no registration link', function () {
+    $this->get(route('login'))->assertOk()
+        ->assertSee('Asouda Negar Trading Company')
+        ->assertSee(asset('assets/backend/images/asouda-negar-logo.png'))
+        ->assertSee('method="POST" action="'.route('login').'"', false)
+        ->assertSee(route('password.request'))
+        ->assertDontSee('href="'.url('/register').'"', false)
+        ->assertDontSee('bootstrap.min.css');
+});

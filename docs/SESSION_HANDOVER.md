@@ -35,3 +35,23 @@ The authorized integration work is blocked before authenticated database verific
 Final review included staged candidates and new, previously untracked application and test files. No unresolved critical issue was found in the reviewed application code. Existing SQLite test evidence is 52 passed, 215 assertions, 0 failed, 0 errors and 0 skipped. Vite was previously successful. No application code changed during closure.
 
 The owner approved the existing XAMPP database and configuration for development and isolated SQLite for automated checks. MariaDB integration is deferred to pre-release and has not been verified. Phase 02 implementation acceptance and Phase 03 development readiness are GO. Production readiness remains NO-GO. Verify the Apache public root and localhost path protection before browser testing. Database network exposure, real email delivery, canonical URL and production configuration remain open. Development migration execution awaits separate owner approval. Phase 03 has not started.
+
+## Phase 03 source integration
+
+Replaced the minimal dashboard with the approved Arefin-derived Blade layout. The active navigation exposes Dashboard, Profile, the public site and CSRF-protected logout, with responsive and keyboard-ready interaction. The shared Breeze guest layout applies the brand across login, forgotten/reset password, verification and confirmation. No route, Gate, auth controller, dependency or raw template was changed.
+
+Full isolated Pest: 54 passed, 0 failed, 0 errors, 0 skipped, 239 assertions, 2.310 s. Vite 8.4.0: success in 536 ms. PHP and JavaScript syntax checks and git diff --check passed. Static asset checks verified the selected local files. No browser or live HTTP checks were performed. The inspected Apache configuration did not contain asoudanegar.test and showed localhost rooted at C:/xampp/htdocs. Browser work remains pending at 1440, 1024, 768 and 360 pixels, including sidebar and account interactions, authentication screens, asset requests, console and horizontal overflow.
+
+The effective development schema and migration status remain unverified. The Phase 02 migration was not applied to development, and no live database, real administrator or real email was used. Confirm the development target and obtain approval before php artisan migrate. MariaDB integration is deferred to pre-release. Listener scope, real mail and production configuration remain operational gates.
+
+Phase 03 source implementation acceptance: GO. Browser acceptance remains pending. Phase 04 readiness: NO-GO until the outstanding Phase 03 browser acceptance is resolved or explicitly deferred by the owner. No Phase 03 commit or Phase 04 implementation.
+
+## Phase 03 final verification — 2026-12-02
+
+Phase 03 is accepted for local development. Headless Chrome verified the integrated dashboard and Breeze login, forgotten password, reset, email verification and password confirmation at 1440, 1024, 768 and 360 pixels. The guarded PHP dev server used 127.0.0.1:8001 because the requested port 8000 answered from a separate listener. The fixture used a temporary SQLite database outside the project and a synthetic administrator verified via the native signed email verification route. No real mail or real administrator was created. Tested profile navigation, POST logout, guest redirect, menu controls, mobile focus transfer and return, focus visibility and no horizontal overflow, failed requests or console errors in the final run. Fixed mobile sidebar transition/focus timing, reinforced visible navigation focus and added a light backing to the official logo for contrast.
+
+Final isolated Pest: 54 passed, 0 failed, 0 errors, 0 skipped, 239 assertions, 2.459 s. Vite 8.4.0: success in 634 ms. PHP and JavaScript syntax checks and Git whitespace checks passed.
+
+Development configuration is mysql at 127.0.0.1:3306 with database asoudanegar, and connection is available. Read-only migration status reports that the migration table does not exist. The users table and the other seven expected initial tables are absent. The four up methods create the Laravel tables or add is_admin. No development migration or account creation was performed. Owner confirmation of the intended schema and its backup requirements, plus approval of php artisan migrate, are still required. If a real admin is needed after migration, the owner may run php artisan admin:create locally and use the existing verification workflow.
+
+Phase 04 local development readiness: GO after explicit Phase 04 approval. Release readiness remains NO-GO pending Apache public-root and legacy path protection, MariaDB integration and network review, real email delivery and production configuration. No Phase 04 work or system configuration changes.

@@ -1,30 +1,23 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ in_array(strtok(app()->getLocale(), '_-'), ['fa', 'ps', 'ar'], true) ? 'rtl' : 'ltr' }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-
-        <title>{{ config('app.name', 'Laravel') }}</title>
-
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
+        <title>{{ $title ?? __('Account') }} | {{ __('Asouda Negar Trading Company') }}</title>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
-            </div>
-
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+    <body class="min-h-screen bg-slate-100 font-sans text-slate-900 antialiased">
+        <main class="flex min-h-screen items-center justify-center px-4 py-8">
+            <div class="w-full max-w-md rounded-xl border border-slate-200 border-t-4 border-t-[#b78526] bg-white px-6 py-8 shadow-sm sm:px-8">
+                <header class="mb-6 text-center">
+                    <a href="{{ route('frontend.home') }}" class="inline-block rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#023064]">
+                        <img src="{{ asset('assets/backend/images/asouda-negar-logo.png') }}" width="1718" height="1704" class="mx-auto h-auto w-20" alt="{{ __('Asouda Negar Trading Company') }}">
+                    </a>
+                    <h1 class="mt-4 text-2xl font-semibold text-[#023064]">{{ $title ?? __('Account') }}</h1>
+                </header>
                 {{ $slot }}
             </div>
-        </div>
+        </main>
     </body>
 </html>

@@ -35,3 +35,16 @@ Read docs/REPOSITORY_BASELINE.md before work. Raw template exact path: resources
 |---|---|---|---|---|
 | Administrator profile | profile.update, profile.destroy | ProfileUpdateRequest rejects changed administrator email. ProfileController rejects administrator deletion with 403 before password validation. | profile/edit.blade.php hides deletion; profile/partials/update-profile-information-form.blade.php disables administrator email input. | Feature/Backend/AdminAccessTest covers verified and unverified requests, forged changes, and permitted name updates. |
 | Ordinary profile | profile.update, profile.destroy | Existing email validation and verification revocation, password confirmation for deletion, and cookie/session invalidation. | Existing Breeze profile controls. | Feature/ProfileTest includes replay of a remember-me cookie after deletion. |
+
+## Phase 03 admin presentation
+
+| Module | Routes | Views and assets | Coverage |
+|---|---|---|---|
+| Admin dashboard | backend.dashboard | backend/layouts/app, backend/partials, backend/dashboard/index, backend/components/dashboard-card; local Bootstrap, Arefin CSS and application CSS/JS | AdminAccessTest covers protected rendering, escaped identity, current navigation, profile access, CSRF form and logout |
+| Account presentation | login, password.request, password.reset, verification.notice, password.confirm | Existing Breeze auth forms and guest layout; official logo; existing Vite/Tailwind | Existing auth tests and branded login regression with no registration link |
+
+The protected backend route and Breeze profile restrictions remain in place. Future destinations are documented in ADMIN_TEMPLATE_MAP.md.
+
+## Phase 03 final acceptance
+
+The backend presentation and branded Breeze account pages passed the isolated Chrome viewport matrix. Final automated evidence: 54 Pest tests and 239 assertions with no failures, errors or skips. Phase 04 local development is ready for owner approval. See SESSION_HANDOVER.md for the remaining release gates.
