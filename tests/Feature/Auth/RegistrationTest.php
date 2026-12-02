@@ -1,19 +1,18 @@
 <?php
 
-test('registration screen can be rendered', function () {
-    $response = $this->get('/register');
-
-    $response->assertStatus(200);
+test('public registration page is unavailable', function () {
+    $this->get('/register')->assertNotFound();
 });
 
-test('new users can register', function () {
-    $response = $this->post('/register', [
-        'name' => 'Test User',
-        'email' => 'test@example.com',
-        'password' => 'password',
-        'password_confirmation' => 'password',
-    ]);
+test('a forged registration request cannot create an account', function () {
+    $this->post('/register', [
+        'name' => 'Unexpected Account',
+        'email' => 'forged@example.test',
+        'password' => 'test-only-password',
+        'password_confirmation' => 'test-only-password',
+        'is_admin' => true,
+    ])->assertNotFound();
 
-    $this->assertAuthenticated();
-    $response->assertRedirect(route('dashboard', absolute: false));
+    $this->assertDatabaseMissing('users', ['email' => 'forged@example.test']);
+    $this->assertGuest();
 });

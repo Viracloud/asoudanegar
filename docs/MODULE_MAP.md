@@ -20,3 +20,18 @@ Read docs/REPOSITORY_BASELINE.md before work. Raw template exact path: resources
 | Admin dashboard | /admin, backend.dashboard proposed | Backend/DashboardController proposed | None | Administrator field proposed for Phase 02 | Administrator gate proposed | None | backend/layouts, partials, dashboard proposed | Arefin Admin reference only | Future guest, ordinary-user and admin coverage | Planned |
 | Public CMS | frontend.* and backend.* proposed | Feature controllers proposed | Feature Form Requests proposed | Settings, Media, menus, slides, About, activities, services, categories and products, quality, pages, inquiries, homepage sections and localized SEO | Resource policies proposed | frontend/home and frontend/pages proposed | backend module views proposed | Frontend and admin assets planned | Future feature and isolated database integration tests | Planned |
 
+
+## Phase 02 implementation
+
+| Module | Routes | Controllers and requests | Data and authorization | Views | Tests | Status |
+|---|---|---|---|---|---|---|
+| Admin access | backend.dashboard, dashboard | Backend/DashboardController, compatibility closure in routes/web.php | User, users.is_admin, access-admin Gate, auth/can/verified middleware | backend/dashboard/index.blade.php | Feature/Backend/AdminAccessTest, Feature/Frontend/DashboardRedirectTest | Implemented and verified in SQLite |
+| Provisioning | Local Artisan admin:create | app/Console/Commands/CreateAdmin.php | Explicit administrator assignment, unique email, hashed password, initially unverified | None | Feature/Backend/CreateAdminCommandTest | Implemented and tested with isolated fixtures |
+| Public and Breeze access | frontend.home, existing account routes, registration removed | routes/frontend.php, routes/auth.php, existing auth controllers and ProfileController | MustVerifyEmail, signed URLs, throttle, administrator self-deletion and email-change restrictions | welcome and existing Breeze views | Feature/Auth/RegistrationTest and EmailVerificationTest, existing account regressions | Implemented and verified in SQLite |
+
+## Phase 02-B account lifecycle
+
+| Module | Routes | Enforcement | Interface | Regression coverage |
+|---|---|---|---|---|
+| Administrator profile | profile.update, profile.destroy | ProfileUpdateRequest rejects changed administrator email. ProfileController rejects administrator deletion with 403 before password validation. | profile/edit.blade.php hides deletion; profile/partials/update-profile-information-form.blade.php disables administrator email input. | Feature/Backend/AdminAccessTest covers verified and unverified requests, forged changes, and permitted name updates. |
+| Ordinary profile | profile.update, profile.destroy | Existing email validation and verification revocation, password confirmation for deletion, and cookie/session invalidation. | Existing Breeze profile controls. | Feature/ProfileTest includes replay of a remember-me cookie after deletion. |

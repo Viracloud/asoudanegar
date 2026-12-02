@@ -18,7 +18,11 @@ class ProfileUpdateRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => [
+            'email' => $this->user()->is_admin ? [
+                'sometimes',
+                'string',
+                Rule::in([$this->user()->email]),
+            ] : [
                 'required',
                 'string',
                 'lowercase',

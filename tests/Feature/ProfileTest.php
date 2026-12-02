@@ -83,3 +83,22 @@ test('correct password must be provided to delete account', function () {
 
     $this->assertNotNull($user->fresh());
 });
+
+test('a remember-me cookie cannot restore an ordinary account after deletion', function () {
+    $user = User::factory()->create();
+    $cookieName = auth('web')->getRecallerName();
+    $recaller = implode('|', [$user->getKey(), $user->getRememberToken(), $user->getAuthPassword()]);
+
+    $this->withCookie($cookieName, $recaller)->get('/profile')->assertOk();
+    $this->delete('/profile', ['password' => 'password'])
+        ->assertRedirect('/')
+        ->assertCookieExpired($cookieName);
+
+    $this->assertGuest();
+    $this->assertModelMissing($user);
+
+    app('auth')->forgetGuards();
+    $this->withCookie($cookieName, $recaller)->get('/profile')->assertRedirect(route('login'));
+    $this->assertGuest();
+    $this->assertModelMissing($user);
+});

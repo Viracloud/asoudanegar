@@ -100,3 +100,18 @@ Use InnoDB for transactional MySQL/MariaDB tables and utf8mb4. Use utf8mb4_unico
 
 Integration runs require prior approval, an explicit testing-only connection, and least-privilege credentials scoped to the dedicated schema. Fail closed if configuration is missing, cached configuration conflicts, a URL overrides the connection, or the endpoint/schema differs from the approved target. Check the actual server identity, DATABASE(), permissions, and isolation before any migration or test. Use generated test fixtures. Never fall back to development or production. Provisioning, credentials, migrations and the first integration run remain pending.
 
+
+## Phase 02 authorization and lifecycle
+
+The existing web guard is used throughout. routes/web.php includes frontend.php and backend.php once each. The backend group includes auth, can:access-admin, and verified. The Breeze dashboard route remains a compatibility redirect. User implements MustVerifyEmail and casts is_admin to boolean, with no mass assignment for administrator status. Public registration is disabled. The local admin:create command creates an unverified account after validation, hidden password input, and confirmation.
+
+
+## Phase 02-B administrator account lifecycle
+
+Breeze rejects all administrator self-deletion requests with HTTP 403, regardless of verification status or the number of administrators. The profile hides the administrator delete form. Since the endpoint cannot delete an administrator account, the previous administrator-row locking strategy has been removed. Ordinary account deletion retains password confirmation, current-device logout, session invalidation and CSRF token regeneration. Current-device logout avoids re-saving the deleted model through remember-token rotation.
+
+Administrators may update their name. The administrator email is displayed disabled, and server-side validation rejects any different email before saving profile attributes. Ordinary email changes continue to revoke verification. Password changes and reset retain the Breeze flow. Any future administrator email change or removal requires a separately approved workflow.
+
+## Approved database strategy for development and release
+
+Use the existing XAMPP MySQL/MariaDB server for local development with the current Laravel database configuration. The automated development regression remains isolated SQLite in-memory. A separate MariaDB testing schema is not required during development. Dedicated MariaDB integration verification is deferred until before final production release and has not passed. Never run automated destructive tests against the development schema. Keep the engine compatibility and isolation requirements above for the eventual release verification.
