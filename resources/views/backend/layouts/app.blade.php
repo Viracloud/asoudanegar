@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ in_array(strtok(app()->getLocale(), '_-'), ['fa', 'ps', 'ar'], true) ? 'rtl' : 'ltr' }}">
+<html lang="{{ config('locales.supported')[app()->getLocale()]['lang'] }}" dir="{{ config('locales.supported')[app()->getLocale()]['dir'] }}">
 <head>
     @include('backend.partials.head')
 </head>
 <body>
-    <a class="visually-hidden-focusable backend-skip" href="#main-content">{{ __('Skip to content') }}</a>
+    <a class="visually-hidden-focusable backend-skip" href="#main-content">{{ __('backend.skip_content') }}</a>
     <div class="admin-wrapper">
         @include('backend.partials.sidebar.index')
         <div class="sidebar-overlay" data-sidebar-overlay hidden></div>

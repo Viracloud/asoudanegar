@@ -1,9 +1,6 @@
 <?php
 
 use App\Models\User;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 
 test('guests must sign in before accessing the admin endpoint', function () {
     $this->get('/admin')->assertRedirect(route('login'));
@@ -19,7 +16,7 @@ test('verified administrators can access the admin endpoint', function () {
     $admin = User::factory()->create();
     $admin->forceFill(['is_admin' => true])->save();
 
-    $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('Administration');
+    $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('مدیریت');
 });
 
 test('unverified administrators must verify before accessing the admin endpoint', function () {
@@ -47,30 +44,6 @@ test('users cannot mass assign administrator status or forge it through profile 
     $this->get('/admin')->assertForbidden();
 });
 
-test('the new migration keeps pre-existing users ordinary and the column defaults to false', function () {
-    $connection = config('database.default');
-    config(['database.connections.admin_migration_test' => [
-        'driver' => 'sqlite',
-        'database' => ':memory:',
-    ]]);
-
-    try {
-        DB::setDefaultConnection('admin_migration_test');
-        Schema::create('users', function (Blueprint $table): void {
-            $table->id();
-        });
-        DB::table('users')->insert(['id' => 1]);
-        $migration = require database_path('migrations/2026_12_02_000000_add_is_admin_to_users_table.php');
-        $migration->up();
-        DB::table('users')->insert(['id' => 2]);
-
-        expect(DB::table('users')->orderBy('id')->pluck('is_admin')->all())->toBe([0, 0]);
-    } finally {
-        DB::setDefaultConnection($connection);
-        DB::purge('admin_migration_test');
-    }
-});
-
 test('administrators cannot delete their account through a direct profile request', function (bool $verified) {
     $factory = User::factory();
     $admin = ($verified ? $factory : $factory->unverified())->create();
@@ -81,7 +54,8 @@ test('administrators cannot delete their account through a direct profile reques
 
     $this->actingAs($admin)->get(route('profile.edit'))
         ->assertOk()
-        ->assertDontSee('Delete Account');
+        ->assertDontSee('حذف حساب')
+        ->assertDontSee('name="_method" value="DELETE"', false);
 
     $this->deleteJson(route('profile.destroy'), ['password' => 'password'])
         ->assertForbidden();
@@ -129,11 +103,11 @@ test('the integrated dashboard renders the authenticated identity and functional
 
     $this->actingAs($admin)->get(route('backend.dashboard'))
         ->assertOk()
-        ->assertSee('Welcome, Test <Administrator>.')
+        ->assertSee('Test <Administrator>، خوش آمدید.')
         ->assertDontSee('Test <Administrator>', false)
         ->assertSee('aria-current="page"', false)
         ->assertSee('href="'.route('profile.edit').'"', false)
-        ->assertSee('href="'.route('frontend.home').'"', false)
+        ->assertSee('href="'.route('frontend.home', ['locale' => 'fa']).'"', false)
         ->assertSee('method="POST" action="'.route('logout').'"', false)
         ->assertSee('name="_token"', false)
         ->assertSee(asset('assets/backend/css/bootstrap.min.css'))
@@ -148,7 +122,7 @@ test('the integrated dashboard renders the authenticated identity and functional
 
 test('the public login renders the company identity and no registration link', function () {
     $this->get(route('login'))->assertOk()
-        ->assertSee('Asouda Negar Trading Company')
+        ->assertSee('شرکت تجارتی آسوده نگار')
         ->assertSee(asset('assets/backend/images/asouda-negar-logo.png'))
         ->assertSee('method="POST" action="'.route('login').'"', false)
         ->assertSee(route('password.request'))

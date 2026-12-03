@@ -1,5 +1,17 @@
 # Project architecture and naming contract
 
+## Phase 04 localization
+
+`config/locales.php` defines Dari (`fa`, `fa-AF`, RTL), Pashto (`ps`, `ps-AF`, RTL), and English (`en`, `en`, LTR). Dari is the default. `SetLocale` runs after session initialization in the web stack. The allowlisted URL segment determines public language. Nonlocalized web routes use the allowlisted `backend_locale` session value or the default. `POST /admin/language` uses the existing authenticated and verified administrator group and web CSRF controls. Its Form Request validates the locale and its handler redirects to the named admin dashboard.
+
+`frontend.root` redirects `/` to `/fa`. Generate localized URLs with `route('frontend.home', ['locale' => $locale])`. The homepage emits its canonical link and reciprocal alternates. For future detail pages, pass the switcher a server-selected named route and per-locale parameters for published equivalents. A locale without a published equivalent links to its homepage. SEO alternates include only equivalent published pages.
+
+Native Laravel catalogs live in `lang/{fa,ps,en}/`. The groups are `common`, `frontend`, `backend`, `profile`, `auth`, `validation`, and `passwords`. Keep corresponding keys and placeholders consistent. Document language and direction use the central metadata. Arefin uses logical properties in its scoped admin CSS alongside the existing Bootstrap base. Breeze retains its separate Tailwind bundle.
+
+Use explicit language columns such as `title_fa`, `description_ps`, and `slug_en`. Resolve a known field and allowlisted locale to its column in the owning module. Resolve slugs under the public published scope and use per-language unique indexes where slugs identify content. Keep images, relationships, status, order, and publication timestamps shared. Omit absent optional fields.
+
+Use Dari, Pashto, and English form tabs and an area for shared fields. Show errors on their corresponding language tab and report translation completeness. Drafts may omit translations. Validate all required translations before changing publication status. Phase 04 adds no CMS schema or publication endpoint.
+
 ## Principles
 Keep installed Laravel, Breeze, existing asset stack and owner-supplied admin template. No Filament, reinstall, new package or authentication change without approval. Use conventional Laravel MVC with feature-oriented views; avoid empty scaffolding, generic repositories, duplicated models and unnecessary abstractions. Inspect actual Laravel version before registering routes or middleware. Existing Breeze auth views/components/routes remain where installed unless owner approves a tested migration. All new public and admin business views belong to frontend and backend respectively. Backend views are presentation, not PHP business logic.
 
@@ -94,9 +106,9 @@ Preserve Laravel and Breeze. Use separate frontend and backend routes, controlle
 
 ### Database strategy
 
-Use MySQL for development and production, SQLite in-memory for fast Pest tests, and a dedicated isolated MySQL schema for integration tests. The proposed names are asoudanegar and asoudanegar_testing. XAMPP supplies a MariaDB 10.11.16 binary. Confirm the actual development endpoint and production server versions. If development uses MariaDB and production uses MySQL, validate both independently and keep migrations, Eloquent relationships, indexes and queries within their common supported behavior.
+Use MySQL/MariaDB exclusively for development, testing, and production. Local development uses `asoudanegar` on XAMPP MariaDB 10.11.16 at `127.0.0.1:3306`. Use `asoudanegar_testing` for Pest and synthetic browser fixtures after owner-approved provisioning. Production compatibility verification remains a pre-release requirement. If production uses MySQL, validate its engine-specific behavior independently.
 
-Use InnoDB for transactional MySQL/MariaDB tables and utf8mb4. Use utf8mb4_unicode_ci as the initial shared collation candidate, subject to verifying support and sorting, matching, and localized slug uniqueness with Dari, Pashto, and English fixtures. Use explicit compatible foreign key types, named constraints where useful, and verify uniqueness, index definitions, transaction rollback, multilingual round trips, publication filtering, and data integrity. Cover engine-specific collation, ordering, and SQL behavior in the integration suite rather than relying on SQLite parity.
+Use InnoDB, utf8mb4, and utf8mb4_unicode_ci. Verify ordering, matching, localized slug uniqueness, index definitions, foreign keys, transaction rollback, multilingual round trips, publication filtering, and data integrity on the supported engines.
 
 Integration runs require prior approval, an explicit testing-only connection, and least-privilege credentials scoped to the dedicated schema. Fail closed if configuration is missing, cached configuration conflicts, a URL overrides the connection, or the endpoint/schema differs from the approved target. Check the actual server identity, DATABASE(), permissions, and isolation before any migration or test. Use generated test fixtures. Never fall back to development or production. Provisioning, credentials, migrations and the first integration run remain pending.
 
@@ -114,4 +126,23 @@ Administrators may update their name. The administrator email is displayed disab
 
 ## Approved database strategy for development and release
 
-Use the existing XAMPP MySQL/MariaDB server for local development with the current Laravel database configuration. The automated development regression remains isolated SQLite in-memory. A separate MariaDB testing schema is not required during development. Dedicated MariaDB integration verification is deferred until before final production release and has not passed. Never run automated destructive tests against the development schema. Keep the engine compatibility and isolation requirements above for the eventual release verification.
+### Local MariaDB test profile
+
+Owner approval is required before creating the dedicated schema or account. The proposed account is `asoudanegar_test@127.0.0.1` with schema-level SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, ALTER, INDEX, REFERENCES and CREATE TEMPORARY TABLES. Escape the underscore in the MariaDB grant scope as `asoudanegar\_testing` so it matches the literal schema name. Grant no roles, global privileges, or GRANT OPTION. Confirm the schema is disposable and reserved for this suite before enabling it.
+
+Provide `TEST_DB_PASSWORD` locally and run `php vendor/bin/pest --do-not-cache-result` serially. The provisioned Windows account's password is stored in a user-scoped DPAPI file outside the repository. The same Windows user can load it into the current process without displaying it:
+
+```powershell
+$phaseVault = Join-Path $env:LOCALAPPDATA 'AsoudaNegar\phase04-testing.dpapi'
+$phaseSecret = ConvertTo-SecureString ([IO.File]::ReadAllText($phaseVault))
+$env:TEST_DB_PASSWORD = [System.Net.NetworkCredential]::new('', $phaseSecret).Password
+try {
+    php vendor/bin/pest --do-not-cache-result
+} finally {
+    Remove-Item Env:TEST_DB_PASSWORD -ErrorAction SilentlyContinue
+}
+```
+
+`tests/TestCase.php` explicitly selects `.env.testing` if needed on another provisioned machine and rejects cached configuration. `tests/Support/MariaDbTestDatabase.php` replaces the connection list before provider boot with one fixed local MariaDB connection. It verifies the live database, account, server, schema collation, and restricted grants before Laravel runs refresh or transaction hooks. Missing configuration or mismatched identity stops database operations. Cache, session and mail use array drivers in Pest, with synchronous queue execution.
+
+Feature tests refresh only the dedicated schema and roll back per-test transactions. The administrator migration regression uses a connection-local temporary table in the nontransactional integration suite, since MariaDB DDL can implicitly commit. Use the same verified dedicated schema for synthetic browser fixtures after provisioning, with an isolated loopback server and no real email. Run browser and Pest work sequentially.

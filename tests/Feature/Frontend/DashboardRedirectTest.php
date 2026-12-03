@@ -5,8 +5,10 @@ use Illuminate\Support\Facades\URL;
 
 test('dashboard redirects ordinary users to the public home regardless of verification', function () {
     $user = User::factory()->unverified()->create();
-    $this->actingAs($user)->get(route('dashboard'))->assertRedirect(route('frontend.home'));
-    $this->get(route('frontend.home'))->assertOk();
+    $home = route('frontend.home', ['locale' => 'fa']);
+
+    $this->actingAs($user)->get(route('dashboard'))->assertRedirect($home);
+    $this->get($home)->assertOk();
 });
 
 test('dashboard redirects a verified administrator to the protected dashboard', function () {

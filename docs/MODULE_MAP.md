@@ -1,5 +1,17 @@
 # Module map
 
+## Phase 04 localization
+
+| Surface | Entry point | Implementation |
+|---|---|---|
+| Locale resolution | Web middleware | `config/locales.php`, `bootstrap/app.php`, `app/Http/Middleware/SetLocale.php` |
+| Homepage | `frontend.root`, `frontend.home` | `routes/frontend.php`, `resources/views/frontend/home/index.blade.php`, `resources/views/components/frontend/language-switcher.blade.php` |
+| Admin preference | `backend.locale.update` | `routes/backend.php`, `app/Http/Controllers/Backend/LocaleController.php`, `app/Http/Requests/Backend/UpdateLocaleRequest.php`, `resources/views/backend/partials/header/language-switcher.blade.php` |
+| Operational UI | Existing Arefin and Breeze routes | `lang/{fa,ps,en}/`, backend layouts and navigation, Breeze auth and profile views, `public/assets/backend/css/admin.css` |
+| Verification | Dedicated MariaDB and loopback browser | `phpunit.xml`, `tests/TestCase.php`, `tests/Support/MariaDbTestDatabase.php`, `tests/Feature/Frontend/LocalizationTest.php`, `tests/Integration/AdministratorMigrationTest.php` |
+
+Phase 04 verification passed on the dedicated local MariaDB schema with 69 Pest tests and 868 assertions. Chrome verified 57 page views in three languages and four widths. See SESSION_HANDOVER.md for build, middleware, and fixture results.
+
 Populate from inspected repository, not assumptions.
 
 | Module | Routes | Controllers | Requests | Models/tables/migrations | Policies | Frontend views | Backend views | Assets | Tests | Status |

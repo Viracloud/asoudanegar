@@ -11,7 +11,7 @@ Route::get('/dashboard', function (Request $request) {
     $user = $request->user();
 
     if ($user->cannot('access-admin')) {
-        return redirect()->route('frontend.home');
+        return redirect()->route('frontend.home', ['locale' => config('locales.default')]);
     }
 
     return redirect()->route($user->hasVerifiedEmail() ? 'backend.dashboard' : 'verification.notice');

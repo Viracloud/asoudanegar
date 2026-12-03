@@ -4,7 +4,7 @@ Source: resources(1).zip. Static inspection only; no application code executed a
 - Laravel v13.44.1; Breeze v2.4.2; Boost v2.10.4; Pest v5.3.7; PHPUnit 13.4.7 (composer.lock). PHP >=8.4.1 required by locked PHPUnit; actual CLI and Apache PHP unknown. Do not reinstall or upgrade dependencies automatically.
 - package.json declares Vite ^8, Tailwind ^3, Alpine ^3 and Tailwind Vite plugin ^4; inspect actual build compatibility rather than changing dependencies.
 - routes/web.php has welcome, dashboard (auth + verified), profile routes and auth.php include. auth.php has public registration GET/POST. User model does not implement MustVerifyEmail and has no administrator field. bootstrap/app.php middleware configuration is empty.
-- phpunit.xml specifies testing, SQLite :memory:, array cache/session/mail and sync queue. Verify effective configuration and no external side effects before running tests. Existing tests include registration, verification, password reset, profile and authentication.
+- The uploaded snapshot used SQLite :memory: with array cache/session/mail and sync queues. Phase 04 superseded that database setup with the dedicated MariaDB test profile in PROJECT_ARCHITECTURE.md.
 - Raw template: resources/views/admin-panel/admin_panel_html/. Ten HTML pages; see ADMIN_TEMPLATE_MAP.md for actual direct asset references.
 - Uploaded archive includes sensitive paths; do not read .env, database contents, logs, or nested .git. Do not distribute the uploaded archive in this kit.
 
@@ -23,7 +23,7 @@ git status --short
 php artisan --version
 php artisan route:list --except-vendor
 ```
-Before tests, inspect phpunit.xml, tests/Pest.php, tests/TestCase.php and effective testing configuration without exposing secrets. Confirm SQLite in-memory and no production services. Then `php artisan test`. After approval and dependency inspection, `npm run build` (writes build artifacts). Verify Apache PHP separately locally. Record exact exit codes, counts and blockers. Never bypass platform requirements.
+For current test commands, see the dedicated MariaDB profile in PROJECT_ARCHITECTURE.md. Use the guarded Pest entry point and verify the test account and schema before running migrations. Build with `npm.cmd run build`. Verify Apache PHP separately and record exit codes, counts and blockers.
 
 ## Security decision gate
 Propose minimal administrator authorization (e.g. is_admin boolean default false, not mass assignable; explicit gate and protected route group). Obtain approval before migration or auth edits. Decide whether to disable both public registration endpoints, how to provision first admin without hardcoded credentials, and whether email verification is required. Preserve login/logout/reset and dashboard route compatibility. Test guest, ordinary user, admin, privilege escalation and registration policy. If registration is intentionally disabled, update affected tests explicitly, not by deleting them. No CMS routes until authorization is proven.
@@ -108,6 +108,6 @@ The independent SQLite regression passed 52 of 52 tests, 0 failed, 0 errors, 0 s
 
 ## Phase 02 closure — simplified database strategy
 
-The owner accepted the existing XAMPP database and current Laravel configuration for development. The earlier proposal to require a dedicated MariaDB schema during Phase 02 is superseded. SQLite remains the isolated regression database. MariaDB integration verification is deferred to the pre-release stage and was not run.
+At Phase 02 closure, the owner accepted the existing XAMPP database for development and continued using isolated SQLite for that phase's regression tests. Phase 04 subsequently introduced the dedicated local MariaDB suite. Production engine verification remains a pre-release requirement.
 
 The only new migration is database/migrations/2026_12_02_000000_add_is_admin_to_users_table.php. It adds a non-null boolean with a false default. Status on development and the effective schema name remain unverified because the protected environment was not read and no database connection was opened. After the owner confirms the actual local database and approves writes, check php artisan migrate:status and apply pending migrations with php artisan migrate. Review every pending entry before applying it. No development migration was run.

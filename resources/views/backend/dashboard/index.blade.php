@@ -1,24 +1,24 @@
 @extends('backend.layouts.app')
 
-@section('title', __('Dashboard'))
+@section('title', __('backend.dashboard'))
 
 @section('content')
     <div class="page-heading">
-        <h1>{{ __('Dashboard') }}</h1>
-        <p>{{ __('Welcome, :name.', ['name' => auth()->user()->name]) }}</p>
+        <h1>{{ __('backend.dashboard') }}</h1>
+        <p>{{ __('backend.welcome', ['name' => auth()->user()->name]) }}</p>
     </div>
 
     <div class="row g-3">
         <div class="col-12 col-xl-7">
-            @component('backend.components.dashboard-card', ['heading' => __('Website management')])
-                <p class="mb-3">{{ __('Content management is not available yet. You can open the public website from here.') }}</p>
-                <a class="btn-primary-custom" href="{{ route('frontend.home') }}">{{ __('View website') }}</a>
+            @component('backend.components.dashboard-card', ['heading' => __('backend.website_management')])
+                <p class="mb-3">{{ __('backend.content_pending') }}</p>
+                <a class="btn-primary-custom" href="{{ route('frontend.home', ['locale' => app()->getLocale()]) }}">{{ __('backend.view_website') }}</a>
             @endcomponent
         </div>
         <div class="col-12 col-xl-5">
-            @component('backend.components.dashboard-card', ['heading' => __('Your account')])
-                <p class="mb-3">{{ __('Manage your profile name and password.') }}</p>
-                <a class="btn btn-outline-secondary" href="{{ route('profile.edit') }}">{{ __('Open profile') }}</a>
+            @component('backend.components.dashboard-card', ['heading' => __('backend.your_account')])
+                <p class="mb-3">{{ __('backend.manage_account') }}</p>
+                <a class="btn btn-outline-secondary" href="{{ route('profile.edit') }}">{{ __('backend.open_profile') }}</a>
             @endcomponent
         </div>
     </div>

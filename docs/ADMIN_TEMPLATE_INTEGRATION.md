@@ -32,6 +32,6 @@ From the project root, use the loopback development server after development mig
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Open http://127.0.0.1:8000. If port 8000 is already in use, select an available loopback port and keep the fixture URL and signed redirects consistent. For verification without live data or mail, use an independent temporary project copy, SQLite file and synthetic administrator. Confirm the public root and SQLite configuration before serving requests. Use Laravel's signed verification endpoint in that fixture. The successful Phase 03 browser checks used just such a guarded PHP server on port 8001.
+Open http://127.0.0.1:8000. If port 8000 is already in use, select an available loopback port and keep the fixture URL and signed redirects consistent. Current fixture verification uses the dedicated MariaDB schema, the same connection safety guard as Pest, and an isolated loopback server with synthetic records and array mail. Use Laravel's signed verification endpoint, then stop the fixture server and remove only its synthetic records. The historical Phase 03 browser checks used a temporary SQLite fixture and a guarded server on port 8001.
 
 This loopback workflow supersedes the earlier Apache prerequisite for isolated local visual verification. It does not address Apache exposure. Apache's public document root, legacy localhost paths and unrelated XAMPP hosts still require verification before release.

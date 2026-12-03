@@ -1,4 +1,13 @@
 # Release checklist
+
+## Phase 04 localization acceptance
+
+- [x] Verify the effective development schema and existing migrations through read-only checks.
+- [x] Verify localized assertions, administrator middleware, and actual CSRF rejection.
+- [x] Provision the approved local MariaDB schema and test account. Verify identity, grants, collation, and isolation before refresh.
+- [x] Run the complete isolated MariaDB Pest suite, Vite build, PHP and JavaScript syntax checks, and Git whitespace check.
+- [x] Verify all three languages at 1440, 1024, 768 and 360 pixels on isolated loopback HTTP. Check sidebar controls, script glyphs, overflow, asset requests, console errors, and authentication persistence.
+- [ ] Obtain separate approval before starting Phase 05. Verify the production database configuration and compatibility before release.
 - [ ] Existing Breeze preserved; admin authorization verified.
 - [ ] Owner dashboard integrated; no duplicate layout.
 - [ ] All public business fields mapped to CMS.
@@ -28,4 +37,4 @@ Read docs/REPOSITORY_BASELINE.md before work. Raw template exact path: resources
 
 ## Phase 02 closure release gates
 
-MariaDB integration verification is deferred until before final production release. Keep the existing XAMPP connection for development and SQLite in-memory for automated development regression. Before browser testing, verify the Apache public root and block non-public paths through localhost/asoudanegar. The database listener, real email delivery, canonical application URL and production configuration remain open.
+Use the existing XAMPP connection for development and an owner-approved dedicated MariaDB schema for automated tests and synthetic browser fixtures. Production engine compatibility is a pre-release gate. Before Apache browser testing, verify the Apache public root and block non-public paths through localhost/asoudanegar. The database listener, real email delivery, canonical application URL and production configuration remain open.

@@ -171,3 +171,42 @@
         transition: none;
     }
 }
+body {
+    text-align: start;
+}
+
+.backend-language {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+}
+
+.backend-language select {
+    min-block-size: 2.5rem;
+    max-inline-size: 6rem;
+    padding-inline: .25rem;
+    border: 1px solid var(--gray-300);
+    border-radius: .375rem;
+    background: white;
+    color: var(--primary-900);
+    font: inherit;
+}
+
+.backend-language .topbar-btn {
+    inline-size: auto;
+    min-block-size: 2.5rem;
+    padding-inline: .4rem;
+}
+
+@media (max-width: 575px) {
+    .topbar,
+    .backend-topbar-group {
+        flex-wrap: wrap;
+    }
+
+    .topbar {
+        block-size: auto;
+        padding: .5rem .75rem;
+        gap: .5rem;
+    }
+}
