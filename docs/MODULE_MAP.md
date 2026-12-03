@@ -5,7 +5,7 @@
 | Surface | Entry point | Implementation |
 |---|---|---|
 | Locale resolution | Web middleware | `config/locales.php`, `bootstrap/app.php`, `app/Http/Middleware/SetLocale.php` |
-| Homepage | `frontend.root`, `frontend.home` | `routes/frontend.php`, `resources/views/frontend/home/index.blade.php`, `resources/views/components/frontend/language-switcher.blade.php` |
+| Homepage | `frontend.root`, `frontend.home` | `routes/frontend.php`, `resources/views/frontend/home/index.blade.php`, `resources/views/frontend/components/language-selector.blade.php` |
 | Admin preference | `backend.locale.update` | `routes/backend.php`, `app/Http/Controllers/Backend/LocaleController.php`, `app/Http/Requests/Backend/UpdateLocaleRequest.php`, `resources/views/backend/partials/header/language-switcher.blade.php` |
 | Operational UI | Existing Arefin and Breeze routes | `lang/{fa,ps,en}/`, backend layouts and navigation, Breeze auth and profile views, `public/assets/backend/css/admin.css` |
 | Verification | Dedicated MariaDB and loopback browser | `phpunit.xml`, `tests/TestCase.php`, `tests/Support/MariaDbTestDatabase.php`, `tests/Feature/Frontend/LocalizationTest.php`, `tests/Integration/AdministratorMigrationTest.php` |
@@ -67,6 +67,14 @@ The backend presentation and branded Breeze account pages passed the isolated Ch
 |---|---|---|---|---|
 | General Settings | `backend.settings.edit`, `backend.settings.update` | `Backend/SettingController`, `Backend/UpdateSettingRequest` | `Setting` and `settings`, fixed key 1, restrictive logo and favicon references, existing verified admin gate | `backend/settings/edit`, shared multilingual fields and media picker, `public/assets/backend/{css,js}/cms.*`, `SettingsAndMediaTest` |
 | Media Library | `backend.media.index`, `store`, `edit`, `update`, `preview`, `destroy` | `Backend/MediaController`, `Backend/SaveMediaRequest`, `MediaService` | `Media` and `media`, private Laravel Storage disk, existing verified admin gate and `MediaPolicy` | `backend/media`, `backend/components/media-picker`, `lang/{fa,ps,en}/cms.php`, `SettingsAndMediaTest` |
-| Public branding | `frontend.home`, `frontend.branding.image` | `Frontend/HomeController`, `Frontend/BrandImageController` | `Setting::current()`, selected logo and favicon | `frontend/home/index`, `frontend/partials/settings-footer`, `SettingsAndMediaTest`, `LocalizationTest` |
+| Public branding | `frontend.home`, `frontend.branding.image` | `Frontend/HomeController`, `Frontend/BrandImageController` | `Setting::current()`, selected logo and favicon | `frontend/home/index`, `frontend/partials/footer/index`, `SettingsAndMediaTest`, `LocalizationTest` |
 
 The additive Phase 05 migrations are `2026_12_03_000000_create_media_table` and `2026_12_03_000001_create_settings_table`.
+
+## Phase 06 public design foundation
+
+| Module | Routes and controllers | Views and assets | Data, verification, and status |
+|---|---|---|---|
+| Public layout and homepage | `frontend.root`, `frontend.home`, `Frontend/HomeController` | `frontend/layouts/app`, `frontend/partials/{header,footer,seo}`, `frontend/home/index`, `resources/css/frontend/site.css` | Existing localized settings and locale configuration. `DesignFoundationTest` and `LocalizationTest`. Implemented and verified. |
+| Frontend components | Used by the public layout and homepage | `frontend/components` contains container, button, responsive-image, section-heading, information-card, language-selector, form-field, and empty-state | Registered under `x-site::`. Homepage, locale, and validation markup covered. |
+| Public brand media | `frontend.branding.image`, `Frontend/BrandImageController` | `frontend/partials/header/index`, `frontend/partials/seo/meta`, `public/assets/frontend/images` | Existing settings relations and private media delivery. `DesignFoundationTest` and `SettingsAndMediaTest`. No schema changes. |

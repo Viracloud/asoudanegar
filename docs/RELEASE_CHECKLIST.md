@@ -45,5 +45,13 @@ Use the existing XAMPP connection for development and an owner-approved dedicate
 - [x] Verify localized settings, the public header and footer, protected library access, raster upload validation, and referenced media deletion protection.
 - [x] Pass complete guarded MariaDB Pest, Vite, PHP and JavaScript syntax, and Git whitespace checks.
 - [x] Check Settings, Media Library, image editing, and public branding in Dari, Pashto, and English at 360, 768, 1024, and 1440 pixels on isolated loopback HTTP.
-- [ ] Obtain separate owner approval for Phase 06.
+- [x] Obtain separate owner approval for Phase 06.
 - [ ] Verify production GD format support, PHP upload limits, the private media disk location, and backup and restore of both the database and media files before deployment.
+
+## Phase 06 frontend design foundation acceptance
+
+- [x] Verify the public Blade shell, allowlisted visual presets, settings-backed media and metadata, and guest access.
+- [x] Pass the guarded MariaDB suite, Vite build, PHP and JavaScript syntax checks, and Git whitespace check.
+- [x] Verify the public homepage in Chrome at 360, 768, 1024, and 1440px in Dari, Pashto, and English. Check direction, glyphs, horizontal overflow, keyboard focus, reduced motion, contrast, local assets, and console errors.
+- [x] Save representative browser evidence and record local font and photo licenses.
+- [ ] Obtain owner acceptance and separate approval for Phase 07.

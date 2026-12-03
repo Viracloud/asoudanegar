@@ -1,11 +1,13 @@
 <?php
 
 return [
-    'get_started' => 'Let\'s get started',
-    'intro' => 'We suggest starting with the following resources.',
-    'read' => 'Read the',
-    'docs' => 'Documentation',
-    'videos' => 'Watch video tutorials at',
-    'deploy' => 'Deploy now',
-    'changelog' => 'View changelog',
+    'skip_to_content' => 'Skip to main content',
+    'sector' => 'Pharmaceuticals and international trade',
+    'activities' => 'Business activities',
+    'contact' => 'Contact',
+    'manufacturing' => 'Pharmaceutical manufacturing',
+    'import' => 'Pharmaceutical import',
+    'export' => 'Pharmaceutical export',
+    'photo_alt' => 'Two lab workers examine samples with a microscope and test tubes.',
+    'photo_caption' => 'Industry stock photograph',
 ];
