@@ -1,6 +1,9 @@
 @extends('frontend.layouts.app')
 
 @section('content')
+    @if ($slides)
+        @include('frontend.home.sections.hero.index')
+    @else
     <section class="home-intro" aria-labelledby="intro-title">
         <x-site::container class="home-intro__inner">
             <div class="home-intro__copy">
@@ -33,6 +36,7 @@
             </figure>
         </x-site::container>
     </section>
+    @endif
     <section class="home-activities" id="activities" aria-labelledby="activities-title">
         <x-site::container>
             <x-site::section-heading :title="__('frontend.activities')" id="activities-title" />

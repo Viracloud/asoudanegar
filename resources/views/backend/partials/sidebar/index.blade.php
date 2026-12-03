@@ -12,11 +12,12 @@
             @if (request()->routeIs('backend.dashboard')) aria-current="page" @endif>
             {{ __('backend.dashboard') }}
         </a>
-        @foreach (['settings.edit' => 'settings', 'media.index' => 'media', 'menus.index' => 'menus'] as $destination => $module)
+        @foreach (['settings.edit' => 'cms.settings', 'media.index' => 'cms.media', 'menus.index' => 'navigation.menus', 'slides.index' => 'hero.title'] as $destination => $label)
+            @php($module = str($destination)->before('.'))
             <a href="{{ route('backend.'.$destination) }}"
                 @class(['nav-link', 'active' => request()->routeIs('backend.'.$module.'.*')])
                 @if (request()->routeIs('backend.'.$module.'.*')) aria-current="page" @endif>
-                {{ $module === 'menus' ? __('navigation.menus') : __('cms.'.$module) }}
+                {{ __($label) }}
             </a>
         @endforeach
         <a href="{{ route('profile.edit') }}" class="nav-link">{{ __('common.profile') }}</a>

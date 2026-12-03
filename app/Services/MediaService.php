@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\HeroSlide;
 use App\Models\Media;
 use App\Models\Setting;
 use Illuminate\Http\UploadedFile;
@@ -95,6 +96,9 @@ class MediaService
             $locked = Media::query()->lockForUpdate()->findOrFail($media->id);
             if (Setting::query()->where('logo_id', $locked->id)->orWhere('favicon_id', $locked->id)->exists()) {
                 throw ValidationException::withMessages(['media' => __('cms.referenced_image')]);
+            }
+            if (HeroSlide::query()->referencesImage($locked->id)->exists()) {
+                throw ValidationException::withMessages(['media' => __('hero.referenced_image')]);
             }
 
             $locked->forceFill(['deletion_started_at' => $locked->deletion_started_at ?? now()])->save();

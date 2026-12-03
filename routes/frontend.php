@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Frontend\BrandImageController;
+use App\Http\Controllers\Frontend\HeroImageController;
 use App\Http\Controllers\Frontend\HomeController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,4 +12,5 @@ Route::prefix('{locale}')->where(['locale' => implode('|', array_keys(config('lo
     ->group(function () {
         Route::get('/', HomeController::class)->name('home');
         Route::get('/branding/{kind}', BrandImageController::class)->whereIn('kind', ['logo', 'favicon'])->name('branding.image');
+        Route::get('/hero/images/{media}', HeroImageController::class)->whereNumber('media')->name('hero.image');
     });

@@ -45,6 +45,19 @@
     object-fit: contain;
 }
 
+.cms-picker-preview--desktop, .cms-picker-preview--mobile {
+    width: min(100%, 20rem);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #f2f4f8;
+}
+
+.cms-picker-preview--mobile {
+    width: min(100%, 8rem);
+    aspect-ratio: 4 / 5;
+}
+
 .cms-thumbnail {
     aspect-ratio: 16 / 9;
     object-fit: contain;

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Backend\DashboardController;
+use App\Http\Controllers\Backend\HeroSlideController;
 use App\Http\Controllers\Backend\LocaleController;
 use App\Http\Controllers\Backend\MediaController;
 use App\Http\Controllers\Backend\MenuController;
@@ -17,6 +18,9 @@ Route::prefix('admin')->name('backend.')->middleware(['auth', 'can:access-admin'
 
     Route::resource('menus', MenuController::class)->except('show');
     Route::resource('menus.items', MenuItemController::class)->except(['index', 'show'])->scoped(['item' => 'id']);
+
+    Route::put('/slides/playback', [HeroSlideController::class, 'playback'])->name('slides.playback');
+    Route::resource('slides', HeroSlideController::class)->except('show');
 
     Route::get('/media/{media}/preview', [MediaController::class, 'preview'])->name('media.preview');
     Route::resource('media', MediaController::class)->parameters(['media' => 'media'])->only(['index', 'store', 'edit', 'update', 'destroy']);

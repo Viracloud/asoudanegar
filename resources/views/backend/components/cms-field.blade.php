@@ -11,7 +11,7 @@
             @isset($lang) lang="{{ $lang }}" dir="{{ $dir }}" @endisset
             @if (in_array($type ?? '', ['url', 'email', 'tel', 'number'])) dir="ltr" @endif
             @isset($limit) maxlength="{{ $limit }}" @endisset
-            @if (($type ?? '') === 'number') min="0" max="100" required @endif
+            @if (($type ?? '') === 'number') min="{{ $minimum ?? 0 }}" max="{{ $maximum ?? 100 }}" required @endif
             @class(['form-control', 'is-invalid' => $errors->has($field)])>
     @endif
     @error($field)<div class="invalid-feedback">{{ $message }}</div>@enderror

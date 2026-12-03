@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'home' => 'Home',
     'skip_to_content' => 'Skip to main content',
     'sector' => 'Pharmaceuticals and international trade',
     'activities' => 'Business activities',

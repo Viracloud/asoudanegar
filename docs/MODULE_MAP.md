@@ -88,3 +88,14 @@ The additive Phase 05 migrations are `2026_12_03_000000_create_media_table` and 
 | Public header | `frontend.home`, `Frontend/HomeController`, `PublicNavigation` | Resolved, ordered active items and localized fallback, settings-backed branding and contact | `frontend/partials/header`, `resources/js/frontend/navigation.js`, `resources/css/frontend/site.css`, `NavigationTest`, loopback Chrome |
 
 Additive migrations: `2026_12_03_000002_create_menus_table` and `2026_12_03_000003_create_menu_items_table`.
+
+## Phase 08 hero and slider
+
+| Module | Routes and controllers | Data and authorization | Interface and verification |
+|---|---|---|---|
+| Slides | `backend.slides.*`, `Backend/HeroSlideController`, `Backend/SaveHeroSlideRequest` | `HeroSlide`, `hero_slides`, `HeroSlidePolicy`, existing verified administrator group, transactional `HeroSlideEditor` | `backend/slides/{index,edit}`, shared multilingual form fields and media picker, `lang/{fa,ps,en}/hero.php`, `HeroSlideTest`, `HeroPublicationTest` |
+| Playback | `backend.slides.playback`, `Backend/UpdateHeroPlaybackRequest` | `settings.hero_autoplay` and `settings.hero_interval`, existing verified administrator group | `backend/slides/index`, `HeroSlideTest` |
+| Public hero | `frontend.home`, `Frontend/HomeController`, `PublicHero` | Only published slides, sorted by display order and then ID, localized CTA resolution through `PublicNavigation` | `frontend/home/sections/hero`, responsive image component, frontend hero JavaScript and CSS, `HeroSlideTest` and loopback Chrome |
+| Hero media | `frontend.hero.image`, `Frontend/HeroImageController`, `MediaService` | A published hero reference authorizes delivery. Both image references restrict deletion, including on drafts. Branding routes retain their independent reference checks. | Private media disk, existing admin preview endpoint, `HeroSlideTest` |
+
+Additive migrations: `2026_12_03_000004_create_hero_slides_table` and `2026_12_03_000005_add_hero_playback_to_settings_table`.

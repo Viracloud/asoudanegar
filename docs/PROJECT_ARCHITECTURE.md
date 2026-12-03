@@ -147,6 +147,16 @@ try {
 
 Feature tests refresh only the dedicated schema and roll back per-test transactions. The administrator migration regression uses a connection-local temporary table in the nontransactional integration suite, since MariaDB DDL can implicitly commit. Use the same verified dedicated schema for synthetic browser fixtures after provisioning, with an isolated loopback server and no real email. Run browser and Pest work sequentially.
 
+## Hero publication and delivery
+
+`hero_slides` uses explicit Dari, Pashto, and English columns. Drafts can be incomplete. Publishing requires headline, subtitle, description, and a primary CTA in each language, plus a desktop media file. Adding a secondary CTA requires all its labels and a safe destination. Choose an existing public route, a rendered homepage anchor, or an HTTP(S) URL accepted by `PublicNavigation`. Display order uses ascending `sort_order` with the record ID as a stable tie-breaker.
+
+A null `publication_slot` marks a draft. The unique slot and database check limit publication to slots 1 through 3. The editor locks selected media in ID order, followed by the existing settings singleton, then allocates the slot and writes the slide in one transaction. Each media foreign key restricts deletion. The media deletion service checks both slide references before marking a file for removal.
+
+Images are served from the private media disk through a localized endpoint that checks for a published hero reference on every request. Public delivery retains the shared media response headers. A missing desktop file removes that slide from the homepage presentation. A missing mobile file falls back to the desktop image. The existing settings-backed introduction remains available when there are no displayable slides.
+
+The first image uses an eager responsive picture with high fetch priority. Later slides hold their pictures in inert templates until first shown. Images reuse media focal points. Overlay values are bounded to 60–90 percent and alignment uses start, center, or end. The slider uses the normal frontend bundle setup without another dependency. Autoplay defaults to off with a seven-second interval, configurable from five to twenty seconds. Manual interaction pauses rotation until explicitly resumed, and reduced-motion preferences disable rotation and slide animation.
+
 ## Phase 05 settings and media
 
 `Setting::current()` reads the singleton and eager loads the selected brand images. The settings migration seeds primary key 1 and enforces that key with a database check constraint. Localized values use explicit `_fa`, `_ps`, and `_en` columns. Administrators can omit optional values and supply all three translations when entering a localized field. Public pages receive settings from their controller. The current implementation reads from the database on each request.
