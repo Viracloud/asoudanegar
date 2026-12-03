@@ -5,7 +5,7 @@ description: Refactor selected Laravel code without behavior changes.
 # refactor
 Read AGENTS.md and project scope.
 
-Inspect code and tests; propose minimal changes. Wait for GO. Extract meaningful shared logic only, use types where compatible, preserve routes, signatures, CMS behavior and translations. Run baseline and regression tests; show before/after diff summary. No unrelated edits.
+Inspect the relevant code and tests. Within the approved scope, make the smallest refactor that preserves routes, signatures, CMS behavior and translations. Extract meaningful shared logic and use compatible types. Run the relevant baseline and regression checks and report the verified outcome. Follow the approval boundaries in AGENTS.md.
 Update docs/SESSION_HANDOVER.md with verified results if implementation was approved.
 
 Follow docs/PROJECT_ARCHITECTURE.md; update docs/MODULE_MAP.md for approved changes. Preserve existing Breeze and owner dashboard.

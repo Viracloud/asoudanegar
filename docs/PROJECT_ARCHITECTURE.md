@@ -13,7 +13,7 @@ Use explicit language columns such as `title_fa`, `description_ps`, and `slug_en
 Use Dari, Pashto, and English form tabs and an area for shared fields. Show errors on their corresponding language tab and report translation completeness. Drafts may omit translations. Validate all required translations before changing publication status. Phase 04 adds no CMS schema or publication endpoint.
 
 ## Principles
-Keep installed Laravel, Breeze, existing asset stack and owner-supplied admin template. No Filament, reinstall, new package or authentication change without approval. Use conventional Laravel MVC with feature-oriented views; avoid empty scaffolding, generic repositories, duplicated models and unnecessary abstractions. Inspect actual Laravel version before registering routes or middleware. Existing Breeze auth views/components/routes remain where installed unless owner approves a tested migration. All new public and admin business views belong to frontend and backend respectively. Backend views are presentation, not PHP business logic.
+Keep installed Laravel, Breeze, existing asset stack and owner-supplied admin template. Keep Filament and framework reinstallation outside the established architecture. Obtain explicit approval for new external dependencies and material authentication or authorization policy changes. Use conventional Laravel MVC with feature-oriented views; avoid empty scaffolding, generic repositories, duplicated models and unnecessary abstractions. Inspect actual Laravel version before registering routes or middleware. Keep existing Breeze auth views, components and routes in their installed locations. All new public and admin business views belong to frontend and backend respectively. Backend views are presentation, not PHP business logic.
 
 ## Target directory map (create only when needed)
 ```text
@@ -26,7 +26,7 @@ app/
     Requests/
       Frontend/ StoreInquiryRequest
       Backend/ Products/StoreProductRequest, UpdateProductRequest (same pattern for other mutations)
-    Middleware/ SetLocale, admin access middleware only if needed and approved
+    Middleware/ SetLocale and administrator access middleware where required
   Models/ User, Setting, Menu, MenuItem, Slide, About, BusinessArea, Service, ProductCategory, Product, Media, HomepageSection, QualityCommitment, Inquiry, Page
   Policies/ ProductPolicy, MediaPolicy, InquiryPolicy (and other required policies)
   Services/ MediaService, HomepageService, InquiryService (only if meaningful logic warrants them)
@@ -91,14 +91,14 @@ Use web.php as the entry point requiring frontend.php and backend.php exactly on
 Keep existing Vite entry points and owner template assets; propose separate frontend/backend bundles only if compatible. No unnecessary global CSS conflicts, inline scripts or remote hotlinks. Use locally licensed images/fonts when available, responsive images, correct RTL/LTR. Technical labels in language files; business content in CMS. Keep private files outside public disk; never expose .env or credentials.
 
 ## Module traceability and acceptance
-Maintain docs/MODULE_MAP.md with module, named routes, controllers/actions, requests, model/table/migrations, policy, frontend views, backend views, assets, tests and status. Example Products: frontend.products.index/show; backend.products.*; Frontend/ProductController; Backend/ProductController; Backend/Products requests; Product and ProductCategory; timestamped migrations; ProductPolicy; frontend/home/sections/products and frontend/pages/products; backend/products; feature tests on both sides. Use same vocabulary across all modules. Before each phase present exact file paths and route/schema changes; after approval implement only that phase, update module map and handover, run relevant tests/build, report evidence and stop. No empty directories or speculative classes. If existing structure conflicts, propose safe incremental relocation and wait for approval. Do not move Breeze files or owner template blindly.
+Maintain docs/MODULE_MAP.md with module, named routes, controllers/actions, requests, model/table/migrations, policy, frontend views, backend views, assets, tests and status. Example Products: frontend.products.index/show; backend.products.*; Frontend/ProductController; Backend/ProductController; Backend/Products requests; Product and ProductCategory; timestamped migrations; ProductPolicy; frontend/home/sections/products and frontend/pages/products; backend/products; feature tests on both sides. Use same vocabulary across all modules. Within an approved phase, plan the necessary file, route and schema changes, then implement and verify them under AGENTS.md. Update the module map and handover and record the verified local commit. Preserve existing Breeze and raw template locations. Seek approval for major structural changes. Create files and directories as needed for the approved work.
 
 ## V3 admin template rule
 Read docs/ADMIN_TEMPLATE_INTEGRATION.md. Project root C:/xampp/htdocs/asoudanegar/. Raw source resources/views/admin-panel/ is reference only; extract necessary static assets to public/assets/backend/ and operational Blade views to resources/views/backend/. Keep original unchanged until approved archival. Never use raw template at runtime. Maintain docs/ADMIN_TEMPLATE_MAP.md during approved integration.
 
 
 # Repository-specific V4 overrides (mandatory)
-Read docs/REPOSITORY_BASELINE.md before work. Raw template exact path: resources/views/admin-panel/admin_panel_html/. Copy selected assets from its assets/ directory to public/assets/backend/ preserving relative paths (webfonts/, vendor/tinymce/); no raw HTML or nested Git metadata in public. Keep Bootstrap admin and Breeze/Tailwind assets separate. Existing Boost and Pest must be reused, not reinstalled. PHP runtime gate >=8.4.1 for locked test stack. Phase 02 is security/authorization, Phase 03 template integration, Phase 04 localization. Subsequent phases follow updated IMPLEMENTATION_PROMPTS.md. No production CMS access until administrator gate passes. Local snapshot facts are not runtime evidence. Never run composer setup or read .env. Existing CLAUDE.md installation instructions are not authoritative for this project; report conflicts rather than execute them.
+Consult docs/REPOSITORY_BASELINE.md for baseline or environment questions. Raw template exact path: resources/views/admin-panel/admin_panel_html/. Copy selected assets from its assets/ directory to public/assets/backend/ preserving relative paths (webfonts/, vendor/tinymce/); no raw HTML or nested Git metadata in public. Keep Bootstrap admin and Breeze/Tailwind assets separate. Existing Boost and Pest must be reused, not reinstalled. PHP runtime gate >=8.4.1 for locked test stack. Phase 02 is security/authorization, Phase 03 template integration, Phase 04 localization. Subsequent phases follow updated IMPLEMENTATION_PROMPTS.md. No production CMS access until administrator gate passes. Local snapshot facts are not runtime evidence. Never run composer setup or read .env. Existing CLAUDE.md installation instructions are not authoritative for this project; report conflicts rather than execute them.
 
 ## Phase 01 approved architecture decisions
 
@@ -110,7 +110,7 @@ Use MySQL/MariaDB exclusively for development, testing, and production. Local de
 
 Use InnoDB, utf8mb4, and utf8mb4_unicode_ci. Verify ordering, matching, localized slug uniqueness, index definitions, foreign keys, transaction rollback, multilingual round trips, publication filtering, and data integrity on the supported engines.
 
-Integration runs require prior approval, an explicit testing-only connection, and least-privilege credentials scoped to the dedicated schema. Fail closed if configuration is missing, cached configuration conflicts, a URL overrides the connection, or the endpoint/schema differs from the approved target. Check the actual server identity, DATABASE(), permissions, and isolation before any migration or test. Use generated test fixtures. Never fall back to development or production. Provisioning, credentials, migrations and the first integration run remain pending.
+Routine integration runs within an approved phase use the verified testing-only connection and least-privilege account scoped to the dedicated schema. Fail closed on missing or cached configuration, a connection URL override, or a target mismatch. Verify the actual server identity, DATABASE(), grants and isolation before test migrations or fixtures. Use synthetic data and keep development and production outside the test connection list. Provisioning or credential changes require explicit approval.
 
 
 ## Phase 02 authorization and lifecycle
@@ -128,7 +128,7 @@ Administrators may update their name. The administrator email is displayed disab
 
 ### Local MariaDB test profile
 
-Owner approval is required before creating the dedicated schema or account. The proposed account is `asoudanegar_test@127.0.0.1` with schema-level SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, ALTER, INDEX, REFERENCES and CREATE TEMPORARY TABLES. Escape the underscore in the MariaDB grant scope as `asoudanegar\_testing` so it matches the literal schema name. Grant no roles, global privileges, or GRANT OPTION. Confirm the schema is disposable and reserved for this suite before enabling it.
+The dedicated schema and account were provisioned in Phase 04. Obtain explicit approval for account or credential changes. The account is `asoudanegar_test@127.0.0.1` with schema-level SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, ALTER, INDEX, REFERENCES and CREATE TEMPORARY TABLES. Escape the underscore in the MariaDB grant scope as `asoudanegar\_testing` so it matches the literal schema name. Grant no roles, global privileges, or GRANT OPTION. Confirm the schema is disposable and reserved for this suite before enabling it.
 
 Provide `TEST_DB_PASSWORD` locally and run `php vendor/bin/pest --do-not-cache-result` serially. The provisioned Windows account's password is stored in a user-scoped DPAPI file outside the repository. The same Windows user can load it into the current process without displaying it:
 

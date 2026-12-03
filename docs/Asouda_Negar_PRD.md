@@ -24,7 +24,7 @@ Existing Laravel/Breeze, Blade, existing CSS/JS build, MySQL/MariaDB if configur
 ## User stories
 Visitor: switch language, understand activities vs services, browse products, submit inquiry. Admin: edit and publish each module, upload media, reorder sections, manage menus and contact details, view inquiries. Owner: deploy safely, restore backup, hand over documentation.
 ## Acceptance
-All required sections render from CMS; draft content absent from public routes; changes reflected after publish; authorized staff only; valid inquiries persisted before success; no broken images, overflow, inaccessible controls or fabricated claims; tests and build recorded; deployment/restore documented. No unresolved critical/high security findings. Optional features require approval.
+All required sections render from CMS; draft content absent from public routes; changes reflected after publish; authorized staff only; valid inquiries persisted before success; no broken images, overflow, inaccessible controls or fabricated claims; tests and build recorded; deployment/restore documented. No unresolved critical/high security findings. Include optional features only when they are within the approved phase scope.
 
 Architecture and naming must follow docs/PROJECT_ARCHITECTURE.md.
 

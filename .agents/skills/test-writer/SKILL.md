@@ -5,7 +5,7 @@ description: Design comprehensive regression tests for Laravel CMS modules.
 # test-writer
 Read AGENTS.md and project scope.
 
-Inspect feature and existing tests. Map happy paths, boundaries, failure modes, authorization, translation, publishing, uploads, cache and inquiry handling as applicable. Propose test paths and cases; wait for GO. Use existing framework, isolated DB, factories and fakes. Run targeted suite and report exact results and gaps.
+Inspect the feature and its existing tests. Cover success, boundaries, failure modes, authorization, translation, publishing, uploads, cache and inquiry handling as applicable. Within the approved scope, use the existing framework, guarded MariaDB profile, factories and fakes. Run the targeted suite and report exact results and gaps.
 Update docs/SESSION_HANDOVER.md with verified results if implementation was approved.
 
 Follow docs/PROJECT_ARCHITECTURE.md; update docs/MODULE_MAP.md for approved changes. Preserve existing Breeze and owner dashboard.

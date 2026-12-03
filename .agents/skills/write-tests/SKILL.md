@@ -5,7 +5,7 @@ description: Plan and write focused tests for a specified CMS feature.
 # write-tests
 Read AGENTS.md and project scope.
 
-Inspect installed PHPUnit/Pest conventions and isolated DB config. Propose file path and cases; wait for GO. Cover success, invalid input, guest/non-admin denial, draft exclusion, localization and edge cases as relevant. Use factories and Storage/Mail fakes where supported. Run targeted tests; never delete failing tests.
+Inspect the relevant PHPUnit/Pest conventions and guarded MariaDB profile. Add focused coverage within the approved phase for success, invalid input, guest and non-admin denial, draft exclusion, localization and relevant edge cases. Use factories and Storage/Mail fakes where supported. Run targeted tests and preserve existing assertions.
 Update docs/SESSION_HANDOVER.md with verified results if implementation was approved.
 
 Follow docs/PROJECT_ARCHITECTURE.md; update docs/MODULE_MAP.md for approved changes. Preserve existing Breeze and owner dashboard.

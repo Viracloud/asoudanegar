@@ -1,11 +1,11 @@
 ---
 name: generate-crud
-description: Generate a scoped Laravel CMS CRUD module after owner approval.
+description: Implement Laravel CMS CRUD within an approved Asouda Negar phase.
 ---
 # generate-crud
 Read AGENTS.md and project scope.
 
-Inspect existing models/schema/layout. Propose migration, model/relations, controller, Store/Update Form Requests, policy, named routes, admin views, public integration and tests. Wait for GO. Reuse existing dashboard and Breeze; localized fields, order/status, media and published-only query as applicable. Run isolated tests and build; report diff.
+Inspect the relevant schema, models and layout. Within the approved phase, implement the migration, relationships, controller, Form Requests, policy, named routes, admin views, public integration and tests as needed. Reuse the existing dashboard and Breeze. Follow the localized field, publication, order and media conventions. Use the guarded MariaDB testing profile, verify the build, and apply the approval boundaries in AGENTS.md.
 Update docs/SESSION_HANDOVER.md with verified results if implementation was approved.
 
 Follow docs/PROJECT_ARCHITECTURE.md; update docs/MODULE_MAP.md for approved changes. Preserve existing Breeze and owner dashboard.

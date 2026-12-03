@@ -9,7 +9,7 @@ Source: resources(1).zip. Static inspection only; no application code executed a
 - Uploaded archive includes sensitive paths; do not read .env, database contents, logs, or nested .git. Do not distribute the uploaded archive in this kit.
 
 ## Local baseline commands (PowerShell)
-Run from C:/xampp/htdocs/asoudanegar. Inspect results; stop on failure. No composer setup, install, update, key generation, migration or destructive command.
+Run these inspection commands from C:/xampp/htdocs/asoudanegar when their results are relevant. Diagnose ordinary command failures and report any unresolved blockers. Use AGENTS.md for implementation, migration and approval rules.
 ```powershell
 Get-Command php, composer, node, npm
 php -v
@@ -25,8 +25,8 @@ php artisan route:list --except-vendor
 ```
 For current test commands, see the dedicated MariaDB profile in PROJECT_ARCHITECTURE.md. Use the guarded Pest entry point and verify the test account and schema before running migrations. Build with `npm.cmd run build`. Verify Apache PHP separately and record exit codes, counts and blockers.
 
-## Security decision gate
-Propose minimal administrator authorization (e.g. is_admin boolean default false, not mass assignable; explicit gate and protected route group). Obtain approval before migration or auth edits. Decide whether to disable both public registration endpoints, how to provision first admin without hardcoded credentials, and whether email verification is required. Preserve login/logout/reset and dashboard route compatibility. Test guest, ordinary user, admin, privilege escalation and registration policy. If registration is intentionally disabled, update affected tests explicitly, not by deleting them. No CMS routes until authorization is proven.
+## Administrator security
+Preserve the administrator gate, protected route group, non-mass-assignable is_admin flag, disabled public registration, email verification and Breeze route compatibility. Verify guest, ordinary user, administrator, privilege escalation and registration behavior for relevant changes. Obtain explicit approval for material policy changes or credential provisioning. Use the database workflow in AGENTS.md for migrations.
 
 ## Phase 01 local verification — 2026-12-02
 
@@ -37,11 +37,11 @@ Propose minimal administrator authorization (e.g. is_admin boolean default false
 
 ## Database baseline
 
-MySQL is the target for development and production. The XAMPP executable reported MariaDB Server 10.11.16 for Win64 using `C:/xampp/mysql/bin/mysqld.exe --no-defaults --version`. This proves the installed binary identity. The live server, effective Laravel development database name and production engine/version were not verified. The process inventory query was denied. No authenticated database connection was attempted. The permitted configuration declares mysql and mariadb connections with utf8mb4, utf8mb4_unicode_ci and a null engine override. The example uses an illustrative database name. Proposed names are asoudanegar and asoudanegar_testing; confirm both before connection changes. Verify the live endpoint via an independently approved read-only check of VERSION() and DATABASE() before selecting the compatibility target. See PROJECT_ARCHITECTURE.md for the integration safety gate.
+The uploaded baseline identified the XAMPP MariaDB 10.11.16 binary before any authenticated connection was attempted. Phase 04 subsequently verified the live server and dedicated development and test schemas. Use the current MySQL/MariaDB workflow in AGENTS.md and PROJECT_ARCHITECTURE.md. Production compatibility requires its own verification.
 
 ## Git readiness
 
-Git reported no repository at the workspace. The existing .gitignore covers the named dotenv variants, logs, common caches, vendor, node_modules and Vite output. Before initializing, approve additions for .env.* with !.env.example, local credentials/key and certificate patterns as applicable, bootstrap/cache generated PHP, private storage and runtime storage content while retaining tracked directory markers, SQLite/database files and dumps/backups, and nested .git metadata. Review the raw template as a distinct source inventory. Keep the required reference available locally while excluding demo pages, unused assets, and nested repositories from the future index. Preserve licenses for assets intentionally tracked. After separate approval, initialize a local repository, check ignore rules with git check-ignore, inspect a dry-run stage list and scan it for secrets, archives, runtime data and embedded repositories before staging. Remotes and publishing require separate authorization.
+The uploaded snapshot predated local Git initialization. The working repository now uses local commits after successful phase verification. Check the final diff and exclude credentials, private files, dumps, generated output and embedded repositories. Preserve licenses for tracked assets. Obtain explicit approval for remotes and pushes.
 
 ## Proposed Apache configuration
 
@@ -92,7 +92,7 @@ Pest passed 52 of 52 tests, 0 failed, 0 errors, 0 skipped, 215 assertions, 2.397
 1. With separate owner approval for the target and read-only inspection, use the identified local endpoint to confirm live VERSION(), intended host and port, and InnoDB support. The installed MariaDB 10.11.16 executable is baseline evidence, not a live version check. Confirm that the intended listener and firewall scope are suitable.
 2. With explicit provisioning approval, an authorized operator creates the unused dedicated schema asoudanegar_testing with utf8mb4 and a supported collation, and creates a separate account restricted to the intended local client host. Use the owner's approved local credential mechanism outside the conversation and repository. Grant only the schema-scoped DDL and DML needed by Laravel migrations and fixtures, including CREATE, ALTER, DROP, INDEX, SELECT, INSERT, UPDATE and DELETE as needed. Grant no global, development, production or grant-option privileges. Record schema ownership and disposal authorization separately.
 3. Before any test writes, inspect the effective isolated Laravel connection without printing credentials. Require the intended driver and endpoint, exact database, no DB URL override, no cached configuration, isolated mail/cache/session/queue, and no fallback. Run read-only VERSION(), DATABASE(), CURRENT_USER() and SHOW GRANTS against that connection, and confirm the account cannot modify development or production based on its effective grants. Abort on any mismatch.
-4. With explicit approval to run migrations and fixture writes in that disposable schema, create a fixture on the baseline users schema, apply the administrator migration, and verify existing rows and newly inserted users default to non-admin. In the isolated harness, verify the access matrix, both administrator profile restrictions, provisioning with an unverified synthetic user and hashed password, unique-email rejection at database level, and ordinary account deletion and cookie replay. Use the intended server collation for duplicate email checks. Approve a reset strategy separately before any destructive cleanup. The previous concurrent administrator-delete check is superseded because the endpoint forbids all administrator deletions.
+4. In the verified disposable schema, use the approved phase's guarded suite to check that the administrator migration defaults existing and new users to non-admin. Verify the access matrix, both administrator profile restrictions, synthetic provisioning with a hashed password and unverified account, unique-email rejection, ordinary account deletion and cookie replay. Use the intended server collation for duplicate email checks. Obtain explicit approval for destructive cleanup outside the normal guarded refresh. Administrator self-deletion remains forbidden.
 
 ### Local browser and email prerequisites
 
