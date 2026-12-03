@@ -4,7 +4,11 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>{{ __('common.brand') }}</title>
+        <title>{{ $settings->localized('seo_title') ?? $companyName }}</title>
+        @if ($description = $settings->localized('seo_description') ?? $settings->localized('description'))
+            <meta name="description" content="{{ $description }}">
+        @endif
+        <link rel="icon" href="{{ $settings->favicon ? route('frontend.branding.image', ['locale' => app()->getLocale(), 'kind' => 'favicon']) : asset('assets/backend/images/asouda-negar-logo.png') }}">
 
         <link rel="canonical" href="{{ route('frontend.home', ['locale' => app()->getLocale()]) }}">
         @foreach (config('locales.supported') as $code => $language)
@@ -23,6 +27,12 @@
     </head>
     <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
         <header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
+            <a class="mb-4 flex items-center gap-3 font-semibold break-words" href="{{ route('frontend.home', ['locale' => app()->getLocale()]) }}">
+                <img class="h-12 w-auto max-w-[8rem] object-contain" width="{{ $settings->logo?->width ?? 1718 }}" height="{{ $settings->logo?->height ?? 1704 }}"
+                    src="{{ $settings->logo ? route('frontend.branding.image', ['locale' => app()->getLocale(), 'kind' => 'logo']) : asset('assets/backend/images/asouda-negar-logo.png') }}"
+                    alt="{{ $settings->logo?->alt() ?? '' }}">
+                <span class="min-w-0">{{ $companyName }}</span>
+            </a>
             <x-frontend.language-switcher class="mb-4" />
             @if (Route::has('login'))
                 <nav class="flex items-center justify-end gap-4">
@@ -214,8 +224,6 @@
             </main>
         </div>
 
-        @if (Route::has('login'))
-            <div class="h-14.5 hidden lg:block"></div>
-        @endif
+        @include('frontend.partials.settings-footer')
     </body>
 </html>

@@ -12,6 +12,13 @@
             @if (request()->routeIs('backend.dashboard')) aria-current="page" @endif>
             {{ __('backend.dashboard') }}
         </a>
+        @foreach (['settings.edit' => 'settings', 'media.index' => 'media'] as $destination => $module)
+            <a href="{{ route('backend.'.$destination) }}"
+                @class(['nav-link', 'active' => request()->routeIs('backend.'.$module.'.*')])
+                @if (request()->routeIs('backend.'.$module.'.*')) aria-current="page" @endif>
+                {{ __('cms.'.$module) }}
+            </a>
+        @endforeach
         <a href="{{ route('profile.edit') }}" class="nav-link">{{ __('common.profile') }}</a>
         <form method="POST" action="{{ route('logout') }}">
             @csrf

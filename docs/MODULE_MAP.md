@@ -60,3 +60,13 @@ The protected backend route and Breeze profile restrictions remain in place. Fut
 ## Phase 03 final acceptance
 
 The backend presentation and branded Breeze account pages passed the isolated Chrome viewport matrix. Final automated evidence: 54 Pest tests and 239 assertions with no failures, errors or skips. Phase 04 local development is ready for owner approval. See SESSION_HANDOVER.md for the remaining release gates.
+
+## Phase 05 general settings and media
+
+| Module | Named routes | Controllers and requests | Models, storage and authorization | Views, assets and verification |
+|---|---|---|---|---|
+| General Settings | `backend.settings.edit`, `backend.settings.update` | `Backend/SettingController`, `Backend/UpdateSettingRequest` | `Setting` and `settings`, fixed key 1, restrictive logo and favicon references, existing verified admin gate | `backend/settings/edit`, shared multilingual fields and media picker, `public/assets/backend/{css,js}/cms.*`, `SettingsAndMediaTest` |
+| Media Library | `backend.media.index`, `store`, `edit`, `update`, `preview`, `destroy` | `Backend/MediaController`, `Backend/SaveMediaRequest`, `MediaService` | `Media` and `media`, private Laravel Storage disk, existing verified admin gate and `MediaPolicy` | `backend/media`, `backend/components/media-picker`, `lang/{fa,ps,en}/cms.php`, `SettingsAndMediaTest` |
+| Public branding | `frontend.home`, `frontend.branding.image` | `Frontend/HomeController`, `Frontend/BrandImageController` | `Setting::current()`, selected logo and favicon | `frontend/home/index`, `frontend/partials/settings-footer`, `SettingsAndMediaTest`, `LocalizationTest` |
+
+The additive Phase 05 migrations are `2026_12_03_000000_create_media_table` and `2026_12_03_000001_create_settings_table`.

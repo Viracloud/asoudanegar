@@ -7,7 +7,7 @@
 - [x] Provision the approved local MariaDB schema and test account. Verify identity, grants, collation, and isolation before refresh.
 - [x] Run the complete isolated MariaDB Pest suite, Vite build, PHP and JavaScript syntax checks, and Git whitespace check.
 - [x] Verify all three languages at 1440, 1024, 768 and 360 pixels on isolated loopback HTTP. Check sidebar controls, script glyphs, overflow, asset requests, console errors, and authentication persistence.
-- [ ] Obtain separate approval before starting Phase 05. Verify the production database configuration and compatibility before release.
+- [x] Obtain separate owner approval for Phase 05.
 - [ ] Existing Breeze preserved; admin authorization verified.
 - [ ] Owner dashboard integrated; no duplicate layout.
 - [ ] All public business fields mapped to CMS.
@@ -38,3 +38,12 @@ Read docs/REPOSITORY_BASELINE.md before work. Raw template exact path: resources
 ## Phase 02 closure release gates
 
 Use the existing XAMPP connection for development and an owner-approved dedicated MariaDB schema for automated tests and synthetic browser fixtures. Production engine compatibility is a pre-release gate. Before Apache browser testing, verify the Apache public root and block non-public paths through localhost/asoudanegar. The database listener, real email delivery, canonical application URL and production configuration remain open.
+
+## Phase 05 settings and media acceptance
+
+- [x] Apply the two additive migrations after confirming the live development MariaDB target. Verify the singleton row.
+- [x] Verify localized settings, the public header and footer, protected library access, raster upload validation, and referenced media deletion protection.
+- [x] Pass complete guarded MariaDB Pest, Vite, PHP and JavaScript syntax, and Git whitespace checks.
+- [x] Check Settings, Media Library, image editing, and public branding in Dari, Pashto, and English at 360, 768, 1024, and 1440 pixels on isolated loopback HTTP.
+- [ ] Obtain separate owner approval for Phase 06.
+- [ ] Verify production GD format support, PHP upload limits, the private media disk location, and backup and restore of both the database and media files before deployment.

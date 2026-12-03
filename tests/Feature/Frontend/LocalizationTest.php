@@ -77,7 +77,7 @@ test('only verified administrators may submit the language preference', function
 });
 
 test('operational translations have matching nonempty values and placeholders', function () {
-    foreach (['common', 'frontend', 'backend', 'profile', 'auth', 'validation', 'passwords'] as $group) {
+    foreach (['common', 'frontend', 'backend', 'profile', 'auth', 'validation', 'passwords', 'cms', 'pagination'] as $group) {
         $english = Arr::dot(require lang_path("en/{$group}.php"));
 
         foreach (array_keys(config('locales.supported')) as $locale) {

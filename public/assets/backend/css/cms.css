@@ -1,0 +1,60 @@
+[data-tab-list][hidden],
+[data-settings-tabs] .card-header:has([data-tab-list][hidden]) {
+    display: none;
+}
+
+[data-tab-list]:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+}
+
+[data-settings-tabs] section + section:not([hidden]):not([role="tabpanel"]) {
+    margin-block-start: 1rem;
+}
+
+.cms-tab {
+    min-height: 44px;
+    padding: .5rem .75rem;
+    border: 0;
+    border-radius: .4rem;
+    color: #172844;
+    background: transparent;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.cms-tab:hover {
+    background: #e4ebf4;
+}
+
+.cms-tab[aria-selected="true"] {
+    color: #fff;
+    background: #172844;
+}
+
+.cms-tab:focus-visible {
+    outline: 2px solid #172844;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.cms-picker-preview {
+    width: 6rem;
+    height: 4rem;
+    object-fit: contain;
+}
+
+.cms-thumbnail {
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #f2f4f8;
+}
+
+.cms-thumbnail[loading="lazy"] {
+    object-fit: cover;
+}
+
+.cms-search {
+    max-width: 24rem;
+}
