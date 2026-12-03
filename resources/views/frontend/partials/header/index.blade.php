@@ -11,5 +11,8 @@
             <span id="site-brand-name">{{ $companyName }}</span>
         </a>
         <x-site::language-selector :page-route="$pageRoute ?? 'frontend.home'" :published-parameters="$publishedParameters ?? []" />
+        @if ($navigation ?? [])
+            @include('frontend.partials.header.navigation')
+        @endif
     </x-site::container>
 </header>

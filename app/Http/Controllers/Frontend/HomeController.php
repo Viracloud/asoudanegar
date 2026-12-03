@@ -4,12 +4,13 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Services\PublicNavigation;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(PublicNavigation $publicNavigation): View
     {
         $settings = Setting::current();
         $companyName = $settings->localized('company_name') ?? __('common.brand');
@@ -45,6 +46,8 @@ class HomeController extends Controller
 
         $address = $settings->localized('address');
 
-        return view('frontend.home.index', compact('settings', 'companyName', 'theme', 'address', 'contactLinks'));
+        $navigation = $publicNavigation->header(app()->getLocale(), (bool) ($address || $contactLinks));
+
+        return view('frontend.home.index', compact('settings', 'companyName', 'theme', 'address', 'contactLinks', 'navigation'));
     }
 }

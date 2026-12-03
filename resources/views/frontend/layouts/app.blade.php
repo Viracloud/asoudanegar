@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         @include('frontend.partials.seo.meta')
-        @vite('resources/css/frontend/site.css')
+        @vite(['resources/css/frontend/site.css', 'resources/js/frontend/navigation.js'])
     </head>
     <body data-theme="{{ $theme }}">
         <a class="skip-link" href="#main-content">{{ __('frontend.skip_to_content') }}</a>

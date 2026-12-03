@@ -55,3 +55,12 @@ Use the existing XAMPP connection for development and an owner-approved dedicate
 - [x] Verify the public homepage in Chrome at 360, 768, 1024, and 1440px in Dari, Pashto, and English. Check direction, glyphs, horizontal overflow, keyboard focus, reduced motion, contrast, local assets, and console errors.
 - [x] Save representative browser evidence and record local font and photo licenses.
 - [ ] Obtain owner acceptance and separate approval for Phase 07.
+
+## Phase 07 dynamic header and navigation acceptance
+
+- [x] Apply both additive navigation migrations on the verified local development schema and confirm existing settings and media row counts.
+- [x] Verify administrator and email verification restrictions, CSRF, hierarchy, deletion, ordering, localization, safe destinations and fallback navigation.
+- [x] Pass the complete guarded MariaDB Pest suite, Vite, PHP and JavaScript syntax checks and Git whitespace checks.
+- [x] Verify the public navigation, admin hierarchy and admin item editor in Chrome at 360, 768, 1024 and 1440 pixels in Dari, Pashto and English.
+- [ ] Complete native-speaker translation review before production release.
+- [ ] Obtain owner acceptance of Phase 07 and separate approval for Phase 08.

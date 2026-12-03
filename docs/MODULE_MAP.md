@@ -78,3 +78,13 @@ The additive Phase 05 migrations are `2026_12_03_000000_create_media_table` and 
 | Public layout and homepage | `frontend.root`, `frontend.home`, `Frontend/HomeController` | `frontend/layouts/app`, `frontend/partials/{header,footer,seo}`, `frontend/home/index`, `resources/css/frontend/site.css` | Existing localized settings and locale configuration. `DesignFoundationTest` and `LocalizationTest`. Implemented and verified. |
 | Frontend components | Used by the public layout and homepage | `frontend/components` contains container, button, responsive-image, section-heading, information-card, language-selector, form-field, and empty-state | Registered under `x-site::`. Homepage, locale, and validation markup covered. |
 | Public brand media | `frontend.branding.image`, `Frontend/BrandImageController` | `frontend/partials/header/index`, `frontend/partials/seo/meta`, `public/assets/frontend/images` | Existing settings relations and private media delivery. `DesignFoundationTest` and `SettingsAndMediaTest`. No schema changes. |
+
+## Phase 07 dynamic header and menus
+
+| Module | Routes and controllers | Data and authorization | Interface and verification |
+|---|---|---|---|
+| Navigation menus | `backend.menus.*`, `Backend/MenuController`, `Backend/SaveMenuRequest` | `Menu`, `menus`, unique identifier and header placement, `MenuPolicy` and verified administrator group | `backend/menus/{index,edit}`, `lang/{fa,ps,en}/navigation.php`, `NavigationTest` |
+| Menu items | `backend.menus.items.*`, `Backend/MenuItemController`, `Backend/SaveMenuItemRequest` | `MenuItem`, `menu_items`, scoped binding, restrictive same-menu parent constraint, transactional `MenuEditor` | `backend/menus/item`, localized fields, hierarchy, ordering and safe deletion in `NavigationTest` |
+| Public header | `frontend.home`, `Frontend/HomeController`, `PublicNavigation` | Resolved, ordered active items and localized fallback, settings-backed branding and contact | `frontend/partials/header`, `resources/js/frontend/navigation.js`, `resources/css/frontend/site.css`, `NavigationTest`, loopback Chrome |
+
+Additive migrations: `2026_12_03_000002_create_menus_table` and `2026_12_03_000003_create_menu_items_table`.

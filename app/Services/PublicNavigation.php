@@ -1,0 +1,129 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Menu;
+use App\Models\MenuItem;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
+
+class PublicNavigation
+{
+    public const HOME_ROUTE = 'frontend.home';
+
+    public const ANCHORS = ['activities', 'site-footer'];
+
+    public const TYPES = ['route', 'anchor', 'external'];
+
+    public function resolve(string $type, string $destination, string $locale): ?string
+    {
+        return match ($type) {
+            'route' => $destination === self::HOME_ROUTE ? $this->home($locale) : null,
+            'anchor' => in_array($destination, self::ANCHORS, true) && ($home = $this->home($locale))
+                ? $home.'#'.$destination
+                : null,
+            'external' => $this->isExternalUrl($destination) ? $destination : null,
+            default => null,
+        };
+    }
+
+    public function header(string $locale, bool $hasContact): array
+    {
+        $menu = Menu::query()->where('location', Menu::HEADER)->first();
+
+        if (! $menu) {
+            return $this->fallback($locale, $hasContact);
+        }
+
+        if (! $menu->is_active) {
+            return [];
+        }
+
+        $items = $menu->items()->where('is_active', true)->ordered()->get()->groupBy('parent_id');
+        $nav = [];
+
+        foreach ($items->get('', []) as $item) {
+            $entry = $this->entry($item, $locale, $hasContact);
+            if (! $entry) {
+                continue;
+            }
+
+            foreach ($items->get($item->id, []) as $child) {
+                if ($link = $this->entry($child, $locale, $hasContact)) {
+                    $entry['children'][] = $link;
+                }
+            }
+
+            $nav[] = $entry;
+        }
+
+        return $nav;
+    }
+
+    private function home(string $locale): ?string
+    {
+        $route = Route::getRoutes()->getByName(self::HOME_ROUTE);
+
+        if (! $route || ! in_array('GET', $route->methods(), true) || $route->parameterNames() !== ['locale']) {
+            return null;
+        }
+
+        return route(self::HOME_ROUTE, ['locale' => $locale]);
+    }
+
+    private function isExternalUrl(string $url): bool
+    {
+        if (preg_match('~[\x00-\x20\x7f]~', $url) || str_contains($url, '\\') || ! Str::isUrl($url, ['http', 'https'])) {
+            return false;
+        }
+
+        $parts = parse_url($url);
+
+        return $parts && ! empty($parts['host']) && ! isset($parts['user']) && ! isset($parts['pass']);
+    }
+
+    private function entry(MenuItem $item, string $locale, bool $hasContact): ?array
+    {
+        $label = $item->label($locale);
+        $href = $this->resolve($item->link_type, $item->destination, $locale);
+
+        if ($label === '' || ! $href || ($item->link_type === 'anchor' && $item->destination === 'site-footer' && ! $hasContact)) {
+            return null;
+        }
+
+        return $this->link($item->id, $label, $item->link_type, $item->destination, $href, $item->new_window, $item->is_cta);
+    }
+
+    private function fallback(string $locale, bool $hasContact): array
+    {
+        $home = $this->home($locale);
+        if (! $home) {
+            return [];
+        }
+
+        $links = [
+            $this->link('home', __('frontend.home'), 'route', self::HOME_ROUTE, $home),
+            $this->link('activities', __('frontend.activities'), 'anchor', 'activities', $home.'#activities'),
+        ];
+
+        if ($hasContact) {
+            $links[] = $this->link('contact', __('frontend.contact'), 'anchor', 'site-footer', $home.'#site-footer', cta: true);
+        }
+
+        return $links;
+    }
+
+    private function link(int|string $id, string $label, string $type, string $destination, string $href, bool $newWindow = false, bool $cta = false): array
+    {
+        return [
+            'id' => $id,
+            'label' => $label,
+            'href' => $href,
+            'anchor' => $type === 'anchor' ? $destination : null,
+            'current' => $type === 'route' && request()->routeIs($destination) ? 'page' : null,
+            'newWindow' => $newWindow,
+            'cta' => $cta,
+            'children' => [],
+        ];
+    }
+}

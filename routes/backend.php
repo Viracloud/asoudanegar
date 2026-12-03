@@ -3,6 +3,8 @@
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Backend\LocaleController;
 use App\Http\Controllers\Backend\MediaController;
+use App\Http\Controllers\Backend\MenuController;
+use App\Http\Controllers\Backend\MenuItemController;
 use App\Http\Controllers\Backend\SettingController;
 use Illuminate\Support\Facades\Route;
 
@@ -12,6 +14,9 @@ Route::prefix('admin')->name('backend.')->middleware(['auth', 'can:access-admin'
 
     Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+
+    Route::resource('menus', MenuController::class)->except('show');
+    Route::resource('menus.items', MenuItemController::class)->except(['index', 'show'])->scoped(['item' => 'id']);
 
     Route::get('/media/{media}/preview', [MediaController::class, 'preview'])->name('media.preview');
     Route::resource('media', MediaController::class)->parameters(['media' => 'media'])->only(['index', 'store', 'edit', 'update', 'destroy']);
