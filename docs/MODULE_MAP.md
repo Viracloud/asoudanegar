@@ -109,3 +109,14 @@ Additive migrations: `2026_12_03_000004_create_hero_slides_table` and `2026_12_0
 | About images | `frontend.about.image`, `Frontend/AboutImageController`, `MediaService` | A visible published About reference authorizes delivery. Both restrictive foreign keys protect draft and published references. | Private media disk and the existing protected administrator media preview |
 
 Additive migration `2026_12_04_000000_create_about_companies_table` seeds an empty draft at ID 1.
+
+## Phase 10 Business Areas
+
+| Module | Routes and controllers | Data and authorization | Interface and verification |
+|---|---|---|---|
+| Business area records | backend.business-areas resource routes, BusinessAreaController, SaveBusinessAreaRequest | BusinessArea, business_areas, BusinessAreaPolicy, verified administrator middleware | Searchable paginated list, localized editor, authenticated preview, confirmed deletion, shared media picker, BusinessAreaTest |
+| Section copy | backend.business-areas.section, UpdateBusinessAreaSectionRequest | Localized headings and introductions on the existing settings singleton | Business area index section form |
+| Public activities | frontend.home and frontend.business-areas.index/show, HomeController, PublicNavigation | Published records only, order then ID, independent homepage toggle, localized canonical and alternate URLs | Homepage section, listing and detail views, BusinessAreaTest, loopback Chrome |
+| Images | frontend.business-areas.image, BusinessAreaImageController, MediaService | Restrictive media references and synchronized validation protect draft and published records. Published references authorize public delivery. | Private media disk and protected administrator preview |
+
+Additive migration: 2026_12_04_000001_create_business_areas_table. No automatic content seed.

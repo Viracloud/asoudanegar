@@ -192,3 +192,9 @@ The company profile is a singleton seeded at ID 1 and constrained by the databas
 The homepage section, localized About page and About image route require both publication and visibility. Navigation editors can select `frontend.about` ahead of publication. Public resolution withholds that destination until the page is available. The About page uses its own canonical and reciprocal language links. The administrator preview displays the saved version in the current backend language using protected media previews.
 
 Media writes lock selected rows in ID order and then lock the singleton within a transaction. Both About image foreign keys restrict deletion, and the media deletion service checks both references regardless of publication status. Public About media requests recheck the visible published reference. Branding and hero routes continue to authorize their own references.
+
+## Business area publication and delivery
+
+Business areas have explicit Dari, Pashto and English title, summary, description and slug columns. A nullable unique index per slug locale permits incomplete drafts. The publication request requires all translations and a primary image. Media records are checked while locked before saving, and files must exist before publication. Both image references use restrictive deletion rules.
+
+Section headings and introductions live on the existing settings singleton. The module owns their validation and editor. Public area queries filter published records and use display order followed by ID for stable ordering. The homepage additionally filters by homepage visibility. Public details resolve the exact slug in the active locale and use the other saved slugs for language links and hreflang. The public image endpoint requires a published reference independently of homepage visibility.

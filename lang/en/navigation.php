@@ -37,6 +37,7 @@ return [
         'external' => 'External link',
     ],
     'destinations' => [
+        'frontend.business-areas.index' => 'Business areas',
         'frontend.home' => 'Home',
         'frontend.about' => 'About Company',
         'activities' => 'Activities',

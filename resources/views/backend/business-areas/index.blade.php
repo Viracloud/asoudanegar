@@ -1,0 +1,56 @@
+@extends('backend.layouts.app')
+@section('title', __('business-areas.title'))
+
+@section('content')
+    <div class="d-flex flex-wrap gap-3 justify-content-between mb-4">
+        <h1 class="h3">{{ __('business-areas.title') }}</h1>
+        <a class="btn btn-primary" href="{{ route('backend.business-areas.create') }}">{{ __('business-areas.create') }}</a>
+    </div>
+    <form method="GET" class="d-flex flex-wrap gap-2 align-items-end mb-3">
+        <div>
+            <label for="area-search" class="form-label">{{ __('business-areas.search') }}</label>
+            <input class="form-control" id="area-search" name="search" type="search" maxlength="160" value="{{ $search }}">
+        </div>
+        <button class="btn btn-outline-primary">{{ __('business-areas.search') }}</button>
+    </form>
+    <div class="table-responsive mb-3">
+        <table class="table align-middle">
+            <thead><tr>
+                <th scope="col">{{ __('business-areas.area_title') }}</th>
+                <th scope="col">{{ __('business-areas.display_order') }}</th>
+                <th scope="col">{{ __('business-areas.is_published') }}</th>
+                <th scope="col">{{ __('business-areas.show_on_homepage') }}</th>
+                <th scope="col">{{ __('business-areas.actions') }}</th>
+            </tr></thead>
+            <tbody>
+                @forelse ($areas as $area)
+                    <tr>
+                        <th scope="row"><bdi>{{ $area->localized('title') ?? __('business-areas.untitled') }}</bdi> <small>#{{ $area->id }}</small></th>
+                        <td>{{ $area->display_order }}</td>
+                        <td>{{ $area->is_published ? __('hero.published') : __('hero.draft') }}</td>
+                        <td>{{ $area->show_on_homepage ? __('about.visible') : __('about.hidden') }}</td>
+                        <td>
+                            <a class="btn btn-sm btn-outline-primary" href="{{ route('backend.business-areas.edit', $area) }}">{{ __('business-areas.edit') }}</a>
+                            <a class="btn btn-sm btn-outline-danger" href="{{ route('backend.business-areas.show', $area) }}#delete-area">{{ __('business-areas.delete') }}</a>
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="5">{{ __('business-areas.empty') }}</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+    {{ $areas->links('pagination::bootstrap-5') }}
+
+    <form class="card mt-4" method="POST" action="{{ route('backend.business-areas.section') }}">
+        @csrf
+        @method('PUT')
+        <div class="card-body">
+            <h2 class="h5">{{ __('business-areas.section') }}</h2>
+            @include('backend.business-areas.localized-fields', ['record' => $settings, 'fields' => \App\Http\Requests\Backend\UpdateBusinessAreaSectionRequest::FIELDS])
+        </div>
+        <div class="card-footer"><button class="btn btn-primary">{{ __('cms.save') }}</button></div>
+    </form>
+@endsection
+
+@include('backend.business-areas.assets')

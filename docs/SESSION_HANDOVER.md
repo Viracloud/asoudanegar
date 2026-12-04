@@ -122,3 +122,13 @@ The additive `2026_12_04_000000_create_about_companies_table` migration ran on v
 The guarded MariaDB Pest suite passed 137 tests with 2,060 assertions. Vite 8.4.0, syntax checks and Git whitespace validation passed. Loopback Chrome verified the editor, homepage section and public About page in all three languages at 360, 768, 1024 and 1440 pixels (36 view checks). It verified localized links, Noto font delivery, keyboard tab navigation and focus, RTL and LTR layouts, image loading, private preview, draft and hidden media denial, and CSRF rejection. No console errors, unexpected failed requests or horizontal overflow were reported. Screenshots and browser evidence are in `storage/framework/testing/phase09/`. The loopback server was stopped and the synthetic About data, media and administrator were cleaned up on the dedicated test schema.
 
 Phase 09 is ready for local owner acceptance. Phase 10 can begin after explicit owner approval. Production release checks and native-speaker translation review remain open.
+
+## Phase 10 Business Areas
+
+The owner accepted Phase 09 for local development and approved Phase 10. The verified administrator controls business area drafts, publication, primary and secondary media, display order, homepage visibility, and localized section copy. The public homepage, listing and detail pages render published content. Localized slugs drive detail links and language alternates. Media references are protected even on drafts, and draft references do not authorize public delivery.
+
+The reviewed additive migration ran on verified local MariaDB 10.11.16, schema asoudanegar, port 3306. The first attempt hit the settings row-size limit. Using TEXT for the six localized settings fields allowed the migration to resume without destructive changes. Existing table row counts were preserved and no business areas were seeded. The normal guarded Pest refresh verified the migration from scratch on asoudanegar_testing.
+
+The complete Pest suite passed 142 tests and 2,120 assertions. Vite 8.4.0, PHP syntax and Git whitespace checks passed. Loopback Chrome passed 60 view checks across the admin listing and editor, homepage, public listing and detail in Dari, Pashto and English at 360, 768, 1024 and 1440 pixels. Checks covered direction, horizontal overflow, image loading, keyboard tab focus and localized canonical and alternate URLs. No console errors or unexpected failed requests were recorded. Representative screenshots and evidence are in storage/framework/testing/phase10/. The loopback server was stopped and the synthetic fixtures were cleaned up.
+
+Phase 10 is ready for local owner acceptance. Phase 11 requires owner approval. Native-speaker translation review and production release checks remain open.

@@ -630,3 +630,21 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
         inset-inline: auto 0;
     }
 }
+
+.business-area-intro { max-inline-size: 65ch; }
+.business-area-row {
+    padding-block: clamp(2rem, 5vw, 4rem);
+    border-block-end: 1px solid var(--line, #e3ebf0);
+    margin-block-end: 1.5rem;
+}
+.business-area-row h2 { overflow-wrap: anywhere; }
+.business-area-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-block-start: 2rem;
+}
+
+@media (min-width: 48rem) {
+    .business-area-row:nth-of-type(even) .about-company__copy { order: 1; }
+}

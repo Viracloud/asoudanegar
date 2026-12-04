@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\AboutCompany;
+use App\Models\BusinessArea;
 use App\Models\Setting;
 use App\Services\PublicHero;
 use App\Services\PublicNavigation;
@@ -20,7 +21,9 @@ class HomeController extends Controller
             : null;
         $slides = $publicHero->slides(app()->getLocale());
 
-        return view('frontend.home.index', $this->siteContext($publicNavigation) + compact('about', 'aboutCta', 'slides'));
+        $areas = BusinessArea::query()->published()->where('show_on_homepage', true)->with('primaryImage')->ordered()->get();
+
+        return view('frontend.home.index', $this->siteContext($publicNavigation) + compact('about', 'aboutCta', 'slides', 'areas'));
     }
 
     public function about(PublicNavigation $publicNavigation): View
@@ -32,6 +35,37 @@ class HomeController extends Controller
             'pageRoute' => AboutCompany::PAGE_ROUTE,
             'pageTitle' => $about->localized('heading'),
             'publishedParameters' => array_fill_keys(array_keys(config('locales.supported')), []),
+        ]);
+    }
+
+    public function businessAreas(PublicNavigation $navigation): View
+    {
+        $context = $this->siteContext($navigation);
+        $areas = BusinessArea::query()->published()->with('primaryImage')->ordered()->paginate(12);
+
+        return view('frontend.pages.business-areas.index', $context + [
+            'areas' => $areas,
+            'pageRoute' => BusinessArea::PAGE_ROUTE,
+            'pageTitle' => $context['settings']->localized('activities_heading') ?? __('business-areas.title'),
+            'publishedParameters' => array_fill_keys(array_keys(config('locales.supported')), []),
+        ]);
+    }
+
+    public function businessArea(string $locale, string $slug, PublicNavigation $navigation): View
+    {
+        $area = BusinessArea::query()->published()->where('slug_'.app()->getLocale(), $slug)
+            ->with(['primaryImage', 'secondaryImage'])->firstOrFail();
+        abort_unless($area->localized('slug') === $slug, 404);
+        $parameters = [];
+        foreach (array_keys(config('locales.supported')) as $code) {
+            $parameters[$code] = ['slug' => $area->localized('slug', $code)];
+        }
+
+        return view('frontend.pages.business-areas.show', $this->siteContext($navigation) + [
+            'area' => $area,
+            'pageRoute' => 'frontend.business-areas.show',
+            'pageTitle' => $area->localized('title'),
+            'publishedParameters' => $parameters,
         ]);
     }
 

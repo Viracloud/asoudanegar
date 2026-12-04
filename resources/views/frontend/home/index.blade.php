@@ -40,14 +40,9 @@
     @if ($about)
         @include('frontend.home.sections.about')
     @endif
-    <section class="home-activities" id="activities" aria-labelledby="activities-title">
-        <x-site::container>
-            <x-site::section-heading :title="__('frontend.activities')" id="activities-title" />
-            <div class="activity-grid">
-                @foreach (['manufacturing', 'import', 'export'] as $activity)
-                    <x-site::information-card :title="__('frontend.'.$activity)" />
-                @endforeach
-            </div>
-        </x-site::container>
-    </section>
+    @if ($areas->isNotEmpty())
+        @include('frontend.home.sections.business-areas.index')
+    @else
+        <span id="activities"></span>
+    @endif
 @endsection

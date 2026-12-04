@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Backend\AboutCompanyController;
+use App\Http\Controllers\Backend\BusinessAreaController;
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Backend\HeroSlideController;
 use App\Http\Controllers\Backend\LocaleController;
@@ -23,6 +24,8 @@ Route::prefix('admin')->name('backend.')->middleware(['auth', 'can:access-admin'
     Route::put('/slides/playback', [HeroSlideController::class, 'playback'])->name('slides.playback');
     Route::resource('slides', HeroSlideController::class)->except('show');
 
+    Route::put('/business-areas/section', [BusinessAreaController::class, 'updateSection'])->name('business-areas.section');
+    Route::resource('business-areas', BusinessAreaController::class);
     Route::get('/about', [AboutCompanyController::class, 'edit'])->name('about.edit');
     Route::put('/about', [AboutCompanyController::class, 'update'])->name('about.update');
     Route::get('/about/preview', [AboutCompanyController::class, 'preview'])->name('about.preview');

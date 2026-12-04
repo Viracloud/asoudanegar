@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\AboutCompany;
+use App\Models\BusinessArea;
 use App\Models\Menu;
 use App\Models\MenuItem;
 use Illuminate\Support\Facades\Route;
@@ -12,7 +13,7 @@ class PublicNavigation
 {
     public const HOME_ROUTE = 'frontend.home';
 
-    public const ROUTES = [self::HOME_ROUTE, AboutCompany::PAGE_ROUTE];
+    public const ROUTES = [self::HOME_ROUTE, AboutCompany::PAGE_ROUTE, BusinessArea::PAGE_ROUTE];
 
     public const ANCHORS = ['activities', 'site-footer'];
 
@@ -25,6 +26,9 @@ class PublicNavigation
                 self::HOME_ROUTE => $this->home($locale),
                 AboutCompany::PAGE_ROUTE => $validateOnly || AboutCompany::query()->published()->exists()
                     ? route(AboutCompany::PAGE_ROUTE, ['locale' => $locale])
+                    : null,
+                BusinessArea::PAGE_ROUTE => $validateOnly || BusinessArea::query()->published()->exists()
+                    ? route(BusinessArea::PAGE_ROUTE, ['locale' => $locale])
                     : null,
                 default => null,
             },
@@ -112,7 +116,9 @@ class PublicNavigation
 
         $links = [
             $this->link('home', __('frontend.home'), 'route', self::HOME_ROUTE, $home),
-            $this->link('activities', __('frontend.activities'), 'anchor', 'activities', $home.'#activities'),
+            ($activities = $this->resolve('route', BusinessArea::PAGE_ROUTE, $locale))
+                ? $this->link('activities', __('frontend.activities'), 'route', BusinessArea::PAGE_ROUTE, $activities)
+                : $this->link('activities', __('frontend.activities'), 'anchor', 'activities', $home.'#activities'),
         ];
 
         if ($about = $this->resolve('route', AboutCompany::PAGE_ROUTE, $locale)) {
