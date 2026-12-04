@@ -125,7 +125,7 @@ test('link and ordering validation reject unsafe or unavailable values', functio
         ->assertSessionHasErrors(array_keys($invalid) === ['sort_order'] ? 'sort_order' : 'destination');
     expect($menu->items()->count())->toBe(0);
 })->with([
-    'unknown route' => [['destination' => 'frontend.products.index']],
+    'unknown route' => [['destination' => 'frontend.unknown.index']],
     'private route' => [['destination' => 'backend.dashboard']],
     'route parameters' => [['destination' => 'frontend.home?locale=xx']],
     'unavailable section' => [['link_type' => 'anchor', 'destination' => 'services']],

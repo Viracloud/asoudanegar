@@ -48,4 +48,7 @@
     @if ($services->isNotEmpty())
         @include('frontend.home.sections.services.index')
     @endif
+    @if ($products->isNotEmpty())
+        @include('frontend.home.sections.products')
+    @endif
 @endsection

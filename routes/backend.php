@@ -8,8 +8,12 @@ use App\Http\Controllers\Backend\LocaleController;
 use App\Http\Controllers\Backend\MediaController;
 use App\Http\Controllers\Backend\MenuController;
 use App\Http\Controllers\Backend\MenuItemController;
+use App\Http\Controllers\Backend\ProductCategoryController;
+use App\Http\Controllers\Backend\ProductController;
 use App\Http\Controllers\Backend\SettingController;
 use App\Http\Controllers\Backend\ServiceController;
+use App\Models\Product;
+use App\Models\ProductCategory;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('backend.')->middleware(['auth', 'can:access-admin', 'verified'])->group(function () {
@@ -29,6 +33,9 @@ Route::prefix('admin')->name('backend.')->middleware(['auth', 'can:access-admin'
     Route::resource('business-areas', BusinessAreaController::class);
     Route::put('/services/section', [ServiceController::class, 'updateSection'])->name('services.section');
     Route::resource('services', ServiceController::class);
+    Route::resource('products', ProductController::class)->middleware('can:manage,'.Product::class);
+    Route::resource('product-categories', ProductCategoryController::class)
+        ->except('show')->middleware('can:manage,'.ProductCategory::class);
     Route::get('/about', [AboutCompanyController::class, 'edit'])->name('about.edit');
     Route::put('/about', [AboutCompanyController::class, 'update'])->name('about.update');
     Route::get('/about/preview', [AboutCompanyController::class, 'preview'])->name('about.preview');

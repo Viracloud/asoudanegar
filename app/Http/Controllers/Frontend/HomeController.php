@@ -5,10 +5,13 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\AboutCompany;
 use App\Models\BusinessArea;
+use App\Models\Product;
+use App\Models\ProductCategory;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Services\PublicHero;
 use App\Services\PublicNavigation;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -26,7 +29,10 @@ class HomeController extends Controller
 
         $services = Service::query()->published()->where('show_on_homepage', true)->with('image')->ordered()->get();
 
-        return view('frontend.home.index', $this->siteContext($publicNavigation) + compact('about', 'aboutCta', 'slides', 'areas', 'services'));
+        $products = Product::query()->published()->where('show_on_homepage', true)
+            ->with(['image', 'category'])->orderByDesc('is_featured')->ordered()->limit(6)->get();
+
+        return view('frontend.home.index', $this->siteContext($publicNavigation) + compact('about', 'aboutCta', 'slides', 'areas', 'services', 'products'));
     }
 
     public function about(PublicNavigation $publicNavigation): View
@@ -101,6 +107,49 @@ class HomeController extends Controller
             'service' => $service,
             'pageRoute' => 'frontend.services.show',
             'pageTitle' => $service->localized('title'),
+            'publishedParameters' => $parameters,
+        ]);
+    }
+
+    public function products(Request $request, string $locale, PublicNavigation $navigation): View
+    {
+        $search = trim($request->string('search')->limit(160, '')->toString());
+        $slug = $request->string('category')->limit(160, '')->toString();
+        $categories = ProductCategory::query()->published()->with('image')->ordered()->get();
+        $category = $categories->first(fn (ProductCategory $record) => $record->localized('slug', $locale) === $slug);
+        $filters = array_filter(['search' => $search, 'category' => $slug], fn ($value) => $value !== '');
+        $products = Product::query()->published()->search($search, [$locale])
+            ->when($slug !== '', fn ($query) => $query->where('category_id', $category?->id))
+            ->with(['image', 'category'])->ordered()->paginate(12)->appends($filters);
+
+        $parameters = [];
+        foreach (array_keys(config('locales.supported')) as $code) {
+            $parameters[$code] = $category ? ['category' => $category->localized('slug', $code)] : [];
+        }
+
+        return view('frontend.pages.products.index', $this->siteContext($navigation)
+            + compact('products', 'category', 'categories', 'search') + [
+                'pageRoute' => Product::PAGE_ROUTE,
+                'pageTitle' => $category?->localized('name') ?? __('catalog.products'),
+                'publishedParameters' => $parameters,
+            ]);
+    }
+
+    public function product(string $locale, string $slug, PublicNavigation $navigation): View
+    {
+        $product = Product::query()->published()->where('slug_'.$locale, $slug)
+            ->with(['image', 'gallery', 'category'])->firstOrFail();
+        abort_unless($product->localized('slug', $locale) === $slug, 404);
+
+        $parameters = [];
+        foreach (array_keys(config('locales.supported')) as $code) {
+            $parameters[$code] = ['slug' => $product->localized('slug', $code)];
+        }
+
+        return view('frontend.pages.products.show', $this->siteContext($navigation) + [
+            'product' => $product,
+            'pageRoute' => 'frontend.products.show',
+            'pageTitle' => $product->localized('name'),
             'publishedParameters' => $parameters,
         ]);
     }

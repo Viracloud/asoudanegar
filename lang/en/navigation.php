@@ -38,6 +38,7 @@ return [
     ],
     'destinations' => [
         'frontend.services.index' => 'Services',
+        'frontend.products.index' => 'Products',
         'frontend.business-areas.index' => 'Business areas',
         'frontend.home' => 'Home',
         'frontend.about' => 'About Company',

@@ -38,6 +38,7 @@ return [
     ],
     'destinations' => [
         'frontend.services.index' => 'خدمتونه',
+        'frontend.products.index' => 'محصولات',
         'frontend.business-areas.index' => 'د فعالیت برخې',
         'frontend.home' => 'کورپاڼه',
         'frontend.about' => 'د شرکت په اړه',
