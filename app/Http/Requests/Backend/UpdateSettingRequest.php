@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Http\Requests\Backend;
+
+use App\Models\Setting;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class UpdateSettingRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return $this->user()->can('access-admin');
+    }
+
+    public function rules(): array
+    {
+        $rules = [
+            'logo_id' => ['nullable', 'integer', Rule::exists('media', 'id')->whereNull('deletion_started_at')],
+            'favicon_id' => ['nullable', 'integer', Rule::exists('media', 'id')->whereNull('deletion_started_at')],
+            'brand_preset' => ['required', Rule::in(Setting::BRAND_PRESETS)],
+            'email' => ['nullable', 'string', 'max:254', 'email:rfc'],
+        ];
+
+        foreach (Setting::PHONE_FIELDS as $field) {
+            $rules[$field] = ['nullable', 'string', 'max:32', 'regex:/\A\+?[0-9][0-9 ()-]{4,30}[0-9]\z/'];
+        }
+        foreach (Setting::URL_FIELDS as $field) {
+            $rules[$field] = ['nullable', 'string', 'max:2048', 'url:http,https'];
+        }
+        foreach (Setting::LOCALIZED_FIELDS as $field => $limit) {
+            $keys = array_map(fn ($locale) => "{$field}_{$locale}", array_keys(config('locales.supported')));
+            foreach ($keys as $key) {
+                $others = implode(',', array_diff($keys, [$key]));
+                $rules[$key] = ["required_with:{$others}", 'nullable', 'string', "max:{$limit}"];
+            }
+        }
+
+        return $rules;
+    }
+
+    public function attributes(): array
+    {
+        return __('cms.attributes');
+    }
+}

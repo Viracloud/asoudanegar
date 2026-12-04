@@ -1,0 +1,14 @@
+<?php
+
+return [
+    'home' => 'Home',
+    'skip_to_content' => 'Skip to main content',
+    'sector' => 'Pharmaceuticals and international trade',
+    'activities' => 'Business activities',
+    'contact' => 'Contact',
+    'manufacturing' => 'Pharmaceutical manufacturing',
+    'import' => 'Pharmaceutical import',
+    'export' => 'Pharmaceutical export',
+    'photo_alt' => 'Two lab workers examine samples with a microscope and test tubes.',
+    'photo_caption' => 'Industry stock photograph',
+];

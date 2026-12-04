@@ -1,0 +1,22 @@
+@extends('backend.layouts.app')
+@section('title', __('navigation.menus'))
+@section('content')
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h1 class="h3 mb-0">{{ __('navigation.menus') }}</h1>
+        @unless ($menus->contains('location', 'header'))
+            <a class="btn btn-primary" href="{{ route('backend.menus.create') }}">{{ __('navigation.create_menu') }}</a>
+        @endunless
+    </div>
+    @forelse ($menus as $menu)
+        <div class="card mb-3">
+            <div class="card-body d-flex flex-wrap align-items-center gap-3">
+                <a href="{{ route('backend.menus.edit', $menu) }}"><bdi>{{ $menu->identifier }}</bdi></a>
+                <span>{{ __('navigation.locations.'.$menu->location) }}</span>
+                <span class="badge text-bg-secondary">{{ $menu->items_count }}</span>
+                <span>{{ $menu->is_active ? __('navigation.active') : __('navigation.inactive') }}</span>
+            </div>
+        </div>
+    @empty
+        <p>{{ __('navigation.no_menus') }}</p>
+    @endforelse
+@endsection

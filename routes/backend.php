@@ -1,0 +1,32 @@
+<?php
+
+use App\Http\Controllers\Backend\AboutCompanyController;
+use App\Http\Controllers\Backend\DashboardController;
+use App\Http\Controllers\Backend\HeroSlideController;
+use App\Http\Controllers\Backend\LocaleController;
+use App\Http\Controllers\Backend\MediaController;
+use App\Http\Controllers\Backend\MenuController;
+use App\Http\Controllers\Backend\MenuItemController;
+use App\Http\Controllers\Backend\SettingController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('admin')->name('backend.')->middleware(['auth', 'can:access-admin', 'verified'])->group(function () {
+    Route::get('/', DashboardController::class)->name('dashboard');
+    Route::post('/language', LocaleController::class)->name('locale.update');
+
+    Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
+    Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+
+    Route::resource('menus', MenuController::class)->except('show');
+    Route::resource('menus.items', MenuItemController::class)->except(['index', 'show'])->scoped(['item' => 'id']);
+
+    Route::put('/slides/playback', [HeroSlideController::class, 'playback'])->name('slides.playback');
+    Route::resource('slides', HeroSlideController::class)->except('show');
+
+    Route::get('/about', [AboutCompanyController::class, 'edit'])->name('about.edit');
+    Route::put('/about', [AboutCompanyController::class, 'update'])->name('about.update');
+    Route::get('/about/preview', [AboutCompanyController::class, 'preview'])->name('about.preview');
+
+    Route::get('/media/{media}/preview', [MediaController::class, 'preview'])->name('media.preview');
+    Route::resource('media', MediaController::class)->parameters(['media' => 'media'])->only(['index', 'store', 'edit', 'update', 'destroy']);
+});
