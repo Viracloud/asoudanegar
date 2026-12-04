@@ -12,7 +12,9 @@
             @empty
                 <p>{{ __('business-areas.empty') }}</p>
             @endforelse
-            {{ $areas->links('frontend.pages.business-areas.pagination') }}
+            {{ $areas->links('frontend.components.pagination', [
+                'previousLabel' => __('business-areas.previous'), 'nextLabel' => __('business-areas.next'),
+            ]) }}
         </x-site::container>
     </section>
 @endsection

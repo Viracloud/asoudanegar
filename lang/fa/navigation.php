@@ -37,6 +37,7 @@ return [
         'external' => 'پیوند بیرونی',
     ],
     'destinations' => [
+        'frontend.services.index' => 'خدمات',
         'frontend.business-areas.index' => 'حوزه‌های فعالیت',
         'frontend.home' => 'صفحهٔ اصلی',
         'frontend.about' => 'دربارهٔ شرکت',

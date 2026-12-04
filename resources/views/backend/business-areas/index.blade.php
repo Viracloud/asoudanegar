@@ -53,4 +53,4 @@
     </form>
 @endsection
 
-@include('backend.business-areas.assets')
+@include('backend.components.cms-assets')

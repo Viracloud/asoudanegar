@@ -5,6 +5,7 @@ use App\Http\Controllers\Frontend\BrandImageController;
 use App\Http\Controllers\Frontend\HeroImageController;
 use App\Http\Controllers\Frontend\BusinessAreaImageController;
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\ServiceImageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('frontend.home', ['locale' => config('locales.default')]))
@@ -16,6 +17,9 @@ Route::prefix('{locale}')->where(['locale' => implode('|', array_keys(config('lo
         Route::get('/business-areas', [HomeController::class, 'businessAreas'])->name('business-areas.index');
         Route::get('/business-areas/images/{media}', BusinessAreaImageController::class)->whereNumber('media')->name('business-areas.image');
         Route::get('/business-areas/{slug}', [HomeController::class, 'businessArea'])->name('business-areas.show');
+        Route::get('/services', [HomeController::class, 'services'])->name('services.index');
+        Route::get('/services/images/{media}', ServiceImageController::class)->whereNumber('media')->name('services.image');
+        Route::get('/services/{slug}', [HomeController::class, 'service'])->name('services.show');
         Route::get('/about', [HomeController::class, 'about'])->name('about');
         Route::get('/about/images/{media}', AboutImageController::class)->whereNumber('media')->name('about.image');
         Route::get('/branding/{kind}', BrandImageController::class)->whereIn('kind', ['logo', 'favicon'])->name('branding.image');

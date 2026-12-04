@@ -120,3 +120,11 @@ Additive migration `2026_12_04_000000_create_about_companies_table` seeds an emp
 | Images | frontend.business-areas.image, BusinessAreaImageController, MediaService | Restrictive media references and synchronized validation protect draft and published records. Published references authorize public delivery. | Private media disk and protected administrator preview |
 
 Additive migration: 2026_12_04_000001_create_business_areas_table. No automatic content seed.
+
+## Phase 11 Services
+
+| Module | Routes and classes | Data and authorization | Views and verification |
+|---|---|---|---|
+| Services editor and preview | `backend.services.*`, `Backend/ServiceController`, `SaveServiceRequest`, `UpdateServiceSectionRequest` | `Service`, `ServicePolicy`, verified administrator gate, language-specific unique slugs, display order and homepage flag | `backend/services`, shared localized fields, media picker and CMS assets, `ServiceTest` |
+| Services on the public site | `frontend.home`, `frontend.services.index/show/image`, `HomeController`, `ServiceImageController`, `PublicNavigation` | Published service lookup, local slug and language alternates, optional contact CTA, homepage visibility independent of listing | `frontend/home/sections/services`, `frontend/pages/services`, shared pagination, `site.css`, Chrome and `ServiceTest` |
+| Schema and media | `2026_12_04_000002_create_services_table`, `MediaService` | Independent services table, localized TEXT descriptions and section copy, restricted image foreign key, public delivery requires a published service reference | Guarded MariaDB refresh, development migration and media protection coverage |

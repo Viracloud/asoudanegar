@@ -37,6 +37,7 @@ return [
         'external' => 'بهرنی تړونی',
     ],
     'destinations' => [
+        'frontend.services.index' => 'خدمتونه',
         'frontend.business-areas.index' => 'د فعالیت برخې',
         'frontend.home' => 'کورپاڼه',
         'frontend.about' => 'د شرکت په اړه',

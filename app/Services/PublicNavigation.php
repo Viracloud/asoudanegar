@@ -6,6 +6,7 @@ use App\Models\AboutCompany;
 use App\Models\BusinessArea;
 use App\Models\Menu;
 use App\Models\MenuItem;
+use App\Models\Service;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 
@@ -13,7 +14,7 @@ class PublicNavigation
 {
     public const HOME_ROUTE = 'frontend.home';
 
-    public const ROUTES = [self::HOME_ROUTE, AboutCompany::PAGE_ROUTE, BusinessArea::PAGE_ROUTE];
+    public const ROUTES = [self::HOME_ROUTE, AboutCompany::PAGE_ROUTE, BusinessArea::PAGE_ROUTE, Service::PAGE_ROUTE];
 
     public const ANCHORS = ['activities', 'site-footer'];
 
@@ -29,6 +30,9 @@ class PublicNavigation
                     : null,
                 BusinessArea::PAGE_ROUTE => $validateOnly || BusinessArea::query()->published()->exists()
                     ? route(BusinessArea::PAGE_ROUTE, ['locale' => $locale])
+                    : null,
+                Service::PAGE_ROUTE => $validateOnly || Service::query()->published()->exists()
+                    ? route(Service::PAGE_ROUTE, ['locale' => $locale])
                     : null,
                 default => null,
             },
@@ -123,6 +127,10 @@ class PublicNavigation
 
         if ($about = $this->resolve('route', AboutCompany::PAGE_ROUTE, $locale)) {
             array_splice($links, 1, 0, [$this->link('about', __('about.title'), 'route', AboutCompany::PAGE_ROUTE, $about)]);
+        }
+
+        if ($services = $this->resolve('route', Service::PAGE_ROUTE, $locale)) {
+            $links[] = $this->link('services', __('services.title'), 'route', Service::PAGE_ROUTE, $services);
         }
 
         if ($hasContact) {

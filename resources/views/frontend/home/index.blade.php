@@ -45,4 +45,7 @@
     @else
         <span id="activities"></span>
     @endif
+    @if ($services->isNotEmpty())
+        @include('frontend.home.sections.services.index')
+    @endif
 @endsection

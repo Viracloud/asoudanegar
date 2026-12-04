@@ -1,0 +1,13 @@
+<article class="service-card">
+    @include('frontend.pages.services.image', ['image' => $service->image])
+    <div class="service-card__body">
+        @if ($homepage ?? false)
+            <h3>{{ $service->localized('title') }}</h3>
+        @else
+            <h2>{{ $service->localized('title') }}</h2>
+        @endif
+        <p>{{ $service->localized('summary') }}</p>
+        <x-site::button :href="route('frontend.services.show', ['locale' => app()->getLocale(), 'slug' => $service->localized('slug')])"
+            variant="secondary" :aria-label="__('services.details').' '.$service->localized('title')">{{ __('services.details') }}</x-site::button>
+    </div>
+</article>

@@ -6,6 +6,7 @@ use App\Models\AboutCompany;
 use App\Models\BusinessArea;
 use App\Models\HeroSlide;
 use App\Models\Media;
+use App\Models\Service;
 use App\Models\Setting;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -107,6 +108,10 @@ class MediaService
             }
             if (BusinessArea::query()->referencesImage($locked->id)->exists()) {
                 throw ValidationException::withMessages(['media' => __('business-areas.referenced_image')]);
+            }
+
+            if (Service::query()->referencesImage($locked->id)->exists()) {
+                throw ValidationException::withMessages(['media' => __('services.referenced_image')]);
             }
 
             $locked->forceFill(['deletion_started_at' => $locked->deletion_started_at ?? now()])->save();

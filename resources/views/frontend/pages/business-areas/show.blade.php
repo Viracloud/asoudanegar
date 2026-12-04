@@ -14,7 +14,7 @@
                 <p class="about-company__description">{{ $area->localized('description') }}</p>
                 @include('frontend.pages.business-areas.image', ['image' => $area->secondaryImage])
             </div>
-            <div class="business-area-pagination">
+            <div class="site-pagination">
                 <x-site::button :href="route('frontend.business-areas.index', app()->getLocale())" variant="secondary">{{ __('business-areas.back') }}</x-site::button>
             </div>
         </x-site::container>

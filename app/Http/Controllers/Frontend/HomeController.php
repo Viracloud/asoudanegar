@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\AboutCompany;
 use App\Models\BusinessArea;
+use App\Models\Service;
 use App\Models\Setting;
 use App\Services\PublicHero;
 use App\Services\PublicNavigation;
@@ -23,7 +24,9 @@ class HomeController extends Controller
 
         $areas = BusinessArea::query()->published()->where('show_on_homepage', true)->with('primaryImage')->ordered()->get();
 
-        return view('frontend.home.index', $this->siteContext($publicNavigation) + compact('about', 'aboutCta', 'slides', 'areas'));
+        $services = Service::query()->published()->where('show_on_homepage', true)->with('image')->ordered()->get();
+
+        return view('frontend.home.index', $this->siteContext($publicNavigation) + compact('about', 'aboutCta', 'slides', 'areas', 'services'));
     }
 
     public function about(PublicNavigation $publicNavigation): View
@@ -65,6 +68,39 @@ class HomeController extends Controller
             'area' => $area,
             'pageRoute' => 'frontend.business-areas.show',
             'pageTitle' => $area->localized('title'),
+            'publishedParameters' => $parameters,
+        ]);
+    }
+
+    public function services(PublicNavigation $navigation): View
+    {
+        $context = $this->siteContext($navigation);
+
+        return view('frontend.pages.services.index', $context + [
+            'services' => Service::query()->published()->with('image')->ordered()->paginate(12),
+            'pageRoute' => Service::PAGE_ROUTE,
+            'pageTitle' => $context['settings']->localized('services_heading') ?? __('services.title'),
+            'publishedParameters' => array_fill_keys(array_keys(config('locales.supported')), []),
+        ]);
+    }
+
+    public function service(string $locale, string $slug, PublicNavigation $navigation): View
+    {
+        $service = Service::query()->published()->where('slug_'.$locale, $slug)->with('image')->firstOrFail();
+        abort_unless($service->localized('slug', $locale) === $slug, 404);
+
+        $parameters = [];
+        foreach (array_keys(config('locales.supported')) as $code) {
+            $translatedSlug = $service->localized('slug', $code);
+            if ($translatedSlug !== null) {
+                $parameters[$code] = ['slug' => $translatedSlug];
+            }
+        }
+
+        return view('frontend.pages.services.show', $this->siteContext($navigation) + [
+            'service' => $service,
+            'pageRoute' => 'frontend.services.show',
+            'pageTitle' => $service->localized('title'),
             'publishedParameters' => $parameters,
         ]);
     }
