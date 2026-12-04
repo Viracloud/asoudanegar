@@ -43,6 +43,7 @@ return [
         'frontend.home' => 'صفحهٔ اصلی',
         'frontend.about' => 'دربارهٔ شرکت',
         'activities' => 'فعالیت‌ها',
+        'quality' => 'کیفیت و تعهدات',
         'site-footer' => 'تماس',
     ],
     'attributes' => [

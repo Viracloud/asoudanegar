@@ -7,6 +7,7 @@ use App\Http\Controllers\Frontend\BusinessAreaImageController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\CatalogImageController;
 use App\Http\Controllers\Frontend\ServiceImageController;
+use App\Http\Controllers\Frontend\QualityImageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('frontend.home', ['locale' => config('locales.default')]))
@@ -21,6 +22,7 @@ Route::prefix('{locale}')->where(['locale' => implode('|', array_keys(config('lo
         Route::get('/services', [HomeController::class, 'services'])->name('services.index');
         Route::get('/services/images/{media}', ServiceImageController::class)->whereNumber('media')->name('services.image');
         Route::get('/services/{slug}', [HomeController::class, 'service'])->name('services.show');
+        Route::get('/quality/images/{media}', QualityImageController::class)->whereNumber('media')->name('quality.image');
         Route::get('/products', [HomeController::class, 'products'])->name('products.index');
         Route::get('/products/images/{media}', CatalogImageController::class)->whereNumber('media')->name('products.image');
         Route::get('/products/{slug}', [HomeController::class, 'product'])->name('products.show');

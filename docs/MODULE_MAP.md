@@ -137,3 +137,11 @@ Additive migration: 2026_12_04_000001_create_business_areas_table. No automatic 
 | Products | `backend.products.*`, `Backend/ProductController`, `SaveCatalogRequest`, `CatalogEditor` | `Product`, `ProductPolicy`, verified administrators. Private preview and atomic record and gallery writes. | `backend/catalog`, shared media picker and localized editor, `ProductCatalogTest` |
 | Public catalog | `frontend.home`, `frontend.products.index/show`, `HomeController`, `PublicNavigation` | Published products in published categories. Localized category slugs and name search, featured precedence on the homepage and display order within each group. | `frontend/home/sections/products`, `frontend/pages/products`, shared product card and pagination, `site.css` |
 | Schema and media | `2026_12_04_000003_create_product_catalog_tables`, `frontend.products.image`, `CatalogImageController`, `MediaService` | `product_categories`, `products`, `product_gallery`. Per-language unique slugs and restrictive media references, including images used by drafts. Public image delivery checks current publication. | Guarded MariaDB refresh, development migration, media delivery tests and loopback Chrome |
+
+## Phase 13 Quality and Commitments
+
+| Module | Routes and classes | Data and authorization | Views and verification |
+|---|---|---|---|
+| Quality section and items | `backend.quality.*`, `QualityController`, `QualityCommitmentPolicy`, `SaveQualityCommitmentRequest`, `UpdateQualitySectionRequest` | Verified administrators, localized settings and ordered items, optional library image, private preview, complete translations on publication | `backend/quality`, shared localized fields and media picker, `QualityTest` |
+| Public quality section | `frontend.home#quality`, `frontend.quality.image`, `QualityImageController`, `PublicNavigation` | Visible section and published items with evidence and approval required for certificates. Evidence references remain private. Public image authorization follows current visibility. | `frontend/home/sections/quality`, `site.css`, `QualityTest` |
+| Schema and media | `2026_12_04_000004_create_quality_commitments_table`, `MediaService` | Nullable TEXT translations, settings columns, ordered publication index and restrictive media foreign key. No seeded claims or credentials. | Guarded MariaDB refresh and media protection tests |

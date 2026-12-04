@@ -8,6 +8,7 @@ use App\Models\HeroSlide;
 use App\Models\Media;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\QualityCommitment;
 use App\Models\Service;
 use App\Models\Setting;
 use Illuminate\Http\UploadedFile;
@@ -112,6 +113,9 @@ class MediaService
                 throw ValidationException::withMessages(['media' => __('business-areas.referenced_image')]);
             }
 
+            if (QualityCommitment::query()->where('image_id', $locked->id)->exists()) {
+                throw ValidationException::withMessages(['media' => __('quality.referenced_image')]);
+            }
             if (Service::query()->referencesImage($locked->id)->exists()) {
                 throw ValidationException::withMessages(['media' => __('services.referenced_image')]);
             }

@@ -12,7 +12,7 @@
             @if (request()->routeIs('backend.dashboard')) aria-current="page" @endif>
             {{ __('backend.dashboard') }}
         </a>
-        @foreach (['settings.edit' => 'cms.settings', 'media.index' => 'cms.media', 'menus.index' => 'navigation.menus', 'slides.index' => 'hero.title', 'about.edit' => 'about.title', 'business-areas.index' => 'business-areas.title', 'services.index' => 'services.title', 'products.index' => 'catalog.products', 'product-categories.index' => 'catalog.product-categories'] as $destination => $label)
+        @foreach (['settings.edit' => 'cms.settings', 'media.index' => 'cms.media', 'menus.index' => 'navigation.menus', 'slides.index' => 'hero.title', 'about.edit' => 'about.title', 'business-areas.index' => 'business-areas.title', 'services.index' => 'services.title', 'products.index' => 'catalog.products', 'quality.index' => 'quality.title', 'product-categories.index' => 'catalog.product-categories'] as $destination => $label)
             @php($module = str($destination)->before('.'))
             <a href="{{ route('backend.'.$destination) }}"
                 @class(['nav-link', 'active' => request()->routeIs('backend.'.$module.'.*')])

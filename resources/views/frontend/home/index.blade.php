@@ -51,4 +51,7 @@
     @if ($products->isNotEmpty())
         @include('frontend.home.sections.products')
     @endif
+    @if ($qualityItems->isNotEmpty())
+        @include('frontend.home.sections.quality.index')
+    @endif
 @endsection

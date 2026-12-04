@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'title' => 'Quality and commitments',
+    'create' => 'Add item',
+    'item_title' => 'Item title',
+    'description' => 'Description',
+    'quality_heading' => 'Section title',
+    'quality_intro' => 'Introduction',
+    'quality_visible' => 'Section visibility',
+    'is_certificate' => 'Item type',
+    'commitment' => 'Commitment',
+    'certificate' => 'Certificate',
+    'certificate_approved' => 'Publication approval',
+    'pending' => 'Pending',
+    'approved' => 'Approved by owner',
+    'certificate_evidence' => 'Private evidence reference',
+    'publish_hint' => 'Enter all three translations to publish an item. An image is optional.',
+    'certificate_hint' => 'Publish a certificate only after verifying its evidence and obtaining explicit owner approval. Enter public certificate details in the translated title and description, and select an image approved for public display if available.',
+    'empty' => 'No quality items yet.',
+    'saved' => 'Quality content saved.',
+    'deleted' => 'Quality item deleted.',
+    'referenced_image' => 'This image is used by a quality item.',
+    'section' => 'Section settings',
+];

@@ -10,10 +10,12 @@ use App\Http\Controllers\Backend\MenuController;
 use App\Http\Controllers\Backend\MenuItemController;
 use App\Http\Controllers\Backend\ProductCategoryController;
 use App\Http\Controllers\Backend\ProductController;
+use App\Http\Controllers\Backend\QualityController;
 use App\Http\Controllers\Backend\SettingController;
 use App\Http\Controllers\Backend\ServiceController;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\QualityCommitment;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('backend.')->middleware(['auth', 'can:access-admin', 'verified'])->group(function () {
@@ -33,6 +35,10 @@ Route::prefix('admin')->name('backend.')->middleware(['auth', 'can:access-admin'
     Route::resource('business-areas', BusinessAreaController::class);
     Route::put('/services/section', [ServiceController::class, 'updateSection'])->name('services.section');
     Route::resource('services', ServiceController::class);
+    Route::middleware('can:manage,'.QualityCommitment::class)->group(function () {
+        Route::put('/quality/section', [QualityController::class, 'updateSection'])->name('quality.section');
+        Route::resource('quality', QualityController::class)->parameters(['quality' => 'item']);
+    });
     Route::resource('products', ProductController::class)->middleware('can:manage,'.Product::class);
     Route::resource('product-categories', ProductCategoryController::class)
         ->except('show')->middleware('can:manage,'.ProductCategory::class);

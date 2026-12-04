@@ -34,12 +34,14 @@ class Setting extends Model
         'seo_title_fa', 'seo_title_ps', 'seo_title_en',
         'seo_description_fa', 'seo_description_ps', 'seo_description_en',
         'logo_id', 'favicon_id', 'brand_preset', 'email', 'hero_autoplay', 'hero_interval',
+        'quality_visible', 'quality_heading_fa', 'quality_heading_ps', 'quality_heading_en',
+        'quality_intro_fa', 'quality_intro_ps', 'quality_intro_en',
         ...self::PHONE_FIELDS, ...self::URL_FIELDS,
     ];
 
     protected function casts(): array
     {
-        return ['hero_autoplay' => 'boolean', 'hero_interval' => 'integer'];
+        return ['hero_autoplay' => 'boolean', 'hero_interval' => 'integer', 'quality_visible' => 'boolean'];
     }
 
     public static function current(): self

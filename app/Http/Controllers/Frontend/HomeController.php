@@ -7,6 +7,7 @@ use App\Models\AboutCompany;
 use App\Models\BusinessArea;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\QualityCommitment;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Services\PublicHero;
@@ -32,7 +33,12 @@ class HomeController extends Controller
         $products = Product::query()->published()->where('show_on_homepage', true)
             ->with(['image', 'category'])->orderByDesc('is_featured')->ordered()->limit(6)->get();
 
-        return view('frontend.home.index', $this->siteContext($publicNavigation) + compact('about', 'aboutCta', 'slides', 'areas', 'services', 'products'));
+        $context = $this->siteContext($publicNavigation);
+        $qualityItems = $context['settings']->quality_visible
+            ? QualityCommitment::query()->published()->ordered()->with('image')->get()
+            : collect();
+
+        return view('frontend.home.index', $context + compact('about', 'aboutCta', 'slides', 'areas', 'services', 'products', 'qualityItems'));
     }
 
     public function about(PublicNavigation $publicNavigation): View

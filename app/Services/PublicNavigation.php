@@ -7,7 +7,9 @@ use App\Models\BusinessArea;
 use App\Models\Menu;
 use App\Models\MenuItem;
 use App\Models\Product;
+use App\Models\QualityCommitment;
 use App\Models\Service;
+use App\Models\Setting;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 
@@ -17,7 +19,7 @@ class PublicNavigation
 
     public const ROUTES = [self::HOME_ROUTE, AboutCompany::PAGE_ROUTE, BusinessArea::PAGE_ROUTE, Service::PAGE_ROUTE, Product::PAGE_ROUTE];
 
-    public const ANCHORS = ['activities', 'site-footer'];
+    public const ANCHORS = ['activities', 'quality', 'site-footer'];
 
     public const TYPES = ['route', 'anchor', 'external'];
 
@@ -40,7 +42,8 @@ class PublicNavigation
                     : null,
                 default => null,
             },
-            'anchor' => in_array($destination, self::ANCHORS, true) && ($home = $this->home($locale))
+            'anchor' => in_array($destination, self::ANCHORS, true) && ($destination !== 'quality' || $validateOnly || (Setting::current()->quality_visible && QualityCommitment::query()->published()->exists()))
+                && ($home = $this->home($locale))
                 ? $home.'#'.$destination
                 : null,
             'external' => $this->isExternalUrl($destination) ? $destination : null,
@@ -141,6 +144,9 @@ class PublicNavigation
             $links[] = $this->link('products', __('catalog.products'), 'route', Product::PAGE_ROUTE, $products);
         }
 
+        if ($quality = $this->resolve('anchor', 'quality', $locale)) {
+            $links[] = $this->link('quality', __('quality.title'), 'anchor', 'quality', $quality);
+        }
         if ($hasContact) {
             $links[] = $this->link('contact', __('frontend.contact'), 'anchor', 'site-footer', $home.'#site-footer', cta: true);
         }

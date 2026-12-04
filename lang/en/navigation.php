@@ -43,6 +43,7 @@ return [
         'frontend.home' => 'Home',
         'frontend.about' => 'About Company',
         'activities' => 'Activities',
+        'quality' => 'Quality and commitments',
         'site-footer' => 'Contact',
     ],
     'attributes' => [
