@@ -37,6 +37,9 @@
         </x-site::container>
     </section>
     @endif
+    @if ($about)
+        @include('frontend.home.sections.about')
+    @endif
     <section class="home-activities" id="activities" aria-labelledby="activities-title">
         <x-site::container>
             <x-site::section-heading :title="__('frontend.activities')" id="activities-title" />

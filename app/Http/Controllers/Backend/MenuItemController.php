@@ -54,7 +54,7 @@ class MenuItemController extends Controller
             ->whereKeyNot($item->id ?? 0)->ordered()->get();
 
         $types = PublicNavigation::TYPES;
-        $destinations = [PublicNavigation::HOME_ROUTE, ...PublicNavigation::ANCHORS];
+        $destinations = [...PublicNavigation::ROUTES, ...PublicNavigation::ANCHORS];
         $hasChildren = $item->exists && $item->children()->exists();
 
         return view('backend.menus.item', compact('menu', 'item', 'parents', 'types', 'destinations', 'hasChildren'));

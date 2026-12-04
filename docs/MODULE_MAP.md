@@ -99,3 +99,13 @@ Additive migrations: `2026_12_03_000002_create_menus_table` and `2026_12_03_0000
 | Hero media | `frontend.hero.image`, `Frontend/HeroImageController`, `MediaService` | A published hero reference authorizes delivery. Both image references restrict deletion, including on drafts. Branding routes retain their independent reference checks. | Private media disk, existing admin preview endpoint, `HeroSlideTest` |
 
 Additive migrations: `2026_12_03_000004_create_hero_slides_table` and `2026_12_03_000005_add_hero_playback_to_settings_table`.
+
+## Phase 09 About Company
+
+| Module | Routes and controllers | Data and authorization | Interface and verification |
+|---|---|---|---|
+| Company profile | `backend.about.{edit,update,preview}`, `Backend/AboutCompanyController`, `Backend/UpdateAboutCompanyRequest` | `AboutCompany`, `about_companies`, `AboutCompanyPolicy` and the verified administrator route group | `backend/about/{edit,preview}`, shared language tabs and media picker, `lang/{fa,ps,en}/about.php`, `AboutCompanyTest` |
+| Homepage About and full introduction | `frontend.home`, `frontend.about`, `Frontend/HomeController`, `PublicNavigation` | Published and visible singleton, optional homepage CTA to the localized About page, conditional named navigation destination | `frontend/home/sections/about`, `frontend/about`, public site CSS, `AboutCompanyTest` |
+| About images | `frontend.about.image`, `Frontend/AboutImageController`, `MediaService` | A visible published About reference authorizes delivery. Both restrictive foreign keys protect draft and published references. | Private media disk and the existing protected administrator media preview |
+
+Additive migration `2026_12_04_000000_create_about_companies_table` seeds an empty draft at ID 1.

@@ -63,7 +63,7 @@ class SaveHeroSlideRequest extends FormRequest
                 // Drafts may omit the type, but a supplied destination must match an allowed type.
                 $types = $type === null ? PublicNavigation::TYPES : [$type];
                 foreach ($types as $candidate) {
-                    if ($navigation->resolve($candidate, $destination, app()->getLocale()) !== null) {
+                    if ($navigation->resolve($candidate, $destination, app()->getLocale(), validateOnly: true) !== null) {
                         continue 2;
                     }
                 }

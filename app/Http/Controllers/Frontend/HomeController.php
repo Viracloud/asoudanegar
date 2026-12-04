@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\AboutCompany;
 use App\Models\Setting;
 use App\Services\PublicHero;
 use App\Services\PublicNavigation;
@@ -12,6 +13,29 @@ use Illuminate\View\View;
 class HomeController extends Controller
 {
     public function __invoke(PublicNavigation $publicNavigation, PublicHero $publicHero): View
+    {
+        $about = AboutCompany::query()->published()->with('primaryImage')->first();
+        $aboutCta = $about?->cta_destination === AboutCompany::PAGE_ROUTE
+            ? route(AboutCompany::PAGE_ROUTE, ['locale' => app()->getLocale()])
+            : null;
+        $slides = $publicHero->slides(app()->getLocale());
+
+        return view('frontend.home.index', $this->siteContext($publicNavigation) + compact('about', 'aboutCta', 'slides'));
+    }
+
+    public function about(PublicNavigation $publicNavigation): View
+    {
+        $about = AboutCompany::query()->published()->with(['primaryImage', 'secondaryImage'])->firstOrFail();
+
+        return view('frontend.about.index', $this->siteContext($publicNavigation) + [
+            'about' => $about,
+            'pageRoute' => AboutCompany::PAGE_ROUTE,
+            'pageTitle' => $about->localized('heading'),
+            'publishedParameters' => array_fill_keys(array_keys(config('locales.supported')), []),
+        ]);
+    }
+
+    private function siteContext(PublicNavigation $publicNavigation): array
     {
         $settings = Setting::current();
         $companyName = $settings->localized('company_name') ?? __('common.brand');
@@ -48,8 +72,6 @@ class HomeController extends Controller
         $address = $settings->localized('address');
 
         $navigation = $publicNavigation->header(app()->getLocale(), (bool) ($address || $contactLinks));
-        $slides = $publicHero->slides(app()->getLocale());
-
-        return view('frontend.home.index', compact('settings', 'companyName', 'theme', 'address', 'contactLinks', 'navigation', 'slides'));
+        return compact('settings', 'companyName', 'theme', 'address', 'contactLinks', 'navigation');
     }
 }

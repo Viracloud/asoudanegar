@@ -41,7 +41,7 @@
             @foreach (['primary', 'secondary'] as $cta)
                 <div class="border-top pt-3 mb-4">
                     <h2 class="h5">{{ __('hero.'.$cta) }}</h2>
-                    <p class="text-muted"><bdi>{{ \App\Services\PublicNavigation::HOME_ROUTE }}</bdi> ·
+                    <p class="text-muted"><bdi>{{ implode(' · ', \App\Services\PublicNavigation::ROUTES) }}</bdi> ·
                         <bdi>{{ implode(' · ', \App\Services\PublicNavigation::ANCHORS) }}</bdi> · <bdi>https://…</bdi></p>
                     <div class="row g-3 mb-3">
                         @include('backend.slides.select', [

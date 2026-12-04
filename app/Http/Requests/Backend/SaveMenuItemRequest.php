@@ -35,7 +35,7 @@ class SaveMenuItemRequest extends FormRequest
     {
         return [function (Validator $validator) {
             if (! $validator->errors()->hasAny(['link_type', 'destination'])
-                && ! app(PublicNavigation::class)->resolve($this->input('link_type'), $this->input('destination'), app()->getLocale())) {
+                && ! app(PublicNavigation::class)->resolve($this->input('link_type'), $this->input('destination'), app()->getLocale(), validateOnly: true)) {
                 $validator->errors()->add('destination', __('navigation.invalid_destination'));
             }
         }];

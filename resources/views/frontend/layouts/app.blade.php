@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         @include('frontend.partials.seo.meta')
         @vite(['resources/css/frontend/site.css', 'resources/js/frontend/navigation.js'])
-        @if (count($slides) > 1)
+        @if (count($slides ?? []) > 1)
             @vite('resources/js/frontend/hero.js')
         @endif
     </head>

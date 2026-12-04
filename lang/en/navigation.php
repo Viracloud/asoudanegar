@@ -15,7 +15,7 @@ return [
     'order_help' => 'Lower numbers appear first among siblings. Ties use creation order.',
     'top_level' => 'Top level',
     'parent_help' => 'A child is hidden when its parent is inactive or unavailable.',
-    'destination_help' => 'Choose frontend.home for a named route, activities or site-footer for a homepage section, or enter a full HTTP or HTTPS URL.',
+    'destination_help' => 'Choose frontend.home or frontend.about for a named route, activities or site-footer for a homepage section, or enter a full HTTP or HTTPS URL.',
     'invalid_destination' => 'Enter an available destination for this link type.',
     'invalid_parent' => 'Choose an eligible top-level item from this menu. An item with children must stay at the top level.',
     'invalid_cta' => 'Only one top-level item without children can be the featured link.',
@@ -38,6 +38,7 @@ return [
     ],
     'destinations' => [
         'frontend.home' => 'Home',
+        'frontend.about' => 'About Company',
         'activities' => 'Activities',
         'site-footer' => 'Contact',
     ],

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\AboutCompany;
 use App\Models\Menu;
 use App\Models\MenuItem;
 use Illuminate\Support\Facades\Route;
@@ -11,14 +12,22 @@ class PublicNavigation
 {
     public const HOME_ROUTE = 'frontend.home';
 
+    public const ROUTES = [self::HOME_ROUTE, AboutCompany::PAGE_ROUTE];
+
     public const ANCHORS = ['activities', 'site-footer'];
 
     public const TYPES = ['route', 'anchor', 'external'];
 
-    public function resolve(string $type, string $destination, string $locale): ?string
+    public function resolve(string $type, string $destination, string $locale, bool $validateOnly = false): ?string
     {
         return match ($type) {
-            'route' => $destination === self::HOME_ROUTE ? $this->home($locale) : null,
+            'route' => match ($destination) {
+                self::HOME_ROUTE => $this->home($locale),
+                AboutCompany::PAGE_ROUTE => $validateOnly || AboutCompany::query()->published()->exists()
+                    ? route(AboutCompany::PAGE_ROUTE, ['locale' => $locale])
+                    : null,
+                default => null,
+            },
             'anchor' => in_array($destination, self::ANCHORS, true) && ($home = $this->home($locale))
                 ? $home.'#'.$destination
                 : null,
@@ -105,6 +114,10 @@ class PublicNavigation
             $this->link('home', __('frontend.home'), 'route', self::HOME_ROUTE, $home),
             $this->link('activities', __('frontend.activities'), 'anchor', 'activities', $home.'#activities'),
         ];
+
+        if ($about = $this->resolve('route', AboutCompany::PAGE_ROUTE, $locale)) {
+            array_splice($links, 1, 0, [$this->link('about', __('about.title'), 'route', AboutCompany::PAGE_ROUTE, $about)]);
+        }
 
         if ($hasContact) {
             $links[] = $this->link('contact', __('frontend.contact'), 'anchor', 'site-footer', $home.'#site-footer', cta: true);
