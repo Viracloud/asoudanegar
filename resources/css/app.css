@@ -1,3 +1,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.auth-brand-logo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 280px);
+    max-height: 100px;
+    margin-inline: auto;
+    object-fit: contain;
+    object-position: center;
+}

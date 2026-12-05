@@ -48,7 +48,11 @@ return [
         'alt' => 'Alternative text',
     ],
     'attributes' => [
-        'logo_id' => 'Official logo',
+        'logo_id' => 'Default logo',
+        'logo_en_id' => 'English logo',
+        'logo_rtl_id' => 'Dari and Pashto logo',
+        'logo_dark_en_id' => 'English logo for dark backgrounds',
+        'logo_dark_rtl_id' => 'Dari and Pashto logo for dark backgrounds',
         'favicon_id' => 'Favicon',
         'brand_preset' => 'Brand colors',
         'phone_primary' => 'Primary telephone',

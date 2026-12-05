@@ -11,8 +11,8 @@
         <main class="flex min-h-screen items-center justify-center px-4 py-8">
             <div class="w-full max-w-md rounded-xl border border-slate-200 border-t-4 border-t-[#b78526] bg-white px-6 py-8 shadow-sm sm:px-8">
                 <header class="mb-6 text-center">
-                    <a href="{{ route('frontend.home', ['locale' => app()->getLocale()]) }}" class="inline-block rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#023064]">
-                        <img src="{{ asset('assets/backend/images/asouda-negar-logo.png') }}" width="1718" height="1704" class="mx-auto h-auto w-20" alt="{{ __('common.brand') }}">
+                    <a href="{{ route('frontend.home', ['locale' => app()->getLocale()]) }}" class="inline-block max-w-full rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#023064]">
+                        <x-site::responsive-image :src="$brandLogo['src']" :width="$brandLogo['width']" :height="$brandLogo['height']" :alt="__('common.brand')" class="auth-brand-logo" eager />
                     </a>
                     <h1 class="mt-4 text-2xl font-semibold text-[#023064]">{{ $title ?? __('common.account') }}</h1>
                 </header>

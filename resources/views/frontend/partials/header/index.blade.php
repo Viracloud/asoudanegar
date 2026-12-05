@@ -1,14 +1,7 @@
 <header class="site-header">
     <x-site::container class="site-header__inner">
-        <a class="site-brand" href="{{ route('frontend.home', ['locale' => app()->getLocale()]) }}" aria-labelledby="site-brand-name">
-            <x-site::responsive-image
-                :src="$logoUrl"
-                :width="$settings->logo?->width ?? 192"
-                :height="$settings->logo?->height ?? 190"
-                :alt="$settings->logo?->alt() ?? ''"
-                eager
-            />
-            <span id="site-brand-name">{{ $companyName }}</span>
+        <a class="site-brand" aria-label="{{ $companyName }}" href="{{ route('frontend.home', ['locale' => app()->getLocale()]) }}">
+            <x-site::responsive-image :src="$brandLogo['src']" :width="$brandLogo['width']" :height="$brandLogo['height']" :alt="$brandLogo['alt'] ?: $companyName" eager />
         </a>
         <x-site::language-selector :page-route="$pageRoute ?? 'frontend.home'" :published-parameters="$publishedParameters ?? []" />
         @if ($navigation ?? [])

@@ -100,7 +100,7 @@ class MediaService
     {
         DB::transaction(function () use ($media) {
             $locked = Media::query()->lockForUpdate()->findOrFail($media->id);
-            if (Setting::query()->where('logo_id', $locked->id)->orWhere('favicon_id', $locked->id)->exists()) {
+            if (Setting::query()->whereAny(Setting::BRAND_MEDIA_FIELDS, $locked->id)->exists()) {
                 throw ValidationException::withMessages(['media' => __('cms.referenced_image')]);
             }
             if (HeroSlide::query()->referencesImage($locked->id)->exists()) {

@@ -69,13 +69,16 @@ test('settings are edited once and rendered in the current public locale', funct
     $logo->update(['alt_ps' => 'د شرکت نښان']);
     $this->actingAs(phaseFiveAdministrator());
 
-    $this->get(route('backend.settings.edit'))->assertOk()->assertSee('logo.png');
+    $this->get(route('backend.settings.edit'))->assertOk()->assertSee('logo.png')
+        ->assertSee('name="logo_rtl_id"', false)
+        ->assertSee('name="logo_dark_en_id"', false);
     $this->put(route('backend.settings.update'), [
         'brand_preset' => 'navy',
         'company_name_fa' => 'شرکت نمونه', 'company_name_ps' => 'ازمایښتي شرکت', 'company_name_en' => 'Example Company',
         'seo_title_fa' => 'عنوان نمونه', 'seo_title_ps' => 'ازمایښتي سرلیک', 'seo_title_en' => 'Example title',
         'seo_description_fa' => 'شرح نمونه', 'seo_description_ps' => 'ازمایښتي لنډیز', 'seo_description_en' => 'Text with <markup>',
         'logo_id' => $logo->id, 'favicon_id' => $favicon->id,
+        'logo_rtl_id' => $logo->id, 'logo_dark_en_id' => $logo->id,
         'phone_primary' => '+93 700 000 000',
         'email' => 'company@example.test',
         'website_url' => 'https://example.test',
@@ -83,7 +86,10 @@ test('settings are edited once and rendered in the current public locale', funct
     ])->assertRedirect(route('backend.settings.edit'))->assertSessionHasNoErrors();
 
     expect(Setting::current()->id)->toBe(1);
-    expect(Setting::current()->logo->is($logo))->toBeTrue();
+    $settings = Setting::current();
+    expect($settings->logo->is($logo))->toBeTrue()
+        ->and($settings->logoRtl->is($logo))->toBeTrue()
+        ->and($settings->logoDarkEn->is($logo))->toBeTrue();
     $this->get('/fa')->assertOk()->assertSee('<title>عنوان نمونه</title>', false);
     $this->get('/ps')->assertOk()->assertSee('<title>ازمایښتي سرلیک</title>', false)->assertSee('د شرکت نښان');
     $this->get('/en')->assertOk()->assertSee('<title>Example title</title>', false)

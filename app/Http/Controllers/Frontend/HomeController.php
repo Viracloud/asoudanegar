@@ -213,9 +213,8 @@ class HomeController extends Controller
         $address = $settings->localized('address');
 
         $locale = app()->getLocale();
-        $logoUrl = $settings->logo
-            ? route('frontend.branding.image', ['locale' => $locale, 'kind' => 'logo'])
-            : asset('assets/frontend/images/brand-logo.png');
+        $brandLogo = $settings->brandLogo($locale);
+        $footerLogo = $settings->footer_company_visible ? $settings->brandLogo($locale, dark: true) : null;
         $hasContact = $settings->footer_contact_visible && (bool) ($address || $contactLinks || $settings->localized('business_hours'));
         $navigation = $publicNavigation->header($locale, $hasContact);
         $footerMenu = $settings->footer_quick_visible ? $publicNavigation->footer($locale, $hasContact) : [];
@@ -228,7 +227,7 @@ class HomeController extends Controller
             );
         }
 
-        return compact('settings', 'companyName', 'theme', 'logoUrl', 'address', 'contactLinks', 'navigation', 'hasContact', 'footerMenu', 'footerBusiness');
+        return compact('settings', 'companyName', 'theme', 'brandLogo', 'footerLogo', 'address', 'contactLinks', 'navigation', 'hasContact', 'footerMenu', 'footerBusiness');
     }
 
     private function footerDestinations(Builder $query, string $route, string $locale): array

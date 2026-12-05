@@ -12,14 +12,8 @@
             <div class="site-footer__grid">
                 @if ($settings->footer_company_visible)
                     <div>
-                        <a class="site-footer__brand" href="{{ route('frontend.home', ['locale' => app()->getLocale()]) }}">
-                            <x-site::responsive-image
-                                :src="$logoUrl"
-                                :width="$settings->logo?->width ?? 192"
-                                :height="$settings->logo?->height ?? 190"
-                                alt=""
-                            />
-                            <span>{{ $companyName }}</span>
+                        <a @class(['site-footer__brand', 'site-footer__brand--light' => ! $footerLogo['dark']]) aria-label="{{ $companyName }}" href="{{ route('frontend.home', ['locale' => app()->getLocale()]) }}">
+                            <x-site::responsive-image :src="$footerLogo['src']" :width="$footerLogo['width']" :height="$footerLogo['height']" :alt="$footerLogo['alt'] ?: $companyName" />
                         </a>
                         @if ($intro = $settings->localized('description'))
                             <p>{{ $intro }}</p>

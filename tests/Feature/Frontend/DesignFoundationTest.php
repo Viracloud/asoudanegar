@@ -15,7 +15,8 @@ test('the guest homepage uses the public shell and local fallback branding', fun
         ->assertSee('data-theme="navy-gold"', false)
         ->assertSee('href="#main-content"', false)
         ->assertSee('<h1 id="intro-title">Asouda Negar Trading Company</h1>', false)
-        ->assertSee('assets/frontend/images/brand-logo.png')
+        ->assertSee('assets/frontend/images/brand-logo-en.png')
+        ->assertDontSee('assets/frontend/images/brand-logo-rtl.png')
         ->assertSee('assets/frontend/images/favicon.png')
         ->assertSee('assets/frontend/images/industry-600.jpg')
         ->assertSee('fetchpriority="high"', false)
@@ -97,6 +98,40 @@ test('only selected branding images are exposed through public routes', function
     Setting::current()->update(['logo_id' => null, 'favicon_id' => null]);
     $this->get('/ps/branding/logo')->assertNotFound();
     $this->get('/ps/branding/favicon')->assertNotFound();
+});
+
+test('localized and dark branding resolve independently and fall back when files are missing', function () {
+    Storage::fake('media');
+    $service = app(MediaService::class);
+    $makeLogo = fn (string $name) => $service->store(UploadedFile::fake()->image($name.'.png', 90, 30), []);
+    $default = $makeLogo('default');
+    $english = $makeLogo('english');
+    $rtl = $makeLogo('rtl');
+    $darkRtl = $makeLogo('dark-rtl');
+    Setting::current()->update([
+        'logo_id' => $default->id,
+        'logo_en_id' => $english->id,
+        'logo_rtl_id' => $rtl->id,
+        'logo_dark_rtl_id' => $darkRtl->id,
+    ]);
+
+    foreach (['en' => $english, 'fa' => $rtl, 'ps' => $rtl] as $locale => $expected) {
+        $this->get('/'.$locale.'/branding/logo')->assertOk()
+            ->assertStreamedContent(Storage::disk('media')->get($expected->path));
+    }
+
+    $this->get('/en/branding/logo-dark')->assertNotFound();
+    $this->get('/fa/branding/logo-dark')->assertOk()
+        ->assertStreamedContent(Storage::disk('media')->get($darkRtl->path));
+    $this->get('/fa')->assertSee('/fa/branding/logo-dark');
+    $this->get('/en')->assertDontSee('/en/branding/logo-dark');
+
+    expect(fn () => $service->delete($rtl))->toThrow(\Illuminate\Validation\ValidationException::class);
+    Storage::disk('media')->delete($english->path);
+    $this->get('/en/branding/logo')->assertOk()
+        ->assertStreamedContent(Storage::disk('media')->get($default->path));
+    Storage::disk('media')->delete($default->path);
+    $this->get('/en')->assertOk()->assertSee('brand-logo-en.png');
 });
 
 test('the reusable form field associates its label and validation feedback', function () {

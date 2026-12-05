@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 class Setting extends Model
 {
@@ -46,6 +47,10 @@ class Setting extends Model
 
     public $incrementing = false;
 
+    public const LOCALIZED_LOGO_FIELDS = ['logo_en_id', 'logo_rtl_id', 'logo_dark_en_id', 'logo_dark_rtl_id'];
+
+    public const BRAND_MEDIA_FIELDS = ['logo_id', ...self::LOCALIZED_LOGO_FIELDS, 'favicon_id'];
+
     protected $fillable = [
         'company_name_fa', 'company_name_ps', 'company_name_en',
         'slogan_fa', 'slogan_ps', 'slogan_en',
@@ -53,7 +58,7 @@ class Setting extends Model
         'address_fa', 'address_ps', 'address_en',
         'seo_title_fa', 'seo_title_ps', 'seo_title_en',
         'seo_description_fa', 'seo_description_ps', 'seo_description_en',
-        'logo_id', 'favicon_id', 'brand_preset', 'email', 'hero_autoplay', 'hero_interval',
+        ...self::BRAND_MEDIA_FIELDS, 'brand_preset', 'email', 'hero_autoplay', 'hero_interval',
         'quality_visible', 'quality_heading_fa', 'quality_heading_ps', 'quality_heading_en',
         'quality_intro_fa', 'quality_intro_ps', 'quality_intro_en',
         'contact_heading_fa', 'contact_heading_ps', 'contact_heading_en',
@@ -85,7 +90,7 @@ class Setting extends Model
 
     public static function current(): self
     {
-        return static::query()->with(['logo', 'favicon'])->findOrFail(self::ID);
+        return static::query()->with(['logo', 'logoEn', 'logoRtl', 'logoDarkEn', 'logoDarkRtl', 'favicon'])->findOrFail(self::ID);
     }
 
     public function localized(string $field): ?string
@@ -96,6 +101,71 @@ class Setting extends Model
     public function logo(): BelongsTo
     {
         return $this->belongsTo(Media::class, 'logo_id');
+    }
+
+    public function logoEn(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'logo_en_id');
+    }
+
+    public function logoRtl(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'logo_rtl_id');
+    }
+
+    public function logoDarkEn(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'logo_dark_en_id');
+    }
+
+    public function logoDarkRtl(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'logo_dark_rtl_id');
+    }
+
+    public function brandLogoMedia(string $locale, bool $dark = false): ?Media
+    {
+        if ($dark) {
+            $candidates = [$locale === 'en' ? $this->logoDarkEn : $this->logoDarkRtl];
+        } else {
+            $candidates = [$locale === 'en' ? $this->logoEn : $this->logoRtl, $this->logo];
+        }
+
+        foreach ($candidates as $media) {
+            if ($media && ! $media->deletion_started_at && Storage::disk('media')->exists($media->path)) {
+                return $media;
+            }
+        }
+
+        return null;
+    }
+
+    /** @return array{src: string, width: int, height: int, alt: ?string, dark: bool} */
+    public function brandLogo(string $locale, bool $dark = false): array
+    {
+        $media = $dark ? $this->brandLogoMedia($locale, dark: true) : null;
+        $hasDarkVariant = $media !== null;
+        $media ??= $this->brandLogoMedia($locale);
+
+        if ($media) {
+            return [
+                'src' => route('frontend.branding.image', ['locale' => $locale, 'kind' => $hasDarkVariant ? 'logo-dark' : 'logo']),
+                'width' => $media->width,
+                'height' => $media->height,
+                'alt' => $media->alt(),
+                'dark' => $hasDarkVariant,
+            ];
+        }
+
+        $variant = $locale === 'en' ? 'en' : 'rtl';
+
+        return [
+            'src' => asset("assets/frontend/images/brand-logo-{$variant}.png"),
+            'width' => 840,
+            'height' => $variant === 'en' ? 284 : 258,
+            'alt' => null,
+            'dark' => false,
+        ];
     }
 
     public function favicon(): BelongsTo

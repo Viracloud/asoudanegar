@@ -190,3 +190,11 @@ Verification passed on the guarded MariaDB profile with PHP 8.5.12. The focused 
 Loopback Chrome passed 12 responsive footer checks across Dari, Pashto and English at 360, 768, 1024 and 1440 pixels. It also checked six localized detail destinations and three all-columns-hidden states. The checks covered layout direction, no horizontal overflow, link names and targets, keyboard focus, visibility, and browser console and request errors. The minimum measured footer text contrast was 10.21:1. Screenshots and results are under `storage/framework/testing/phase15/`. The loopback processes stopped and the guarded test fixtures were removed.
 
 Phase 15 is ready for local owner acceptance. Publishing final footer links and localized business copy is editorial work. Production deployment and native-speaker copy review have not been verified.
+
+## Localized company logo integration
+
+The public header, mobile navigation and footer, Breeze guest layout, and Arefin sidebar use the logo for the active language. The bundled transparent PNGs are 840 × 284 pixels and 140,909 bytes for English, and 840 × 258 pixels and 142,166 bytes for Dari and Pashto. The original files remain in the owner's assets folder. The supplied navy artwork uses a white backing on dark surfaces until a compatible variant is selected.
+
+General Settings uses the existing media picker for the English and shared Dari/Pashto logos and optional dark variants. Each standard logo falls back to the existing selected default and then the bundled image for its language. Only selected, available media are served by the localized branding endpoint. The additive migration ran on verified local MariaDB and preserved existing row counts.
+
+The guarded Pest suite passed 175 tests and 2,660 assertions. Vite 8.4.0, PHP syntax and Git whitespace checks passed. Loopback Chrome passed 66 checks in all three languages at 360, 768, 1024 and 1440 pixels. It checked image selection, size and aspect ratio, sticky behavior, mobile navigation, footer, login and sidebar, with no horizontal overflow or unexpected browser errors. Screenshots and results are under `storage/framework/testing/logo/`. The loopback listeners stopped and the synthetic administrator and sessions were removed. This work is ready for local acceptance.

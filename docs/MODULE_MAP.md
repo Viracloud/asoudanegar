@@ -162,3 +162,10 @@ Additive migration: 2026_12_04_000001_create_business_areas_table. No automatic 
 | Footer headings, visibility and copyright | `backend.settings.edit`, `backend.settings.update` | General Settings → Footer. Company introduction, logo, address, contact and social values come from the existing settings tabs. |
 | Quick links | `backend.menus.*`, `backend.menus.items.*` | Choose the Footer location. The existing hierarchy, sort order, active flags and destination validation apply. Legal links can be entered as verified external URLs. |
 | Public footer | `frontend/partials/footer`, `Frontend/HomeController`, `PublicNavigation` | The shared public shell renders published business areas and services in CMS order, links and localized settings. Regression coverage is in `FooterTest`. |
+
+## Localized company logo
+
+| Module | Routes and handlers | Data and access | Views, assets and tests |
+|---|---|---|---|
+| Logo settings | `backend.settings.edit`, `backend.settings.update`, `SettingController`, `UpdateSettingRequest` | Existing settings singleton, verified administrator gate, four optional restrictive media references in `2026_12_05_000002_add_localized_logos_to_settings` | General Settings Branding tab, existing media picker, `SettingsAndMediaTest` |
+| Localized branding | `frontend.branding.image`, `BrandImageController`, `HomeController`, layout composer in `AppServiceProvider` | Only the selected public brand media for the route locale, with bundled English and shared Dari/Pashto assets as the final fallback | Public header, mobile navigation and footer, Breeze guest layout, Arefin sidebar, `DesignFoundationTest`, `AdminAccessTest` |

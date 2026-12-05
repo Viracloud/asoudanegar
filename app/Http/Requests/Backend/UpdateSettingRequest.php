@@ -16,13 +16,15 @@ class UpdateSettingRequest extends FormRequest
     public function rules(): array
     {
         $rules = [
-            'logo_id' => ['nullable', 'integer', Rule::exists('media', 'id')->whereNull('deletion_started_at')],
-            'favicon_id' => ['nullable', 'integer', Rule::exists('media', 'id')->whereNull('deletion_started_at')],
             'brand_preset' => ['required', Rule::in(Setting::BRAND_PRESETS)],
             'email' => ['nullable', 'string', 'max:254', 'email:rfc'],
             'contact_map_verified' => ['sometimes', 'boolean'],
             'inquiry_notifications' => ['sometimes', 'boolean'],
         ];
+
+        foreach (Setting::BRAND_MEDIA_FIELDS as $field) {
+            $rules[$field] = ['nullable', 'integer', Rule::exists('media', 'id')->whereNull('deletion_started_at')];
+        }
 
         foreach (Setting::FOOTER_VISIBILITY as $field) {
             $rules[$field] = ['sometimes', 'boolean'];

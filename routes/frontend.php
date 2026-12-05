@@ -31,6 +31,6 @@ Route::prefix('{locale}')->where(['locale' => implode('|', array_keys(config('lo
         Route::get('/products/{slug}', [HomeController::class, 'product'])->name('products.show');
         Route::get('/about', [HomeController::class, 'about'])->name('about');
         Route::get('/about/images/{media}', AboutImageController::class)->whereNumber('media')->name('about.image');
-        Route::get('/branding/{kind}', BrandImageController::class)->whereIn('kind', ['logo', 'favicon'])->name('branding.image');
+        Route::get('/branding/{kind}', BrandImageController::class)->whereIn('kind', ['logo', 'logo-dark', 'favicon'])->name('branding.image');
         Route::get('/hero/images/{media}', HeroImageController::class)->whereNumber('media')->name('hero.image');
     });

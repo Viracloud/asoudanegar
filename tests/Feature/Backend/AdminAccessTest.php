@@ -123,7 +123,7 @@ test('the integrated dashboard renders the authenticated identity and functional
 test('the public login renders the company identity and no registration link', function () {
     $this->get(route('login'))->assertOk()
         ->assertSee('شرکت تجارتی آسوده نگار')
-        ->assertSee(asset('assets/backend/images/asouda-negar-logo.png'))
+        ->assertSee(asset('assets/frontend/images/brand-logo-rtl.png'))
         ->assertSee('method="POST" action="'.route('login').'"', false)
         ->assertSee(route('password.request'))
         ->assertDontSee('href="'.url('/register').'"', false)

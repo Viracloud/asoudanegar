@@ -26,9 +26,9 @@ class SettingController extends Controller
         $attributes = $request->validated();
 
         DB::transaction(function () use ($attributes) {
-            $ids = array_filter([$attributes['logo_id'] ?? null, $attributes['favicon_id'] ?? null]);
+            $ids = array_filter(array_intersect_key($attributes, array_flip(Setting::BRAND_MEDIA_FIELDS)));
             $available = Media::query()->available()->whereKey($ids)->orderBy('id')->lockForUpdate()->pluck('id');
-            foreach (['logo_id', 'favicon_id'] as $field) {
+            foreach (Setting::BRAND_MEDIA_FIELDS as $field) {
                 if (isset($attributes[$field]) && ! $available->contains($attributes[$field])) {
                     throw ValidationException::withMessages([$field => __('cms.unavailable_image')]);
                 }

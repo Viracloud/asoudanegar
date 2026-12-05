@@ -1,8 +1,7 @@
 <aside id="admin-sidebar" class="sidebar" aria-labelledby="admin-brand">
     <div class="sidebar-header">
-        <a class="backend-brand" href="{{ route('backend.dashboard') }}">
-            <img src="{{ asset('assets/backend/images/asouda-negar-logo.png') }}" width="1718" height="1704" alt="">
-            <span id="admin-brand" class="sidebar-brand">{{ __('backend.brand_short') }}</span>
+        <a id="admin-brand" @class(['backend-brand', 'backend-brand--light' => ! $brandLogo['dark']]) href="{{ route('backend.dashboard') }}">
+            <x-site::responsive-image :src="$brandLogo['src']" :width="$brandLogo['width']" :height="$brandLogo['height']" :alt="__('common.brand')" eager />
         </a>
         <button type="button" class="sidebar-close" data-sidebar-close aria-label="{{ __('backend.close_navigation') }}">{{ __('common.close') }}</button>
     </div>

@@ -12,7 +12,11 @@ class BrandImageController extends Controller
     public function __invoke(string $locale, string $kind, MediaService $service): StreamedResponse
     {
         $settings = Setting::current();
-        $media = $kind === 'logo' ? $settings->logo : $settings->favicon;
+        $media = match ($kind) {
+            'logo' => $settings->brandLogoMedia($locale),
+            'logo-dark' => $settings->brandLogoMedia($locale, dark: true),
+            'favicon' => $settings->favicon,
+        };
         abort_if($media === null, 404);
 
         return $service->image($media, public: true);

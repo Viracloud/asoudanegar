@@ -25,7 +25,9 @@
             <section id="panel-branding">
                 <h2 class="h5 mb-3">{{ __('cms.tabs.branding') }}</h2>
                 <div class="row g-3 mb-3">
-                    @include('backend.components.media-picker', ['field' => 'logo_id', 'value' => $settings->logo_id])
+                    @foreach (['logo_id', ...\App\Models\Setting::LOCALIZED_LOGO_FIELDS] as $field)
+                        @include('backend.components.media-picker', ['field' => $field, 'value' => $settings->$field])
+                    @endforeach
                     @include('backend.components.media-picker', ['field' => 'favicon_id', 'value' => $settings->favicon_id])
                     <div class="col-12 col-md-6">
                         <label class="form-label" for="brand_preset">{{ __('cms.attributes.brand_preset') }}</label>
