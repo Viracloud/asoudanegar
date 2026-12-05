@@ -12,6 +12,7 @@ use App\Models\Service;
 use App\Models\Setting;
 use App\Services\PublicHero;
 use App\Services\PublicNavigation;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -211,7 +212,35 @@ class HomeController extends Controller
 
         $address = $settings->localized('address');
 
-        $navigation = $publicNavigation->header(app()->getLocale(), (bool) ($address || $contactLinks));
-        return compact('settings', 'companyName', 'theme', 'address', 'contactLinks', 'navigation');
+        $locale = app()->getLocale();
+        $logoUrl = $settings->logo
+            ? route('frontend.branding.image', ['locale' => $locale, 'kind' => 'logo'])
+            : asset('assets/frontend/images/brand-logo.png');
+        $hasContact = $settings->footer_contact_visible && (bool) ($address || $contactLinks || $settings->localized('business_hours'));
+        $navigation = $publicNavigation->header($locale, $hasContact);
+        $footerMenu = $settings->footer_quick_visible ? $publicNavigation->footer($locale, $hasContact) : [];
+        $footerBusiness = [];
+
+        if ($settings->footer_business_visible) {
+            $footerBusiness = array_merge(
+                $this->footerDestinations(BusinessArea::query(), 'frontend.business-areas.show', $locale),
+                $this->footerDestinations(Service::query(), 'frontend.services.show', $locale),
+            );
+        }
+
+        return compact('settings', 'companyName', 'theme', 'logoUrl', 'address', 'contactLinks', 'navigation', 'hasContact', 'footerMenu', 'footerBusiness');
+    }
+
+    private function footerDestinations(Builder $query, string $route, string $locale): array
+    {
+        $title = 'title_'.$locale;
+        $slug = 'slug_'.$locale;
+
+        return $query->published()->ordered()->get([$title, $slug])
+            ->filter(fn ($record) => filled($record->$title) && filled($record->$slug))
+            ->map(fn ($record) => [
+                'label' => $record->$title,
+                'href' => route($route, ['locale' => $locale, 'slug' => $record->$slug]),
+            ])->all();
     }
 }

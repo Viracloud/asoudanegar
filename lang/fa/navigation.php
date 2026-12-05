@@ -29,6 +29,7 @@ return [
     'toggle' => 'منو',
     'toggle_children' => 'زیرمنوی :label',
     'locations' => [
+        'footer' => 'پابرگ',
         'header' => 'سربرگ',
     ],
     'types' => [

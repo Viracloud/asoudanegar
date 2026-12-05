@@ -154,3 +154,11 @@ Additive migration: 2026_12_04_000001_create_business_areas_table. No automatic 
 | Public inquiry form | frontend.home#contact, frontend.contact, frontend.contact.store, StoreInquiryRequest, Frontend/ContactController | Locale-aware guest form. CSRF, five attempts per minute per IP across locales, honeypot, bounded fields and no attachments. Submission is stored before optional notification to the configured company email. | frontend/home/sections/contact, frontend/pages/contact, ContactTest |
 | Private inquiry inbox | backend.inquiries.*, Backend/InquiryController, InquiryPolicy | Verified administrator access, search by name/email/subject, pagination by newest ID, explicit read/unread and confirmed permanent deletion. Private responses disable caching. | backend/inquiries, ContactTest |
 | Schema | 2026_12_05_000000_add_contact_settings_and_create_inquiries_table | Nullable localized settings, disabled map confirmation and alerts by default, separate inquiries table with no user-account requirement. No seeded inquiries. | Guarded MariaDB refresh and preserved development record counts |
+
+### Phase 15 — Dynamic footer
+
+| Surface | Existing entry point | Data and checks |
+| --- | --- | --- |
+| Footer headings, visibility and copyright | `backend.settings.edit`, `backend.settings.update` | General Settings → Footer. Company introduction, logo, address, contact and social values come from the existing settings tabs. |
+| Quick links | `backend.menus.*`, `backend.menus.items.*` | Choose the Footer location. The existing hierarchy, sort order, active flags and destination validation apply. Legal links can be entered as verified external URLs. |
+| Public footer | `frontend/partials/footer`, `Frontend/HomeController`, `PublicNavigation` | The shared public shell renders published business areas and services in CMS order, links and localized settings. Regression coverage is in `FooterTest`. |

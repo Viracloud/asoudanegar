@@ -7,9 +7,9 @@
         @method('PUT')
         <div class="card-header">
             <div data-tab-list aria-label="{{ __('cms.settings') }}" hidden>
-                @foreach (['company', 'branding', 'contact', 'social', 'seo'] as $tab)
+                @foreach (['company', 'branding', 'contact', 'social', 'footer', 'seo'] as $tab)
                     <button type="button" class="cms-tab" id="tab-{{ $tab }}" aria-controls="panel-{{ $tab }}">
-                        {{ __('cms.tabs.'.$tab) }}
+                        {{ $tab === 'footer' ? __('footer.title') : __('cms.tabs.'.$tab) }}
                     </button>
                 @endforeach
             </div>
@@ -78,6 +78,22 @@
                         @include('backend.components.cms-field', ['field' => $field, 'value' => $settings->$field, 'type' => 'url', 'limit' => 2048])
                     @endforeach
                 </div>
+            </section>
+            <section id="panel-footer">
+                <h2 class="h5 mb-3">{{ __('footer.title') }}</h2>
+                <p class="text-muted">{{ __('footer.settings_hint') }}</p>
+                <p><a href="{{ route('backend.menus.index') }}">{{ __('footer.manage_links') }}</a></p>
+                @include('backend.components.localized-fields', [
+                    'record' => $settings, 'fields' => \App\Models\Setting::FOOTER_FIELDS, 'fieldLabels' => __('footer.fields'),
+                ])
+                @foreach (\App\Models\Setting::FOOTER_VISIBILITY as $option)
+                    <div class="form-check mb-3">
+                        <input type="hidden" name="{{ $option }}" value="0">
+                        <input type="checkbox" class="form-check-input" name="{{ $option }}" id="{{ $option }}" value="1" @checked(old($option, $settings->$option))>
+                        <label class="form-check-label" for="{{ $option }}">{{ __('footer.fields.'.$option) }}</label>
+                        @error($option)<div class="text-danger">{{ $message }}</div>@enderror
+                    </div>
+                @endforeach
             </section>
             <section id="panel-seo">
                 <h2 class="h5 mb-3">{{ __('cms.tabs.seo') }}</h2>

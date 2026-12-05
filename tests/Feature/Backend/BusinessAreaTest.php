@@ -77,7 +77,10 @@ test('published areas are ordered and localized and homepage visibility is indep
         'title_en' => 'Second visible', 'slug_en' => 'export', 'slug_fa' => 'صادرات',
         'slug_ps' => 'لېږد', 'display_order' => 20, 'show_on_homepage' => 0,
     ]));
-    $this->get('/en')->assertSee('First visible')->assertDontSee('Second visible');
+    $homepage = $this->get('/en')->assertOk();
+    expect(str($homepage->getContent())->before('</main>')->toString())
+        ->toContain('First visible')->not->toContain('Second visible');
+    $homepage->assertSee('Second visible');
     $this->get('/en/business-areas')->assertSeeInOrder(['First visible', 'Second visible']);
     $this->get('/en/business-areas/manufacturing')->assertOk()->assertSee('<script>escaped</script>')
         ->assertDontSee('<script>escaped</script>', false)

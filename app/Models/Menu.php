@@ -9,6 +9,10 @@ class Menu extends Model
 {
     public const HEADER = 'header';
 
+    public const FOOTER = 'footer';
+
+    public const LOCATIONS = [self::HEADER, self::FOOTER];
+
     protected $fillable = ['identifier', 'location', 'is_active'];
 
     protected function casts(): array

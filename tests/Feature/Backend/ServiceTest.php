@@ -77,7 +77,10 @@ test('published services are ordered and localized and homepage visibility is in
         'title_en' => 'Second visible', 'slug_en' => 'export', 'slug_fa' => 'صادرات',
         'slug_ps' => 'لېږد', 'display_order' => 20, 'show_on_homepage' => 0,
     ]));
-    $this->get('/en')->assertSee('First visible')->assertDontSee('Second visible');
+    $homepage = $this->get('/en')->assertOk();
+    expect(str($homepage->getContent())->before('</main>')->toString())
+        ->toContain('First visible')->not->toContain('Second visible');
+    $homepage->assertSee('Second visible');
     $this->get('/en/services')->assertSeeInOrder(['First visible', 'Second visible']);
     $this->get('/en/services/sample-service')->assertOk()->assertSee('<script>escaped</script>')
         ->assertDontSee('<script>escaped</script>', false)
@@ -116,8 +119,9 @@ test('service lists paginate after filtering and retain their ordering', functio
         ]));
     }
 
-    $this->get('/en/services')->assertSeeInOrder(['Matching service 01', 'Matching service 12'])
-        ->assertDontSee('Matching service 13');
+    $listing = $this->get('/en/services')->assertSeeInOrder(['Matching service 01', 'Matching service 12']);
+    expect(str($listing->getContent())->before('</main>')->toString())->not->toContain('Matching service 13');
+    $listing->assertSee('Matching service 13');
     $this->get('/ps/services')->assertOk()->assertSee(__('pagination.next', [], 'ps'));
     $this->get('/en/services?page=2')->assertSee('Matching service 13')->assertDontSee('Matching service 14');
     $this->actingAs(aboutAdmin())->withSession(['backend_locale' => 'en'])

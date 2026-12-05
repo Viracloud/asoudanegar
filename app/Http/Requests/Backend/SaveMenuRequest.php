@@ -22,7 +22,7 @@ class SaveMenuRequest extends FormRequest
 
         return [
             'identifier' => ['required', 'string', 'max:64', 'regex:/\A[a-z][a-z0-9-]*\z/', Rule::unique('menus')->ignore($menu)],
-            'location' => ['required', Rule::in([Menu::HEADER]), Rule::unique('menus')->ignore($menu)],
+            'location' => ['required', Rule::in(Menu::LOCATIONS), Rule::unique('menus')->ignore($menu)],
             'is_active' => ['required', 'boolean'],
         ];
     }

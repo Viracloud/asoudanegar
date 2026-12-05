@@ -54,10 +54,20 @@ class PublicNavigation
 
     public function header(string $locale, bool $hasContact): array
     {
-        $menu = Menu::query()->where('location', Menu::HEADER)->first();
+        return $this->menu(Menu::HEADER, $locale, $hasContact) ?? $this->fallback($locale);
+    }
+
+    public function footer(string $locale, bool $hasContact): array
+    {
+        return $this->menu(Menu::FOOTER, $locale, $hasContact) ?? [];
+    }
+
+    private function menu(string $location, string $locale, bool $hasContact): ?array
+    {
+        $menu = Menu::query()->where('location', $location)->first();
 
         if (! $menu) {
-            return $this->fallback($locale);
+            return null;
         }
 
         if (! $menu->is_active) {

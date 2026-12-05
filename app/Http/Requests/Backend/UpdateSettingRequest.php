@@ -24,6 +24,10 @@ class UpdateSettingRequest extends FormRequest
             'inquiry_notifications' => ['sometimes', 'boolean'],
         ];
 
+        foreach (Setting::FOOTER_VISIBILITY as $field) {
+            $rules[$field] = ['sometimes', 'boolean'];
+        }
+
         foreach (Setting::PHONE_FIELDS as $field) {
             $rules[$field] = ['nullable', 'string', 'max:32', 'regex:/\A\+?[0-9][0-9 ()-]{4,30}[0-9]\z/'];
         }
@@ -38,7 +42,7 @@ class UpdateSettingRequest extends FormRequest
         $rules['map_url'][] = 'required_if:contact_map_verified,1,true';
         $rules['email'][] = 'required_if:inquiry_notifications,1,true';
 
-        foreach (Setting::LOCALIZED_FIELDS + Setting::CONTACT_FIELDS as $field => $limit) {
+        foreach (Setting::LOCALIZED_FIELDS + Setting::CONTACT_FIELDS + Setting::FOOTER_FIELDS as $field => $limit) {
             $keys = array_map(fn ($locale) => "{$field}_{$locale}", array_keys(config('locales.supported')));
             foreach ($keys as $key) {
                 $others = implode(',', array_diff($keys, [$key]));
@@ -51,6 +55,6 @@ class UpdateSettingRequest extends FormRequest
 
     public function attributes(): array
     {
-        return __('cms.attributes');
+        return __('cms.attributes') + __('footer.fields');
     }
 }

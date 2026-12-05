@@ -18,6 +18,20 @@ class Setting extends Model
         'seo_description' => 320,
     ];
 
+    public const FOOTER_FIELDS = [
+        'footer_quick_heading' => 160,
+        'footer_business_heading' => 160,
+        'footer_contact_heading' => 160,
+        'footer_copyright' => 160,
+    ];
+
+    public const FOOTER_VISIBILITY = [
+        'footer_company_visible',
+        'footer_quick_visible',
+        'footer_business_visible',
+        'footer_contact_visible',
+    ];
+
     public const PHONE_FIELDS = ['phone_primary', 'phone_secondary', 'whatsapp'];
 
     public const CONTACT_FIELDS = [
@@ -46,6 +60,11 @@ class Setting extends Model
         'contact_intro_fa', 'contact_intro_ps', 'contact_intro_en',
         'business_hours_fa', 'business_hours_ps', 'business_hours_en',
         'contact_map_verified', 'inquiry_notifications',
+        'footer_quick_heading_fa', 'footer_quick_heading_ps', 'footer_quick_heading_en',
+        'footer_business_heading_fa', 'footer_business_heading_ps', 'footer_business_heading_en',
+        'footer_contact_heading_fa', 'footer_contact_heading_ps', 'footer_contact_heading_en',
+        'footer_copyright_fa', 'footer_copyright_ps', 'footer_copyright_en',
+        ...self::FOOTER_VISIBILITY,
         ...self::PHONE_FIELDS, ...self::URL_FIELDS,
     ];
 
@@ -54,6 +73,7 @@ class Setting extends Model
         return [
             'hero_autoplay' => 'boolean', 'hero_interval' => 'integer', 'quality_visible' => 'boolean',
             'contact_map_verified' => 'boolean', 'inquiry_notifications' => 'boolean',
+            ...array_fill_keys(self::FOOTER_VISIBILITY, 'boolean'),
         ];
     }
 

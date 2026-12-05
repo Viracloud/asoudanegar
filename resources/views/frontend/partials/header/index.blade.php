@@ -2,7 +2,7 @@
     <x-site::container class="site-header__inner">
         <a class="site-brand" href="{{ route('frontend.home', ['locale' => app()->getLocale()]) }}" aria-labelledby="site-brand-name">
             <x-site::responsive-image
-                :src="$settings->logo ? route('frontend.branding.image', ['locale' => app()->getLocale(), 'kind' => 'logo']) : asset('assets/frontend/images/brand-logo.png')"
+                :src="$logoUrl"
                 :width="$settings->logo?->width ?? 192"
                 :height="$settings->logo?->height ?? 190"
                 :alt="$settings->logo?->alt() ?? ''"

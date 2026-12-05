@@ -29,6 +29,7 @@ return [
     'toggle' => 'Menu',
     'toggle_children' => ':label submenu',
     'locations' => [
+        'footer' => 'Footer',
         'header' => 'Header',
     ],
     'types' => [

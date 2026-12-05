@@ -3,7 +3,7 @@
 @section('content')
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <h1 class="h3 mb-0">{{ __('navigation.menus') }}</h1>
-        @unless ($menus->contains('location', 'header'))
+        @unless ($menus->count() === count(\App\Models\Menu::LOCATIONS))
             <a class="btn btn-primary" href="{{ route('backend.menus.create') }}">{{ __('navigation.create_menu') }}</a>
         @endunless
     </div>

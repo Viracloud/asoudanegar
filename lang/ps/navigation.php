@@ -29,6 +29,7 @@ return [
     'toggle' => 'غورنۍ',
     'toggle_children' => 'د :label فرعي غورنۍ',
     'locations' => [
+        'footer' => 'پاورقی',
         'header' => 'د پاڼې سر',
     ],
     'types' => [

@@ -14,7 +14,9 @@
                 <div class="col-12 col-md-6">
                     <label for="location" class="form-label">{{ __('navigation.attributes.location') }}</label>
                     <select id="location" name="location" class="form-select" required>
-                        <option value="{{ $menu->location }}">{{ __('navigation.locations.'.$menu->location) }}</option>
+                        @foreach (\App\Models\Menu::LOCATIONS as $location)
+                            <option value="{{ $location }}" @selected(old('location', $menu->location) === $location)>{{ __('navigation.locations.'.$location) }}</option>
+                        @endforeach
                     </select>
                 </div>
             </div>
