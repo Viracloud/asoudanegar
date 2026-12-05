@@ -39,11 +39,13 @@ return [
     'destinations' => [
         'frontend.services.index' => 'Services',
         'frontend.products.index' => 'Products',
+        'frontend.contact' => 'Contact page',
         'frontend.business-areas.index' => 'Business areas',
         'frontend.home' => 'Home',
         'frontend.about' => 'About Company',
         'activities' => 'Activities',
         'quality' => 'Quality and commitments',
+        'contact' => 'Contact section',
         'site-footer' => 'Contact',
     ],
     'attributes' => [

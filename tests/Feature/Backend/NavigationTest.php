@@ -166,13 +166,13 @@ test('public navigation uses localized destinations and omits inactive or unavai
     $this->get('/en')->assertDontSee('id="site-navigation"', false);
 });
 
-test('fallback appears only for an unconfigured header and contact follows settings', function () {
+test('fallback appears only for an unconfigured header and links to the localized contact page', function () {
     $this->get('/en')->assertSee('id="site-navigation"', false)
         ->assertSee('aria-current="page" data-current-page', false)
-        ->assertSee('/en#activities')->assertDontSee('/en#site-footer');
+        ->assertSee('/en#activities')->assertSee('/en/contact')->assertDontSee('/en#site-footer');
 
     Setting::current()->update(['email' => 'contact@example.test']);
-    $this->get('/ps')->assertSee('/ps#site-footer')->assertSee('site-nav-link--featured');
+    $this->get('/ps')->assertSee('/ps/contact')->assertSee('site-nav-link--featured');
 
     $menu = navigationMenu();
     $this->get('/en')->assertDontSee('id="site-navigation"', false);

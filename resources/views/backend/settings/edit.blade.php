@@ -43,6 +43,11 @@
             </section>
             <section id="panel-contact">
                 <h2 class="h5 mb-3">{{ __('cms.tabs.contact') }}</h2>
+                @include('backend.components.localized-fields', [
+                    'record' => $settings,
+                    'fields' => \App\Models\Setting::CONTACT_FIELDS,
+                    'fieldLabels' => __('contact.fields'),
+                ])
                 <div class="row g-3 mb-3">
                     @foreach (\App\Models\Setting::PHONE_FIELDS as $field)
                         @include('backend.components.cms-field', ['field' => $field, 'value' => $settings->$field, 'type' => 'tel', 'limit' => 32])
@@ -52,6 +57,19 @@
                         @include('backend.components.cms-field', ['field' => $field, 'value' => $settings->$field, 'type' => 'url', 'limit' => 2048])
                     @endforeach
                 </div>
+                @foreach (['contact_map_verified', 'inquiry_notifications'] as $option)
+                    <div class="form-check mb-3">
+                        <input type="hidden" name="{{ $option }}" value="0">
+                        <input type="checkbox" class="form-check-input" name="{{ $option }}" id="{{ $option }}" value="1"
+                            @if ($option === 'contact_map_verified') aria-describedby="contact-map-hint" @endif
+                            @checked(old($option, $settings->$option))>
+                        <label class="form-check-label" for="{{ $option }}">{{ __('contact.'.$option) }}</label>
+                        @if ($option === 'contact_map_verified')
+                            <div class="form-text" id="contact-map-hint">{{ __('contact.map_hint') }}</div>
+                        @endif
+                        @error($option)<div class="text-danger">{{ $message }}</div>@enderror
+                    </div>
+                @endforeach
             </section>
             <section id="panel-social">
                 <h2 class="h5 mb-3">{{ __('cms.tabs.social') }}</h2>

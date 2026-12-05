@@ -34,7 +34,13 @@ class SettingController extends Controller
                 }
             }
 
-            Setting::query()->findOrFail(Setting::ID)->update($attributes);
+            $settings = Setting::query()->lockForUpdate()->findOrFail(Setting::ID);
+            if (array_key_exists('map_url', $attributes) && $attributes['map_url'] !== $settings->map_url) {
+                if ($settings->contact_map_verified || ! isset($attributes['contact_map_verified'])) {
+                    $attributes['contact_map_verified'] = false;
+                }
+            }
+            $settings->update($attributes);
         }, 3);
 
         return to_route('backend.settings.edit')->with('status', __('cms.settings_saved'));

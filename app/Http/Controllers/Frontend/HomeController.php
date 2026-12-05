@@ -53,6 +53,17 @@ class HomeController extends Controller
         ]);
     }
 
+    public function contact(PublicNavigation $navigation): View
+    {
+        $context = $this->siteContext($navigation);
+
+        return view('frontend.pages.contact.index', $context + [
+            'pageRoute' => 'frontend.contact',
+            'pageTitle' => $context['settings']->localized('contact_heading') ?? __('contact.title'),
+            'publishedParameters' => array_fill_keys(array_keys(config('locales.supported')), []),
+        ]);
+    }
+
     public function businessAreas(PublicNavigation $navigation): View
     {
         $context = $this->siteContext($navigation);
@@ -189,8 +200,12 @@ class HomeController extends Controller
         foreach (Setting::URL_FIELDS as $field) {
             $url = $settings->$field;
 
+            if ($field === 'map_url' && (! $settings->contact_map_verified || ! Setting::isMapUrl($url))) {
+                continue;
+            }
+
             if (Str::isUrl($url, ['http', 'https'])) {
-                $contactLinks[] = ['label' => __('cms.attributes.'.$field), 'href' => $url];
+                $contactLinks[] = ['label' => $field === 'map_url' ? __('contact.map') : __('cms.attributes.'.$field), 'href' => $url];
             }
         }
 

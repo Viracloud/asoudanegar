@@ -17,9 +17,7 @@
                 @endif
                 <div class="home-intro__actions">
                     <x-site::button href="#activities">{{ __('frontend.activities') }}</x-site::button>
-                    @if ($address || $contactLinks)
-                        <x-site::button href="#site-footer" variant="secondary">{{ __('frontend.contact') }}</x-site::button>
-                    @endif
+                    <x-site::button href="#contact" variant="secondary">{{ __('frontend.contact') }}</x-site::button>
                 </div>
             </div>
             <figure class="industry-image">
@@ -54,4 +52,5 @@
     @if ($qualityItems->isNotEmpty())
         @include('frontend.home.sections.quality.index')
     @endif
+    @include('frontend.home.sections.contact.index', ['standalone' => false])
 @endsection

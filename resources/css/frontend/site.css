@@ -949,3 +949,75 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
         align-items: start;
     }
 }
+
+.contact-section {
+    padding-block: var(--space-section);
+    background: var(--surface-tint);
+    scroll-margin-block-start: calc(var(--site-header-height, 8rem) + .75rem);
+}
+
+.contact-layout {
+    display: grid;
+    gap: clamp(1.5rem, 5vw, 5rem);
+    align-items: start;
+}
+
+.contact-information {
+    border-block-start: 3px solid var(--accent-line);
+    padding-block-start: 1.25rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.contact-copy { white-space: pre-line; font-style: normal; }
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-links a { display: inline-block; padding-block: .3rem; }
+
+.contact-form {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    min-inline-size: 0;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+    padding: clamp(1rem, 4vw, 2rem);
+}
+
+.contact-form-fields { display: grid; gap: 1rem; inline-size: 100%; }
+.contact-field { display: grid; align-content: start; gap: .25rem; min-inline-size: 0; }
+.contact-field label { font-weight: 600; }
+.contact-field label span, .contact-privacy { color: var(--muted); font-size: .875rem; font-weight: 400; }
+.contact-field input, .contact-field textarea {
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    border: 1px solid #768a9c;
+    border-radius: var(--radius);
+    padding: .5rem .75rem;
+    color: var(--ink);
+    background: var(--surface);
+    font: inherit;
+}
+
+.contact-field textarea { resize: vertical; }
+.contact-field [aria-invalid="true"] { border-color: var(--error); }
+.contact-error { color: var(--error); }
+.contact-feedback { border-inline-start: 3px solid currentColor; padding-inline-start: .75rem; }
+
+@media (min-width: 48rem) {
+    .contact-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+}
+
+@media (min-width: 64rem) {
+    .contact-form-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact-field-wide { grid-column: 1 / -1; }
+}

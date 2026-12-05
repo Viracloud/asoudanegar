@@ -20,6 +20,8 @@ class UpdateSettingRequest extends FormRequest
             'favicon_id' => ['nullable', 'integer', Rule::exists('media', 'id')->whereNull('deletion_started_at')],
             'brand_preset' => ['required', Rule::in(Setting::BRAND_PRESETS)],
             'email' => ['nullable', 'string', 'max:254', 'email:rfc'],
+            'contact_map_verified' => ['sometimes', 'boolean'],
+            'inquiry_notifications' => ['sometimes', 'boolean'],
         ];
 
         foreach (Setting::PHONE_FIELDS as $field) {
@@ -28,7 +30,15 @@ class UpdateSettingRequest extends FormRequest
         foreach (Setting::URL_FIELDS as $field) {
             $rules[$field] = ['nullable', 'string', 'max:2048', 'url:http,https'];
         }
-        foreach (Setting::LOCALIZED_FIELDS as $field => $limit) {
+        $rules['map_url'][] = function ($attribute, $value, $fail): void {
+            if ($this->boolean('contact_map_verified') && (! is_string($value) || ! Setting::isMapUrl($value))) {
+                $fail(__('contact.map_invalid'));
+            }
+        };
+        $rules['map_url'][] = 'required_if:contact_map_verified,1,true';
+        $rules['email'][] = 'required_if:inquiry_notifications,1,true';
+
+        foreach (Setting::LOCALIZED_FIELDS + Setting::CONTACT_FIELDS as $field => $limit) {
             $keys = array_map(fn ($locale) => "{$field}_{$locale}", array_keys(config('locales.supported')));
             foreach ($keys as $key) {
                 $others = implode(',', array_diff($keys, [$key]));

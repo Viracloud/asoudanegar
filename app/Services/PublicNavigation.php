@@ -17,9 +17,9 @@ class PublicNavigation
 {
     public const HOME_ROUTE = 'frontend.home';
 
-    public const ROUTES = [self::HOME_ROUTE, AboutCompany::PAGE_ROUTE, BusinessArea::PAGE_ROUTE, Service::PAGE_ROUTE, Product::PAGE_ROUTE];
+    public const ROUTES = [self::HOME_ROUTE, AboutCompany::PAGE_ROUTE, BusinessArea::PAGE_ROUTE, Service::PAGE_ROUTE, Product::PAGE_ROUTE, 'frontend.contact'];
 
-    public const ANCHORS = ['activities', 'quality', 'site-footer'];
+    public const ANCHORS = ['activities', 'quality', 'contact', 'site-footer'];
 
     public const TYPES = ['route', 'anchor', 'external'];
 
@@ -28,6 +28,7 @@ class PublicNavigation
         return match ($type) {
             'route' => match ($destination) {
                 self::HOME_ROUTE => $this->home($locale),
+                'frontend.contact' => route('frontend.contact', ['locale' => $locale]),
                 AboutCompany::PAGE_ROUTE => $validateOnly || AboutCompany::query()->published()->exists()
                     ? route(AboutCompany::PAGE_ROUTE, ['locale' => $locale])
                     : null,
@@ -56,7 +57,7 @@ class PublicNavigation
         $menu = Menu::query()->where('location', Menu::HEADER)->first();
 
         if (! $menu) {
-            return $this->fallback($locale, $hasContact);
+            return $this->fallback($locale);
         }
 
         if (! $menu->is_active) {
@@ -118,7 +119,7 @@ class PublicNavigation
         return $this->link($item->id, $label, $item->link_type, $item->destination, $href, $item->new_window, $item->is_cta);
     }
 
-    private function fallback(string $locale, bool $hasContact): array
+    private function fallback(string $locale): array
     {
         $home = $this->home($locale);
         if (! $home) {
@@ -147,9 +148,7 @@ class PublicNavigation
         if ($quality = $this->resolve('anchor', 'quality', $locale)) {
             $links[] = $this->link('quality', __('quality.title'), 'anchor', 'quality', $quality);
         }
-        if ($hasContact) {
-            $links[] = $this->link('contact', __('frontend.contact'), 'anchor', 'site-footer', $home.'#site-footer', cta: true);
-        }
+        $links[] = $this->link('contact', __('frontend.contact'), 'route', 'frontend.contact', route('frontend.contact', ['locale' => $locale]), cta: true);
 
         return $links;
     }

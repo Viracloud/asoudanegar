@@ -20,6 +20,10 @@
                 {{ __($label) }}
             </a>
         @endforeach
+        <a href="{{ route('backend.inquiries.index') }}" @class(['nav-link', 'active' => request()->routeIs('backend.inquiries.*')])
+            @if (request()->routeIs('backend.inquiries.*')) aria-current="page" @endif>
+            {{ __('contact.inbox') }}
+        </a>
         <a href="{{ route('profile.edit') }}" class="nav-link">{{ __('common.profile') }}</a>
         <form method="POST" action="{{ route('logout') }}">
             @csrf

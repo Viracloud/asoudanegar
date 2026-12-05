@@ -39,11 +39,13 @@ return [
     'destinations' => [
         'frontend.services.index' => 'خدمات',
         'frontend.products.index' => 'محصولات',
+        'frontend.contact' => 'صفحهٔ تماس',
         'frontend.business-areas.index' => 'حوزه‌های فعالیت',
         'frontend.home' => 'صفحهٔ اصلی',
         'frontend.about' => 'دربارهٔ شرکت',
         'activities' => 'فعالیت‌ها',
         'quality' => 'کیفیت و تعهدات',
+        'contact' => 'بخش تماس',
         'site-footer' => 'تماس',
     ],
     'attributes' => [

@@ -4,6 +4,7 @@ use App\Http\Controllers\Backend\AboutCompanyController;
 use App\Http\Controllers\Backend\BusinessAreaController;
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Backend\HeroSlideController;
+use App\Http\Controllers\Backend\InquiryController;
 use App\Http\Controllers\Backend\LocaleController;
 use App\Http\Controllers\Backend\MediaController;
 use App\Http\Controllers\Backend\MenuController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Backend\QualityController;
 use App\Http\Controllers\Backend\SettingController;
 use App\Http\Controllers\Backend\ServiceController;
 use App\Models\Product;
+use App\Models\Inquiry;
 use App\Models\ProductCategory;
 use App\Models\QualityCommitment;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +26,11 @@ Route::prefix('admin')->name('backend.')->middleware(['auth', 'can:access-admin'
 
     Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+
+    Route::middleware('can:manage,'.Inquiry::class)->group(function () {
+        Route::post('/inquiries/search', [InquiryController::class, 'search'])->name('inquiries.search');
+        Route::resource('inquiries', InquiryController::class)->only(['index', 'show', 'update', 'destroy']);
+    });
 
     Route::resource('menus', MenuController::class)->except('show');
     Route::resource('menus.items', MenuItemController::class)->except(['index', 'show'])->scoped(['item' => 'id']);

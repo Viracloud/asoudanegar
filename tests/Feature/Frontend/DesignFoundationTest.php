@@ -31,7 +31,7 @@ test('branding presets are allowlisted at render time and unsafe legacy URLs are
     Setting::current()->update([
         'brand_preset' => $preset,
         'website_url' => 'javascript:example()',
-        'map_url' => 'https://example.test/نقشه',
+        'facebook_url' => 'https://example.test/نقشه',
     ]);
 
     $this->get('/en')->assertOk()
