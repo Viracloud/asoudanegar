@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'management_panel' => 'Asouda Negar Admin Panel',
+    'gallery' => 'Gallery',
+    'open_navigation' => 'Open navigation',
     'dashboard' => 'Dashboard',
     'welcome' => 'Welcome, :name.',
     'website_management' => 'Website management',

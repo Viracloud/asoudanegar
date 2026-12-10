@@ -7,12 +7,15 @@
         <a class="btn btn-outline-primary" href="{{ route('backend.about.preview') }}">{{ __('about.preview') }}</a>
     </div>
 
-    <form class="card" method="POST" action="{{ route('backend.about.update') }}">
+    <form enctype="multipart/form-data" class="card admin-form" method="POST" action="{{ route('backend.about.update') }}">
         @csrf
         @method('PUT')
+        @include('backend.components.form-heading', ['title' => __('cms.form.edit', ['item' => __('about.title')])])
         <div class="card-body">
-            <p>{{ __('about.publish_hint') }}</p>
-            <div class="row g-3 mb-4">
+            <section class="card-custom-p mb-4">
+                <h2 class="section-title">{{ __('cms.main_details') }}</h2>
+                <p>{{ __('about.publish_hint') }}</p>
+                <div class="row g-3">
                 @foreach ([
                     'is_published' => [0 => __('hero.draft'), 1 => __('hero.published')],
                     'is_visible' => [0 => __('about.hidden'), 1 => __('about.visible')],
@@ -20,8 +23,8 @@
                 ] as $field => $options)
                     @php($selected = old($field, $field === 'cta_destination' ? $about->$field : (int) $about->$field))
                     <div class="col-12 col-md-6">
-                        <label for="{{ $field }}" class="form-label">{{ __('about.fields.'.$field) }}</label>
-                        <select id="{{ $field }}" name="{{ $field }}" @class(['form-select', 'is-invalid' => $errors->has($field)])>
+                        <label for="{{ $field }}" class="label-custom">{{ __('about.fields.'.$field) }}</label>
+                        <select id="{{ $field }}" name="{{ $field }}" @class(['form-control-custom', 'is-invalid' => $errors->has($field)])>
                             @foreach ($options as $value => $label)
                                 <option value="{{ $value }}" @selected((is_scalar($selected) || $selected === null) && (string) $selected === (string) $value)>{{ $label }}</option>
                             @endforeach
@@ -30,9 +33,10 @@
                     </div>
                 @endforeach
                 @foreach (\App\Models\AboutCompany::IMAGES as $field)
-                    @include('backend.components.media-picker', ['field' => $field, 'label' => __('about.fields.'.$field), 'value' => $about->$field])
+                    @include('backend.components.image-upload', ['field' => $field, 'label' => __('about.fields.'.$field), 'value' => $about->$field])
                 @endforeach
-            </div>
+                </div>
+            </section>
 
             <div data-settings-tabs>
                 <div class="mb-3" data-tab-list aria-label="{{ __('about.languages') }}" hidden>
@@ -42,8 +46,8 @@
                     @endforeach
                 </div>
                 @foreach (config('locales.supported') as $code => $language)
-                    <section id="about-panel-{{ $code }}" class="mb-3">
-                        <h2 class="h6" lang="{{ $language['lang'] }}" dir="{{ $language['dir'] }}">{{ $language['label'] }}</h2>
+                    <section id="about-panel-{{ $code }}" class="card-custom-p mb-3">
+                        <h2 class="section-title" lang="{{ $language['lang'] }}" dir="{{ $language['dir'] }}">{{ $language['label'] }}</h2>
                         <div class="row g-3">
                             @foreach (\App\Models\AboutCompany::FIELDS as $key => $limit)
                                 @include('backend.components.cms-field', [
@@ -58,7 +62,7 @@
                 @endforeach
             </div>
         </div>
-        <div class="card-footer"><button class="btn btn-primary">{{ __('cms.save') }}</button></div>
+        <div class="card-footer"><button class="btn-admin-primary">{{ __('cms.save') }}</button></div>
     </form>
 @endsection
 

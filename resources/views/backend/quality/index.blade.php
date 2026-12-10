@@ -4,20 +4,20 @@
 @section('content')
     <div class="d-flex flex-wrap gap-3 justify-content-between mb-4">
         <h1 class="h3">{{ __('quality.title') }}</h1>
-        <a class="btn btn-primary" href="{{ route('backend.quality.create') }}">{{ __('quality.create') }}</a>
+        <a class="btn-admin-primary" href="{{ route('backend.quality.create') }}">{{ __('quality.create') }}</a>
     </div>
 
-    <form class="card mb-4" method="POST" action="{{ route('backend.quality.section') }}">
+    <form class="card admin-form mb-4" method="POST" action="{{ route('backend.quality.section') }}">
         @csrf
         @method('PUT')
+        @include('backend.components.form-heading', ['title' => __('cms.form.edit', ['item' => __('quality.section')])])
         <div class="card-body">
-            <h2 class="h5">{{ __('quality.section') }}</h2>
             @include('backend.quality.toggle', ['field' => 'quality_visible', 'value' => $settings->quality_visible,
                 'options' => [__('about.hidden'), __('about.visible')]])
             @include('backend.components.localized-content-fields', ['prefix' => 'quality-section', 'catalog' => 'quality',
                 'titleKey' => 'item_title', 'record' => $settings, 'fields' => \App\Http\Requests\Backend\UpdateQualitySectionRequest::FIELDS])
         </div>
-        <div class="card-footer"><button class="btn btn-primary">{{ __('cms.save') }}</button></div>
+        <div class="card-footer"><button class="btn-admin-primary">{{ __('cms.save') }}</button></div>
     </form>
 
     <div class="table-responsive">

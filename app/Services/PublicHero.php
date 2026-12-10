@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Storage;
 
 class PublicHero
 {
-    public function __construct(private PublicNavigation $navigation) {}
+    public function __construct(private PublicNavigation $navigation, private RichTextSanitizer $richTextSanitizer) {}
 
     public function slides(string $locale): array
     {
@@ -33,7 +33,7 @@ class PublicHero
             $presentation[] = [
                 'headline' => $slide->localized('headline'),
                 'subtitle' => $slide->localized('subtitle'),
-                'description' => $slide->localized('description'),
+                'description' => $this->richTextSanitizer->sanitize($slide->localized('description') ?? ''),
                 'desktop' => $desktop,
                 'mobile' => $this->image($slide->mobileImage, $locale),
                 'alignment' => in_array($slide->alignment, HeroSlide::ALIGNMENTS, true) ? $slide->alignment : 'start',

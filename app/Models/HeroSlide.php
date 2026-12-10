@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class HeroSlide extends Model
 {
-    public const FIELDS = ['headline' => 120, 'subtitle' => 100, 'description' => 400, 'primary_label' => 60, 'secondary_label' => 60];
+    public const FIELDS = ['headline' => 120, 'subtitle' => 100, 'description' => 5000, 'primary_label' => 60, 'secondary_label' => 60];
 
     public const ALIGNMENTS = ['start', 'center', 'end'];
 

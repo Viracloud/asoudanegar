@@ -4,12 +4,12 @@
 @section('content')
     <div class="d-flex flex-wrap gap-3 justify-content-between mb-4">
         <h1 class="h3">{{ __('business-areas.title') }}</h1>
-        <a class="btn btn-primary" href="{{ route('backend.business-areas.create') }}">{{ __('business-areas.create') }}</a>
+        <a class="btn-admin-primary" href="{{ route('backend.business-areas.create') }}">{{ __('business-areas.create') }}</a>
     </div>
-    <form method="GET" class="d-flex flex-wrap gap-2 align-items-end mb-3">
+    <form method="GET" class="card-custom-p d-flex flex-wrap gap-2 align-items-end mb-3">
         <div>
-            <label for="area-search" class="form-label">{{ __('business-areas.search') }}</label>
-            <input class="form-control" id="area-search" name="search" type="search" maxlength="160" value="{{ $search }}">
+            <label for="area-search" class="label-custom">{{ __('business-areas.search') }}</label>
+            <input class="form-control-custom" id="area-search" name="search" type="search" maxlength="160" value="{{ $search }}">
         </div>
         <button class="btn btn-outline-primary">{{ __('business-areas.search') }}</button>
     </form>
@@ -42,14 +42,14 @@
     </div>
     {{ $areas->links('pagination::bootstrap-5') }}
 
-    <form class="card mt-4" method="POST" action="{{ route('backend.business-areas.section') }}">
+    <form class="card admin-form mt-4" method="POST" action="{{ route('backend.business-areas.section') }}">
         @csrf
         @method('PUT')
+        @include('backend.components.form-heading', ['title' => __('cms.form.edit', ['item' => __('business-areas.section')])])
         <div class="card-body">
-            <h2 class="h5">{{ __('business-areas.section') }}</h2>
             @include('backend.business-areas.localized-fields', ['record' => $settings, 'fields' => \App\Http\Requests\Backend\UpdateBusinessAreaSectionRequest::FIELDS])
         </div>
-        <div class="card-footer"><button class="btn btn-primary">{{ __('cms.save') }}</button></div>
+        <div class="card-footer"><button class="btn-admin-primary">{{ __('cms.save') }}</button></div>
     </form>
 @endsection
 

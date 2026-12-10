@@ -6,10 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Backend\SaveHeroSlideRequest;
 use App\Http\Requests\Backend\UpdateHeroPlaybackRequest;
 use App\Models\HeroSlide;
-use App\Models\Media;
 use App\Models\Setting;
 use App\Services\HeroSlideEditor;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -34,7 +34,7 @@ class HeroSlideController extends Controller
 
     public function store(SaveHeroSlideRequest $request, HeroSlideEditor $editor): RedirectResponse
     {
-        $editor->save(null, $request->safe()->except('publish'), $request->boolean('publish'));
+        $request->saveWithImages(fn (array $attributes) => $editor->save(null, Arr::except($attributes, 'publish'), $request->boolean('publish')));
 
         return to_route('backend.slides.index')->with('status', __('hero.saved'));
     }
@@ -48,7 +48,7 @@ class HeroSlideController extends Controller
 
     public function update(SaveHeroSlideRequest $request, HeroSlide $slide, HeroSlideEditor $editor): RedirectResponse
     {
-        $editor->save($slide, $request->safe()->except('publish'), $request->boolean('publish'));
+        $request->saveWithImages(fn (array $attributes) => $editor->save($slide, Arr::except($attributes, 'publish'), $request->boolean('publish')));
 
         return to_route('backend.slides.index')->with('status', __('hero.saved'));
     }
@@ -72,7 +72,6 @@ class HeroSlideController extends Controller
     {
         return view('backend.slides.edit', [
             'slide' => $slide,
-            'images' => Media::query()->available()->orderBy('original_name')->get(['id', 'original_name']),
         ]);
     }
 }

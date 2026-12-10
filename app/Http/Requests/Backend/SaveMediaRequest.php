@@ -3,8 +3,8 @@
 namespace App\Http\Requests\Backend;
 
 use App\Models\Media;
+use App\Services\MediaService;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class SaveMediaRequest extends FormRequest
 {
@@ -30,13 +30,7 @@ class SaveMediaRequest extends FormRequest
         ];
 
         if ($this->isMethod('POST')) {
-            $rules['image'] = [
-                'bail', 'required', 'file',
-                'max:'.config('media.max_kilobytes'),
-                'extensions:jpg,jpeg,png,webp',
-                'mimetypes:'.implode(',', array_keys(Media::FORMATS)),
-                Rule::dimensions()->maxWidth(config('media.max_width'))->maxHeight(config('media.max_height')),
-            ];
+            $rules['image'] = ['required', ...MediaService::uploadRules()];
         }
 
         return $rules;

@@ -3,11 +3,18 @@
 namespace App\Http\Requests\Backend;
 
 use App\Models\Setting;
-use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\Rule;
 
-class UpdateSettingRequest extends FormRequest
+class UpdateSettingRequest extends ContentImageRequest
 {
+    protected const IMAGE_FIELDS = Setting::BRAND_MEDIA_FIELDS;
+
+    protected function imageOwner(): ?Model
+    {
+        return Setting::query()->findOrFail(Setting::ID);
+    }
+
     public function authorize(): bool
     {
         return $this->user()->can('access-admin');
@@ -52,7 +59,7 @@ class UpdateSettingRequest extends FormRequest
             }
         }
 
-        return $rules;
+        return $rules + $this->imageRules();
     }
 
     public function attributes(): array

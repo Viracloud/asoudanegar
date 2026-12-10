@@ -4,17 +4,17 @@
 @section('content')
     <div class="d-flex flex-wrap gap-3 justify-content-between mb-4">
         <h1 class="h3">{{ __('catalog.'.$resource) }}</h1>
-        <a class="btn btn-primary" href="{{ route('backend.'.$resource.'.create') }}">{{ __('catalog.create') }}</a>
+        <a class="btn-admin-primary" href="{{ route('backend.'.$resource.'.create') }}">{{ __('catalog.create') }}</a>
     </div>
     @if ($productMode)
-        <form method="GET" class="d-flex flex-wrap gap-2 align-items-end mb-3">
+        <form method="GET" class="card-custom-p d-flex flex-wrap gap-2 align-items-end mb-3">
             <div>
-                <label for="catalog-search" class="form-label">{{ __('catalog.search') }}</label>
-                <input class="form-control" id="catalog-search" name="search" type="search" maxlength="160" value="{{ $search }}">
+                <label for="catalog-search" class="label-custom">{{ __('catalog.search') }}</label>
+                <input class="form-control-custom" id="catalog-search" name="search" type="search" maxlength="160" value="{{ $search }}">
             </div>
             <div>
-                <label for="catalog-category" class="form-label">{{ __('catalog.category') }}</label>
-                <select class="form-select" id="catalog-category" name="category">
+                <label for="catalog-category" class="label-custom">{{ __('catalog.category') }}</label>
+                <select class="form-control-custom" id="catalog-category" name="category">
                     <option value="">{{ __('catalog.all_categories') }}</option>
                     @foreach ($categories as $option)
                         <option value="{{ $option->id }}" @selected($category === $option->id)>{{ $option->localized('name') }}</option>

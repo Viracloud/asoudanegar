@@ -42,7 +42,6 @@ class QualityController extends Controller
     {
         return view('backend.quality.edit', [
             'item' => $item,
-            'images' => Media::query()->available()->orderBy('original_name')->get(['id', 'original_name']),
         ]);
     }
 
@@ -71,21 +70,22 @@ class QualityController extends Controller
 
     private function save(SaveQualityCommitmentRequest $request, QualityCommitment $item): RedirectResponse
     {
-        $attributes = $request->validated();
-        $attributes['certificate_approved'] = $request->boolean('is_certificate') && $request->boolean('certificate_approved');
-        $attributes += array_fill_keys($item->getFillable(), null);
+        $request->saveWithImages(function (array $attributes) use ($item, $request) {
+            $attributes['certificate_approved'] = $request->boolean('is_certificate') && $request->boolean('certificate_approved');
+            $attributes += array_fill_keys($item->getFillable(), null);
 
-        DB::transaction(function () use ($item, $attributes) {
-            if ($attributes['image_id'] !== null) {
-                $image = Media::query()->available()->lockForUpdate()->find($attributes['image_id']);
-                if (! $image || ($attributes['is_published'] && ! Storage::disk('media')->exists($image->path))) {
-                    throw ValidationException::withMessages(['image_id' => __('cms.unavailable_image')]);
+            DB::transaction(function () use ($item, $attributes) {
+                if ($attributes['image_id'] !== null) {
+                    $image = Media::query()->available()->lockForUpdate()->find($attributes['image_id']);
+                    if (! $image || ($attributes['is_published'] && ! Storage::disk('media')->exists($image->path))) {
+                        throw ValidationException::withMessages(['image_id' => __('cms.unavailable_image')]);
+                    }
                 }
-            }
 
-            $record = $item->exists ? QualityCommitment::query()->lockForUpdate()->findOrFail($item->id) : $item;
-            $record->fill($attributes)->save();
-        }, 3);
+                $record = $item->exists ? QualityCommitment::query()->lockForUpdate()->findOrFail($item->id) : $item;
+                $record->fill($attributes)->save();
+            }, 3);
+        });
 
         return to_route('backend.quality.edit', $item)->with('status', __('quality.saved'));
     }

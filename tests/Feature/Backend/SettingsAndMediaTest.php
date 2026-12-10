@@ -69,9 +69,9 @@ test('settings are edited once and rendered in the current public locale', funct
     $logo->update(['alt_ps' => 'د شرکت نښان']);
     $this->actingAs(phaseFiveAdministrator());
 
-    $this->get(route('backend.settings.edit'))->assertOk()->assertSee('logo.png')
-        ->assertSee('name="logo_rtl_id"', false)
-        ->assertSee('name="logo_dark_en_id"', false);
+    $this->get(route('backend.settings.edit'))->assertOk()->assertSee('enctype="multipart/form-data"', false)
+        ->assertSee('name="logo_rtl_id_upload"', false)
+        ->assertSee('name="logo_dark_en_id_upload"', false);
     $this->put(route('backend.settings.update'), [
         'brand_preset' => 'navy',
         'company_name_fa' => 'شرکت نمونه', 'company_name_ps' => 'ازمایښتي شرکت', 'company_name_en' => 'Example Company',

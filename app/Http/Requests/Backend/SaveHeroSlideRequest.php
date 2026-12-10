@@ -3,14 +3,38 @@
 namespace App\Http\Requests\Backend;
 
 use App\Models\HeroSlide;
+use App\Services\RichTextSanitizer;
 use App\Services\PublicNavigation;
-use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
-class SaveHeroSlideRequest extends FormRequest
+class SaveHeroSlideRequest extends ContentImageRequest
 {
+    protected const IMAGE_FIELDS = HeroSlide::IMAGE_FIELDS;
+
+    protected function imageOwner(): ?Model
+    {
+        return $this->route('slide');
+    }
+
+    protected function prepareForValidation(): void
+    {
+        parent::prepareForValidation();
+
+        $descriptions = [];
+        foreach (array_keys(config('locales.supported')) as $locale) {
+            $field = 'description_'.$locale;
+            $value = $this->input($field);
+            if (is_string($value) && strlen($value) <= 30000) {
+                $descriptions[$field] = app(RichTextSanitizer::class)->sanitize($value);
+            }
+        }
+
+        $this->merge($descriptions);
+    }
+
     public function authorize(): bool
     {
         $slide = $this->route('slide');
@@ -25,7 +49,7 @@ class SaveHeroSlideRequest extends FormRequest
         $image = ['nullable', 'integer', Rule::exists('media', 'id')->whereNull('deletion_started_at')];
         $rules = [
             'publish' => ['required', 'boolean'],
-            'desktop_image_id' => [Rule::requiredIf($publishing), ...$image],
+            'desktop_image_id' => [Rule::requiredIf($publishing && $this->file('desktop_image_id_upload') === null), ...$image],
             'mobile_image_id' => $image,
             'alignment' => ['required', Rule::in(HeroSlide::ALIGNMENTS)],
             'overlay' => ['required', 'integer', 'between:60,90'],
@@ -46,7 +70,7 @@ class SaveHeroSlideRequest extends FormRequest
             $rules[$cta.'_destination'] = [Rule::requiredIf($required), 'nullable', 'string', 'max:2048'];
         }
 
-        return $rules;
+        return $rules + $this->imageRules();
     }
 
     public function after(): array

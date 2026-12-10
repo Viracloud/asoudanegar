@@ -11,14 +11,17 @@
             @endif
         </div>
     </div>
-    <form class="card" method="POST" action="{{ $area->exists ? route('backend.business-areas.update', $area) : route('backend.business-areas.store') }}">
+    <form enctype="multipart/form-data" class="card admin-form" method="POST" action="{{ $area->exists ? route('backend.business-areas.update', $area) : route('backend.business-areas.store') }}">
         @csrf
         @if ($area->exists)
             @method('PUT')
         @endif
+        @include('backend.components.form-heading', ['title' => __('cms.form.'.($area->exists ? 'edit' : 'create'), ['item' => __('business-areas.title')])])
         <div class="card-body">
-            <p>{{ __('business-areas.publish_hint') }}</p>
-            <div class="row g-3 mb-4">
+            <section class="card-custom-p mb-4">
+                <h2 class="section-title">{{ __('cms.main_details') }}</h2>
+                <p>{{ __('business-areas.publish_hint') }}</p>
+                <div class="row g-3">
                 @include('backend.components.cms-field', ['field' => 'display_order', 'label' => __('business-areas.display_order'), 'value' => $area->display_order, 'type' => 'number', 'maximum' => 4294967295])
                 @foreach ([
                     'is_published' => [__('hero.draft'), __('hero.published')],
@@ -26,8 +29,8 @@
                 ] as $field => $options)
                     @php($selected = old($field, (int) $area->$field))
                     <div class="col-12 col-md-6">
-                        <label for="{{ $field }}" class="form-label">{{ __('business-areas.'.$field) }}</label>
-                        <select class="form-select @error($field) is-invalid @enderror" name="{{ $field }}" id="{{ $field }}">
+                        <label for="{{ $field }}" class="label-custom">{{ __('business-areas.'.$field) }}</label>
+                        <select class="form-control-custom @error($field) is-invalid @enderror" name="{{ $field }}" id="{{ $field }}">
                             @foreach ($options as $value => $label)
                                 <option value="{{ $value }}" @selected(is_scalar($selected) && (string) $selected === (string) $value)>{{ $label }}</option>
                             @endforeach
@@ -36,12 +39,13 @@
                     </div>
                 @endforeach
                 @foreach (\App\Models\BusinessArea::IMAGES as $field)
-                    @include('backend.components.media-picker', ['field' => $field, 'label' => __('about.fields.'.$field), 'value' => $area->$field])
+                    @include('backend.components.image-upload', ['field' => $field, 'label' => __('about.fields.'.$field), 'value' => $area->$field])
                 @endforeach
-            </div>
+                </div>
+            </section>
             @include('backend.business-areas.localized-fields', ['record' => $area, 'fields' => \App\Models\BusinessArea::FIELDS])
         </div>
-        <div class="card-footer"><button class="btn btn-primary">{{ __('cms.save') }}</button></div>
+        <div class="card-footer"><button class="btn-admin-primary">{{ __('cms.save') }}</button></div>
     </form>
 @endsection
 

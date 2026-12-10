@@ -3,12 +3,17 @@
 namespace App\Http\Requests\Backend;
 
 use App\Models\QualityCommitment;
-use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
-class SaveQualityCommitmentRequest extends FormRequest
+class SaveQualityCommitmentRequest extends ContentImageRequest
 {
+    protected function imageOwner(): ?Model
+    {
+        return $this->route('item');
+    }
+
     public function authorize(): bool
     {
         return Gate::allows('manage', QualityCommitment::class);
@@ -34,6 +39,6 @@ class SaveQualityCommitmentRequest extends FormRequest
             }
         }
 
-        return $rules;
+        return $rules + $this->imageRules();
     }
 }

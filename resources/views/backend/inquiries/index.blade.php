@@ -4,12 +4,13 @@
 
 @section('content')
     <h1 class="h3 mb-4">{{ __('contact.inbox') }}</h1>
-    <form method="POST" action="{{ route('backend.inquiries.search') }}" class="card card-body mb-4">
+    <form method="POST" action="{{ route('backend.inquiries.search') }}" class="card-custom-p mb-4 space-y-3">
         @csrf
-        <label for="inquiry-search" class="form-label">{{ __('contact.search_hint') }}</label>
+        <h2 class="section-title">{{ __('cms.search') }}</h2>
+        <label for="inquiry-search" class="label-custom">{{ __('contact.search_hint') }}</label>
         <div class="d-flex flex-wrap gap-2">
-            <input id="inquiry-search" name="search" type="search" class="form-control w-auto" value="{{ $search }}" maxlength="120">
-            <button type="submit" class="btn btn-primary">{{ __('contact.search') }}</button>
+            <input id="inquiry-search" name="search" type="search" class="form-control-custom w-auto" value="{{ $search }}" maxlength="120">
+            <button type="submit" class="btn-admin-primary">{{ __('contact.search') }}</button>
             @if ($search !== '')
                 <button type="submit" name="clear" value="1" class="btn btn-outline-secondary">{{ __('contact.clear') }}</button>
             @endif

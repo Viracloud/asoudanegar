@@ -21,10 +21,10 @@
     @endif
     <details>
         <summary>{{ __('services.delete') }}</summary>
-        <form method="POST" class="mt-3" action="{{ route('backend.quality.destroy', $item) }}">
+        <form method="POST" class="card-custom-p mt-3 space-y-3" action="{{ route('backend.quality.destroy', $item) }}">
             @csrf
             @method('DELETE')
-            <button class="btn btn-danger">{{ __('services.delete') }}</button>
+            <button class="btn-outline-danger-sm">{{ __('services.delete') }}</button>
         </form>
     </details>
 @endsection

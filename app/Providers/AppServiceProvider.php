@@ -30,10 +30,10 @@ class AppServiceProvider extends ServiceProvider
     {
         Blade::anonymousComponentPath(resource_path('views/frontend/components'), 'site');
 
-        View::composer(['layouts.guest', 'backend.partials.sidebar.index'], function (ViewInstance $view): void {
+        View::composer(['layouts.guest', 'backend.layouts.partials.sidebar.index'], function (ViewInstance $view): void {
             $view->with('brandLogo', Setting::current()->brandLogo(
                 app()->getLocale(),
-                dark: $view->name() === 'backend.partials.sidebar.index',
+                dark: $view->name() === 'backend.layouts.partials.sidebar.index',
             ));
         });
 

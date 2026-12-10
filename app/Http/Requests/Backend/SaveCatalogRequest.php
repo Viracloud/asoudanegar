@@ -4,12 +4,18 @@ namespace App\Http\Requests\Backend;
 
 use App\Models\Product;
 use App\Models\ProductCategory;
-use Illuminate\Foundation\Http\FormRequest;
+use App\Services\MediaService;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
-class SaveCatalogRequest extends FormRequest
+class SaveCatalogRequest extends ContentImageRequest
 {
+    protected function imageOwner(): ?Model
+    {
+        return $this->catalogRecord();
+    }
+
     public function authorize(): bool
     {
         return Gate::allows('manage', $this->catalogRecord()::class);
@@ -23,7 +29,7 @@ class SaveCatalogRequest extends FormRequest
         $rules = [
             'display_order' => ['required', 'integer', 'between:0,4294967295'],
             'is_published' => ['required', 'boolean'],
-            'image_id' => [Rule::requiredIf($product && $publishing), 'nullable', 'integer', 'min:1'],
+            'image_id' => [Rule::requiredIf($product && $publishing && $this->file('image_id_upload') === null), 'nullable', 'integer', 'min:1'],
         ];
 
         if ($product) {
@@ -32,6 +38,13 @@ class SaveCatalogRequest extends FormRequest
                 'is_featured' => ['required', 'boolean'],
                 'show_on_homepage' => ['required', 'boolean'],
                 'gallery' => ['sometimes', 'array', 'list', 'max:12'],
+                'gallery_uploads' => ['bail', 'sometimes', 'array', 'list', 'max:12', function ($attribute, $files, $fail) {
+                    $existing = $this->input('gallery');
+                    if (is_array($existing) && count($existing) + count($files) > 12) {
+                        $fail(__('validation.max.array', ['attribute' => __('catalog.gallery'), 'max' => 12]));
+                    }
+                }],
+                'gallery_uploads.*' => ['required', ...MediaService::uploadRules()],
                 'gallery.*' => ['required', 'integer', 'min:1', 'distinct', 'different:image_id'],
             ];
         }
@@ -49,7 +62,7 @@ class SaveCatalogRequest extends FormRequest
             }
         }
 
-        return $rules;
+        return $rules + $this->imageRules();
     }
 
     private function catalogRecord(): Product|ProductCategory

@@ -1,23 +1,25 @@
 @extends('backend.layouts.app')
-@section('title', __('cms.media'))
+@section('title', __('backend.gallery'))
 @section('content')
-    <h1 class="h3 mb-4">{{ __('cms.media') }}</h1>
+    <h1 class="h3 mb-4">{{ __('backend.gallery') }}</h1>
     <details class="card mb-4" @if ($errors->has('image')) open @endif>
         <summary class="card-header fw-semibold">{{ __('cms.upload') }}</summary>
-        <form method="POST" action="{{ route('backend.media.store') }}" enctype="multipart/form-data" class="card-body">
+        <form method="POST" action="{{ route('backend.media.store') }}" enctype="multipart/form-data" class="card-custom-p admin-form">
             @csrf
-            <label class="form-label" for="image">{{ __('cms.attributes.image') }}</label>
-            <input class="form-control" type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" aria-describedby="image-limits" required>
+            @include('backend.components.form-heading', ['title' => __('cms.upload')])
+            <label class="label-custom" for="image">{{ __('cms.attributes.image') }}</label>
+            <input class="form-control-custom" type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" aria-describedby="image-limits" required>
             <p id="image-limits" class="form-text">{{ __('cms.image_limits', [
                 'size' => config('media.max_kilobytes'), 'width' => config('media.max_width'), 'height' => config('media.max_height'),
             ]) }}</p>
-            <button class="btn btn-primary" type="submit">{{ __('cms.upload') }}</button>
+            <button class="btn-admin-primary" type="submit">{{ __('cms.upload') }}</button>
         </form>
     </details>
-    <form method="GET" action="{{ route('backend.media.index') }}" role="search" class="mb-4">
-        <label class="form-label" for="media-search">{{ __('cms.search_name') }}</label>
+    <form method="GET" action="{{ route('backend.media.index') }}" role="search" class="card-custom-p mb-4">
+        <h2 class="section-title">{{ __('cms.search') }}</h2>
+        <label class="label-custom" for="media-search">{{ __('cms.search_name') }}</label>
         <div class="d-flex flex-wrap gap-2">
-            <input class="form-control cms-search" type="search" id="media-search" name="q" maxlength="120" value="{{ $search }}">
+            <input class="form-control-custom cms-search" type="search" id="media-search" name="q" maxlength="120" value="{{ $search }}">
             <button class="btn btn-outline-primary" type="submit">{{ __('cms.search') }}</button>
             @if (request()->filled('q'))
                 <a class="btn btn-outline-secondary" href="{{ route('backend.media.index') }}">{{ __('cms.clear') }}</a>
@@ -51,6 +53,4 @@
     {{ $images->links('pagination::bootstrap-5') }}
 @endsection
 
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/backend/css/cms.css') }}">
-@endpush
+@include('backend.components.cms-assets')

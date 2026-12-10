@@ -198,3 +198,33 @@ The public header, mobile navigation and footer, Breeze guest layout, and Arefin
 General Settings uses the existing media picker for the English and shared Dari/Pashto logos and optional dark variants. Each standard logo falls back to the existing selected default and then the bundled image for its language. Only selected, available media are served by the localized branding endpoint. The additive migration ran on verified local MariaDB and preserved existing row counts.
 
 The guarded Pest suite passed 175 tests and 2,660 assertions. Vite 8.4.0, PHP syntax and Git whitespace checks passed. Loopback Chrome passed 66 checks in all three languages at 360, 768, 1024 and 1440 pixels. It checked image selection, size and aspect ratio, sticky behavior, mobile navigation, footer, login and sidebar, with no horizontal overflow or unexpected browser errors. Screenshots and results are under `storage/framework/testing/logo/`. The loopback listeners stopped and the synthetic administrator and sessions were removed. This work is ready for local acceptance.
+
+## Direct image uploads in admin forms
+
+The owner requested direct uploads in General Settings, Hero, About Company, Business Areas, Services, Product Categories, Products and Quality, including certificates. The shared multipart field supports saved and local previews, replacement, removal and multiple selections for the product gallery. The Media Library remains available for metadata and central management.
+
+The refactor reuses private media storage, raster validation, restrictive references and publication-aware delivery. It preserves existing images, records and publication states. Uploads created during a failed save are rolled back and their files are removed. The refactor required no migration or development database changes.
+
+The guarded MariaDB suite passed 188 tests and 2,972 assertions. The focused run passed 13 tests and 288 assertions, including HTTP rendering of every affected form in Dari, Pashto and English. Vite 8.4.0, PHP and JavaScript syntax, and Git whitespace checks passed. Windows execution policy blocked the loopback browser runner, and automatic review denied the in-memory retry because it would bypass that policy. Live checks at 360, 768, 1024 and 1440 pixels and screenshots remain pending. The local commit is pending completion of browser verification.
+
+Local CLI PHP reports a 40 MiB aggregate POST limit. To support a primary image and 12 gallery images at their individual 5 MiB limits in one request, configure an aggregate limit above 65 MiB plus multipart overhead in the serving environment.
+
+## Hero slide rich-text editor refinement — pending local verification
+
+The slide form now groups display options, desktop/mobile images, translated slide text and link destinations into separate Arefin cards. Translated slide fields use language tabs. The description uses the local Arefin TinyMCE 6.8.3 editor with formatting, alignment, lists, links, images, tables, source view and word count. Selected runtime files and the MIT license are under `public/assets/backend/vendor/tinymce/`; raw template files remain unchanged.
+
+`RichTextSanitizer` allowlists formatting elements and safe URL schemes before storage and public rendering. The three localized slide description columns need widening from `VARCHAR(400)` to `TEXT`; the reversible migration refuses rollback if content exceeds the previous limit. PHP syntax, JavaScript syntax and Git whitespace checks passed. The migration has not been applied: the database inspection showed schemas unrelated to this project, so the effective target needs confirmation. The browser host was unavailable; visual verification remains pending. No tests were run.
+
+## Shared CMS form layout refinement — pending visual verification
+
+The supplied form screenshot is now the shared design reference for CMS entry and edit screens. The main card holds an action title, its sections use simple dividers, labels and controls span the form width, and save actions stay in the card footer. Translated fields use accessible language tabs in the shared `localized-fields` and `localized-content-fields` Blade components. CRUD forms, settings, media editing, menu forms and section configuration use the shared `form-heading` partial and `.admin-form` styling. Module-specific fields, validation and save routes remain in their own Laravel Blade views.
+
+The browser host remains unavailable, so spacing, keyboard flow and RTL/LTR appearance have not been visually verified. No tests were run. The pending Hero description-column migration still requires the project database target to be confirmed before it can be applied.
+
+## Local website design preview content
+
+Added and ran `Database\Seeders\LocalDesignPreviewSeeder` on 2026-12-10. Before writing, it confirmed `APP_ENV=local`, uncached MySQL config, no DB URL override, loopback `127.0.0.1:3306`, live schema `asoudanegar`, and MariaDB 10.11.16. It also requires the existing CMS tables and stops without migrating the schema.
+
+The seeder adds visibly labelled, three-language preview content for the hero, About, activities, services, catalog, quality section, contact/footer headings, SEO text and empty header/footer menus. It uses the existing project industry reference image in private media storage. It creates no users, inquiries, phone numbers, addresses, verified product specifications, partners or certificates. Re-running it uses reserved sample slugs/labels, preserves existing non-empty About/settings text, and does not replace existing menu items or hero slides. The normal `DatabaseSeeder` remains unchanged.
+
+Read-only verification after seeding confirmed one published sample About profile, three sample business areas, one sample service, one sample category and product, one non-certificate quality preview, one preview hero, six header links, three footer links, and an available private preview image in the verified schema. No automated tests or browser review were run for this data-only request. Replace or remove all preview entries before sharing production content; company contact details and real product/quality information still need owner-approved values.

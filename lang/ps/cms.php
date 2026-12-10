@@ -1,6 +1,12 @@
 <?php
 
 return [
+    'form' => ['create' => 'د :item جوړول', 'edit' => 'د :item سمون'],
+    'main_details' => 'اصلي معلومات',
+    'upload_limits' => 'JPEG، PNG یا WebP. د هر انځور لپاره تر :size کیلوبایټه او :width × :height پکسلو پورې.',
+    'gallery_limit' => 'ګالري تر ۱۲ انځورونو پورې مني. څو فایلونه یوځای ټاکلی شئ.',
+    'remove_image' => 'اوسنی انځور لرې کړئ',
+    'clear_upload' => 'ټاکل شوي فایلونه پاک کړئ',
     'settings' => 'عمومي امستنې',
     'media' => 'رسنیز کتابتون',
     'save' => 'بدلونونه خوندي کړئ',

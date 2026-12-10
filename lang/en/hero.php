@@ -2,6 +2,9 @@
 
 return [
     'title' => 'Hero and slider',
+    'images' => 'Slide images',
+    'content' => 'Slide content and translated text',
+    'editor_hint' => 'Use the toolbar to format text, add links, lists, images or tables. Unsafe markup is removed when saved.',
     'create' => 'Add slide',
     'edit' => 'Edit slide',
     'empty' => 'There are no slides yet.',

@@ -23,10 +23,10 @@
     <details id="delete-service">
         <summary>{{ __('services.delete') }}</summary>
         <p class="mt-3">{{ __('services.delete_hint') }}</p>
-        <form method="POST" action="{{ route('backend.services.destroy', $service) }}">
+        <form method="POST" action="{{ route('backend.services.destroy', $service) }}" class="card-custom-p space-y-3">
             @csrf
             @method('DELETE')
-            <button class="btn btn-danger">{{ __('services.delete') }}</button>
+            <button class="btn-outline-danger-sm">{{ __('services.delete') }}</button>
         </form>
     </details>
 @endsection

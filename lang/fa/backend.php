@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'management_panel' => 'پنل مدیریت آسوده نگار',
+    'gallery' => 'گالری',
+    'open_navigation' => 'باز کردن سایدبار',
     'dashboard' => 'داشبورد',
     'welcome' => ':name، خوش آمدید.',
     'website_management' => 'مدیریت وب‌سایت',

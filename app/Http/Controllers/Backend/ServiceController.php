@@ -56,7 +56,6 @@ class ServiceController extends Controller
 
         return view('backend.services.edit', [
             'service' => $service,
-            'images' => Media::query()->available()->orderBy('original_name')->get(['id', 'original_name']),
         ]);
     }
 
@@ -89,28 +88,30 @@ class ServiceController extends Controller
 
     private function save(SaveServiceRequest $request, Service $service): RedirectResponse
     {
-        $attributes = $request->validated() + array_fill_keys($service->getFillable(), null);
+        $request->saveWithImages(function (array $attributes) use ($service) {
+            $attributes += array_fill_keys($service->getFillable(), null);
 
-        try {
-            DB::transaction(function () use ($service, $attributes) {
-                if ($attributes['image_id'] !== null) {
-                    $image = Media::query()->available()->lockForUpdate()->find($attributes['image_id']);
-                    if (! $image || ($attributes['is_published'] && ! Storage::disk('media')->exists($image->path))) {
-                        throw ValidationException::withMessages(['image_id' => __('cms.unavailable_image')]);
+            try {
+                DB::transaction(function () use ($service, $attributes) {
+                    if ($attributes['image_id'] !== null) {
+                        $image = Media::query()->available()->lockForUpdate()->find($attributes['image_id']);
+                        if (! $image || ($attributes['is_published'] && ! Storage::disk('media')->exists($image->path))) {
+                            throw ValidationException::withMessages(['image_id' => __('cms.unavailable_image')]);
+                        }
+                    }
+                    $record = $service->exists ? Service::query()->lockForUpdate()->findOrFail($service->id) : $service;
+                    $record->fill($attributes)->save();
+                }, 3);
+            } catch (UniqueConstraintViolationException $exception) {
+                foreach (array_keys(config('locales.supported')) as $locale) {
+                    $field = 'slug_'.$locale;
+                    if (str_contains($exception->getMessage(), 'services_'.$field.'_unique')) {
+                        throw ValidationException::withMessages([$field => __('validation.unique', ['attribute' => __('services.slug')])]);
                     }
                 }
-                $record = $service->exists ? Service::query()->lockForUpdate()->findOrFail($service->id) : $service;
-                $record->fill($attributes)->save();
-            }, 3);
-        } catch (UniqueConstraintViolationException $exception) {
-            foreach (array_keys(config('locales.supported')) as $locale) {
-                $field = 'slug_'.$locale;
-                if (str_contains($exception->getMessage(), 'services_'.$field.'_unique')) {
-                    throw ValidationException::withMessages([$field => __('validation.unique', ['attribute' => __('services.slug')])]);
-                }
+                throw $exception;
             }
-            throw $exception;
-        }
+        });
 
         return to_route('backend.services.edit', $service)->with('status', __('services.saved'));
     }

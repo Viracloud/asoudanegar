@@ -11,16 +11,19 @@
             @endif
         </div>
     </div>
-    <form class="card" method="POST" action="{{ $record->exists ? route('backend.'.$resource.'.update', $record) : route('backend.'.$resource.'.store') }}">
+    <form enctype="multipart/form-data" class="card admin-form" method="POST" action="{{ $record->exists ? route('backend.'.$resource.'.update', $record) : route('backend.'.$resource.'.store') }}">
         @csrf
         @if ($record->exists)
             @method('PUT')
         @endif
+        @include('backend.components.form-heading', ['title' => __('cms.form.'.($record->exists ? 'edit' : 'create'), ['item' => __('catalog.'.$resource)])])
         <div class="card-body">
-            @if ($productMode)
-                <p>{{ __('catalog.publish_hint') }}</p>
-            @endif
-            <div class="row g-3 mb-4">
+            <section class="card-custom-p mb-4">
+                <h2 class="section-title">{{ __('cms.main_details') }}</h2>
+                @if ($productMode)
+                    <p>{{ __('catalog.publish_hint') }}</p>
+                @endif
+                <div class="row g-3">
                 @include('backend.components.cms-field', ['field' => 'display_order', 'label' => __('services.display_order'), 'value' => $record->display_order, 'type' => 'number', 'maximum' => 4294967295])
                 @php($flags = ['is_published' => [__('hero.draft'), __('hero.published')]])
                 @if ($productMode)
@@ -28,8 +31,8 @@
                 @endif
                 @foreach ($flags as $field => $options)
                     <div class="col-12 col-md-6">
-                        <label for="{{ $field }}" class="form-label">{{ __('catalog.'.$field) }}</label>
-                        <select class="form-select" name="{{ $field }}" id="{{ $field }}">
+                        <label for="{{ $field }}" class="label-custom">{{ __('catalog.'.$field) }}</label>
+                        <select class="form-control-custom" name="{{ $field }}" id="{{ $field }}">
                             @foreach ($options as $value => $label)
                                 <option value="{{ $value }}" @selected((string) $value === old($field, (string) (int) $record->$field))>{{ $label }}</option>
                             @endforeach
@@ -37,11 +40,11 @@
                         @error($field)<p class="text-danger">{{ $message }}</p>@enderror
                     </div>
                 @endforeach
-                @include('backend.components.media-picker', ['field' => 'image_id', 'label' => __('catalog.image'), 'value' => $record->image_id])
+                @include('backend.components.image-upload', ['field' => 'image_id', 'label' => __('catalog.image'), 'value' => $record->image_id])
                 @if ($productMode)
                     <div class="col-12 col-md-6">
-                        <label for="category_id" class="form-label">{{ __('catalog.category') }}</label>
-                        <select class="form-select" id="category_id" name="category_id">
+                        <label for="category_id" class="label-custom">{{ __('catalog.category') }}</label>
+                        <select class="form-control-custom" id="category_id" name="category_id">
                             <option value="">{{ __('catalog.no_category') }}</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}" @selected((string) $category->id === (string) old('category_id', $record->category_id))>
@@ -51,38 +54,24 @@
                         </select>
                         @error('category_id')<p class="text-danger">{{ $message }}</p>@enderror
                     </div>
-                    @php($selectedImages = collect((array) old('gallery', $record->gallery->modelKeys())))
-                    <fieldset class="col-12">
-                        <legend class="form-label">{{ __('catalog.gallery') }}</legend>
-                        <p id="gallery-help" class="form-text">{{ __('catalog.gallery_hint') }}</p>
-                        <div class="row row-cols-1 row-cols-md-2 gy-2" aria-describedby="gallery-help">
-                            @foreach ($images as $image)
-                                <div><div class="form-check text-break">
-                                    <input class="form-check-input" type="checkbox" id="gallery-{{ $image->id }}" name="gallery[]" value="{{ $image->id }}" @checked($selectedImages->contains($image->id))>
-                                    <label class="form-check-label" for="gallery-{{ $image->id }}">{{ $image->original_name }} (#{{ $image->id }})</label>
-                                </div></div>
-                            @endforeach
-                        </div>
-                        @foreach ($errors->get('gallery*') as $messages)
-                            @foreach ($messages as $message)<p class="text-danger">{{ $message }}</p>@endforeach
-                        @endforeach
-                    </fieldset>
+                    @include('backend.components.image-upload', [
+                        'field' => 'gallery', 'label' => __('catalog.gallery'), 'value' => $record->gallery->modelKeys(),
+                    ])
                 @endif
-            </div>
+                </div>
+            </section>
             @include('backend.components.localized-content-fields', ['prefix' => 'catalog', 'catalog' => 'catalog', 'record' => $record, 'fields' => $record::FIELDS])
         </div>
-        <div class="card-footer"><button class="btn btn-primary">{{ __('cms.save') }}</button></div>
+        <div class="card-footer"><button class="btn-admin-primary">{{ __('cms.save') }}</button></div>
     </form>
     @if ($record->exists)
-        <form class="card mt-4" method="POST" action="{{ route('backend.'.$resource.'.destroy', $record) }}">
+        <form class="card-custom-p mt-4 space-y-3" method="POST" action="{{ route('backend.'.$resource.'.destroy', $record) }}">
             @csrf
             @method('DELETE')
-            <div class="card-body">
-                <h2 class="h6">{{ __('catalog.delete') }}</h2>
-                <p>{{ __('catalog.delete_hint') }}</p>
-                @error('category')<p class="text-danger">{{ $message }}</p>@enderror
-                <button class="btn btn-outline-danger">{{ __('catalog.delete') }}</button>
-            </div>
+            <h2 class="section-title">{{ __('catalog.delete') }}</h2>
+            <p>{{ __('catalog.delete_hint') }}</p>
+            @error('category')<p class="text-danger">{{ $message }}</p>@enderror
+            <button class="btn-outline-danger-sm">{{ __('catalog.delete') }}</button>
         </form>
     @endif
 @endsection

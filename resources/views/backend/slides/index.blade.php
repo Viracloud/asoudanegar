@@ -4,7 +4,7 @@
 @section('content')
     <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-4">
         <h1 class="h3 mb-0">{{ __('hero.title') }}</h1>
-        <a href="{{ route('backend.slides.create') }}" class="btn btn-primary">{{ __('hero.create') }}</a>
+        <a href="{{ route('backend.slides.create') }}" class="btn-admin-primary">{{ __('hero.create') }}</a>
     </div>
 
     <div class="card mb-4">
@@ -42,11 +42,11 @@
         </div>
     </div>
 
-    <form class="card" method="POST" action="{{ route('backend.slides.playback') }}">
+    <form class="card admin-form" method="POST" action="{{ route('backend.slides.playback') }}">
         @csrf
         @method('PUT')
+        @include('backend.components.form-heading', ['title' => __('hero.playback')])
         <div class="card-body">
-            <h2 class="h5 mb-3">{{ __('hero.playback') }}</h2>
             <div class="row g-3">
                 @include('backend.slides.select', [
                     'field' => 'hero_autoplay', 'value' => (int) $settings->hero_autoplay,
@@ -58,6 +58,6 @@
                 ])
             </div>
         </div>
-        <div class="card-footer"><button class="btn btn-primary">{{ __('cms.save') }}</button></div>
+        <div class="card-footer"><button class="btn-admin-primary">{{ __('cms.save') }}</button></div>
     </form>
 @endsection

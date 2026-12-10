@@ -11,10 +11,12 @@ use App\Models\ProductCategory;
 use App\Models\QualityCommitment;
 use App\Models\Service;
 use App\Models\Setting;
+use Closure;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -22,8 +24,79 @@ use Throwable;
 
 class MediaService
 {
+    public static function uploadRules(): array
+    {
+        return [
+            'bail', 'file',
+            'max:'.config('media.max_kilobytes'),
+            'extensions:jpg,jpeg,png,webp',
+            'mimetypes:'.implode(',', array_keys(Media::FORMATS)),
+            Rule::dimensions()->maxWidth(config('media.max_width'))->maxHeight(config('media.max_height')),
+        ];
+    }
+
+    public function saveWithUploads(array $attributes, array $fields, Closure $save): mixed
+    {
+        $uploads = [];
+        foreach ($fields as $field) {
+            if (isset($attributes[$field.'_upload'])) {
+                $uploads[$field] = $attributes[$field.'_upload'];
+            }
+            unset($attributes[$field.'_upload']);
+        }
+
+        $gallery = $attributes['gallery_uploads'] ?? [];
+        unset($attributes['gallery_uploads']);
+        if ($uploads === [] && $gallery === []) {
+            return $save($attributes);
+        }
+
+        $created = [];
+        try {
+            return DB::transaction(function () use ($attributes, $uploads, $gallery, $save, &$created) {
+                foreach ($uploads as $field => $upload) {
+                    $created[] = $image = $this->storeForField($upload, $field.'_upload');
+                    $attributes[$field] = $image->id;
+                }
+                foreach ($gallery as $index => $upload) {
+                    $created[] = $image = $this->storeForField($upload, 'gallery_uploads.'.$index);
+                    $attributes['gallery'][] = $image->id;
+                }
+
+                return $save($attributes);
+            });
+        } catch (Throwable $failure) {
+            $disk = Storage::disk('media');
+            foreach ($created as $image) {
+                try {
+                    if (! $disk->delete($image->path)) {
+                        throw new RuntimeException("Image write rollback failed for {$image->path}.");
+                    }
+                } catch (Throwable $cleanupFailure) {
+                    report($cleanupFailure);
+                }
+            }
+
+            throw $failure;
+        }
+    }
+
+    private function storeForField(UploadedFile $upload, string $field): Media
+    {
+        try {
+            return $this->store($upload, []);
+        } catch (ValidationException $failure) {
+            throw ValidationException::withMessages([$field => $failure->errors()['image']]);
+        }
+    }
+
     public function store(UploadedFile $upload, array $metadata): Media
     {
+        $name = $upload->getClientOriginalName();
+        if ($upload->getClientOriginalPath() !== $name || preg_match('/[:\p{Cc}\p{Cf}]/u', $name) !== 0) {
+            throw ValidationException::withMessages(['image' => __('cms.invalid_image')]);
+        }
+
         $mime = $upload->getMimeType();
         $format = Media::FORMATS[$mime] ?? [];
         $info = @getimagesize($upload->getPathname());
@@ -79,7 +152,7 @@ class MediaService
                 return Media::query()->create([
                     ...$metadata,
                     'path' => $path,
-                    'original_name' => Str::substr(preg_replace('/[\p{Cc}\p{Cf}]/u', '', mb_scrub($upload->getClientOriginalName(), 'UTF-8')), 0, 255),
+                    'original_name' => Str::substr($name, 0, 255),
                     'mime_type' => $mime,
                     'byte_size' => $size,
                     'width' => imagesx($image),

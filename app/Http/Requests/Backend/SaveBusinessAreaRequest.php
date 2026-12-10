@@ -4,12 +4,19 @@ namespace App\Http\Requests\Backend;
 
 use App\Models\BusinessArea;
 use Closure;
-use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
-class SaveBusinessAreaRequest extends FormRequest
+class SaveBusinessAreaRequest extends ContentImageRequest
 {
+    protected const IMAGE_FIELDS = BusinessArea::IMAGES;
+
+    protected function imageOwner(): ?Model
+    {
+        return $this->route('business_area');
+    }
+
     public function authorize(): bool
     {
         return Gate::allows('manage', BusinessArea::class);
@@ -23,7 +30,7 @@ class SaveBusinessAreaRequest extends FormRequest
             'display_order' => ['required', 'integer', 'between:0,4294967295'],
             'is_published' => ['required', 'boolean'],
             'show_on_homepage' => ['required', 'boolean'],
-            'primary_image_id' => [Rule::requiredIf($publishing), 'nullable', 'integer'],
+            'primary_image_id' => [Rule::requiredIf($publishing && $this->file('primary_image_id_upload') === null), 'nullable', 'integer'],
             'secondary_image_id' => ['nullable', 'integer'],
         ];
 
@@ -43,7 +50,7 @@ class SaveBusinessAreaRequest extends FormRequest
             }
         }
 
-        return $rules;
+        return $rules + $this->imageRules();
     }
 
     public function attributes(): array

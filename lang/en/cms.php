@@ -1,6 +1,12 @@
 <?php
 
 return [
+    'form' => ['create' => 'Create :item', 'edit' => 'Edit :item'],
+    'main_details' => 'Main details',
+    'upload_limits' => 'JPEG, PNG or WebP. Up to :size KB and :width × :height pixels per image.',
+    'gallery_limit' => 'Up to 12 gallery images in total. Select several files to add them together.',
+    'remove_image' => 'Remove existing image',
+    'clear_upload' => 'Clear selected files',
     'settings' => 'General Settings',
     'media' => 'Media Library',
     'save' => 'Save changes',

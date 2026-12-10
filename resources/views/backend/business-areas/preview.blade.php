@@ -25,10 +25,10 @@
     <details id="delete-area">
         <summary>{{ __('business-areas.delete') }}</summary>
         <p class="mt-3">{{ __('business-areas.delete_hint') }}</p>
-        <form method="POST" action="{{ route('backend.business-areas.destroy', $area) }}">
+        <form method="POST" action="{{ route('backend.business-areas.destroy', $area) }}" class="card-custom-p space-y-3">
             @csrf
             @method('DELETE')
-            <button class="btn btn-danger">{{ __('business-areas.delete') }}</button>
+            <button class="btn-outline-danger-sm">{{ __('business-areas.delete') }}</button>
         </form>
     </details>
 @endsection

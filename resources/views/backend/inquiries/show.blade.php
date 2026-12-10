@@ -23,20 +23,21 @@
             <div class="text-break" dir="auto" style="white-space: pre-wrap">{{ $inquiry->message }}</div>
         </div>
     </article>
-    <form method="POST" action="{{ route('backend.inquiries.update', $inquiry) }}" class="mb-3">
+    <form method="POST" action="{{ route('backend.inquiries.update', $inquiry) }}" class="card-custom-p mb-3 space-y-3">
         @csrf
         @method('PATCH')
+        <h2 class="section-title">{{ __('contact.status') }}</h2>
         <button type="submit" name="read" value="{{ $inquiry->read_at ? 0 : 1 }}" class="btn btn-outline-primary">
             {{ __($inquiry->read_at ? 'contact.mark_unread' : 'contact.mark_read') }}
         </button>
     </form>
     <details>
         <summary>{{ __('contact.delete') }}</summary>
-        <form method="POST" action="{{ route('backend.inquiries.destroy', $inquiry) }}" class="mt-2">
+        <form method="POST" action="{{ route('backend.inquiries.destroy', $inquiry) }}" class="card-custom-p mt-2 space-y-3">
             @csrf
             @method('DELETE')
             <p>{{ __('contact.confirm_delete') }}</p>
-            <button type="submit" class="btn btn-danger">{{ __('contact.delete') }}</button>
+            <button type="submit" class="btn-outline-danger-sm">{{ __('contact.delete') }}</button>
         </form>
     </details>
 @endsection

@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'management_panel' => 'د آسوده نگار د مدیریت پینل',
+    'gallery' => 'ګالري',
+    'open_navigation' => 'د اړخ مېنو پرانیستل',
     'dashboard' => 'ډشبورډ',
     'welcome' => ':name، ښه راغلاست.',
     'website_management' => 'د وېبپاڼې اداره',

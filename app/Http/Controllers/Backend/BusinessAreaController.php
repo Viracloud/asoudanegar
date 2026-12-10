@@ -56,7 +56,6 @@ class BusinessAreaController extends Controller
 
         return view('backend.business-areas.edit', [
             'area' => $businessArea,
-            'images' => Media::query()->available()->orderBy('original_name')->get(['id', 'original_name']),
         ]);
     }
 
@@ -89,31 +88,33 @@ class BusinessAreaController extends Controller
 
     private function save(SaveBusinessAreaRequest $request, BusinessArea $area): RedirectResponse
     {
-        $attributes = $request->validated() + array_fill_keys($area->getFillable(), null);
-        $ids = array_filter(array_intersect_key($attributes, array_flip(BusinessArea::IMAGES)));
+        $request->saveWithImages(function (array $attributes) use ($area) {
+            $attributes += array_fill_keys($area->getFillable(), null);
+            $ids = array_filter(array_intersect_key($attributes, array_flip(BusinessArea::IMAGES)));
 
-        try {
-            DB::transaction(function () use ($area, $attributes, $ids) {
-                $images = Media::query()->available()->whereKey(array_values($ids))->orderBy('id')->lockForUpdate()->get()->keyBy('id');
-                foreach ($ids as $field => $id) {
-                    $image = $images->get($id);
-                    if (! $image || ($attributes['is_published'] && ! Storage::disk('media')->exists($image->path))) {
-                        throw ValidationException::withMessages([$field => __('cms.unavailable_image')]);
+            try {
+                DB::transaction(function () use ($area, $attributes, $ids) {
+                    $images = Media::query()->available()->whereKey(array_values($ids))->orderBy('id')->lockForUpdate()->get()->keyBy('id');
+                    foreach ($ids as $field => $id) {
+                        $image = $images->get($id);
+                        if (! $image || ($attributes['is_published'] && ! Storage::disk('media')->exists($image->path))) {
+                            throw ValidationException::withMessages([$field => __('cms.unavailable_image')]);
+                        }
+                    }
+
+                    $record = $area->exists ? BusinessArea::query()->lockForUpdate()->findOrFail($area->id) : $area;
+                    $record->fill($attributes)->save();
+                }, 3);
+            } catch (UniqueConstraintViolationException $exception) {
+                foreach (array_keys(config('locales.supported')) as $locale) {
+                    $field = 'slug_'.$locale;
+                    if (str_contains($exception->getMessage(), 'business_areas_'.$field.'_unique')) {
+                        throw ValidationException::withMessages([$field => __('validation.unique', ['attribute' => __('business-areas.slug')])]);
                     }
                 }
-
-                $record = $area->exists ? BusinessArea::query()->lockForUpdate()->findOrFail($area->id) : $area;
-                $record->fill($attributes)->save();
-            }, 3);
-        } catch (UniqueConstraintViolationException $exception) {
-            foreach (array_keys(config('locales.supported')) as $locale) {
-                $field = 'slug_'.$locale;
-                if (str_contains($exception->getMessage(), 'business_areas_'.$field.'_unique')) {
-                    throw ValidationException::withMessages([$field => __('validation.unique', ['attribute' => __('business-areas.slug')])]);
-                }
+                throw $exception;
             }
-            throw $exception;
-        }
+        });
 
         return to_route('backend.business-areas.edit', $area)->with('status', __('business-areas.saved'));
     }

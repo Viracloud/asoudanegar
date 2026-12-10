@@ -6,8 +6,9 @@
 |---|---|---|
 | Locale resolution | Web middleware | `config/locales.php`, `bootstrap/app.php`, `app/Http/Middleware/SetLocale.php` |
 | Homepage | `frontend.root`, `frontend.home` | `routes/frontend.php`, `resources/views/frontend/home/index.blade.php`, `resources/views/frontend/components/language-selector.blade.php` |
-| Admin preference | `backend.locale.update` | `routes/backend.php`, `app/Http/Controllers/Backend/LocaleController.php`, `app/Http/Requests/Backend/UpdateLocaleRequest.php`, `resources/views/backend/partials/header/language-switcher.blade.php` |
+| Admin preference | `backend.locale.update` | `routes/backend.php`, `app/Http/Controllers/Backend/LocaleController.php`, `app/Http/Requests/Backend/UpdateLocaleRequest.php`, `resources/views/backend/layouts/partials/header/language-switcher.blade.php` |
 | Operational UI | Existing Arefin and Breeze routes | `lang/{fa,ps,en}/`, backend layouts and navigation, Breeze auth and profile views, `public/assets/backend/css/admin.css` |
+| Shared admin form design | Existing backend create, edit and singleton update screens | `resources/views/backend/components/form-heading.blade.php`, `cms-field.blade.php`, `localized-fields.blade.php`, `localized-content-fields.blade.php`; scoped `.admin-form` styles in `public/assets/backend/css/admin.css` and language-tab behavior in `public/assets/backend/js/cms.js` |
 | Verification | Dedicated MariaDB and loopback browser | `phpunit.xml`, `tests/TestCase.php`, `tests/Support/MariaDbTestDatabase.php`, `tests/Feature/Frontend/LocalizationTest.php`, `tests/Integration/AdministratorMigrationTest.php` |
 
 Phase 04 verification passed on the dedicated local MariaDB schema with 69 Pest tests and 868 assertions. Chrome verified 57 page views in three languages and four widths. See SESSION_HANDOVER.md for build, middleware, and fixture results.
@@ -52,7 +53,7 @@ Read docs/REPOSITORY_BASELINE.md before work. Raw template exact path: resources
 
 | Module | Routes | Views and assets | Coverage |
 |---|---|---|---|
-| Admin dashboard | backend.dashboard | backend/layouts/app, backend/partials, backend/dashboard/index, backend/components/dashboard-card; local Bootstrap, Arefin CSS and application CSS/JS | AdminAccessTest covers protected rendering, escaped identity, current navigation, profile access, CSRF form and logout |
+| Admin dashboard | backend.dashboard | backend/layouts/app, backend/layouts/partials, backend/dashboard/index, backend/components/dashboard-card; local Bootstrap, Arefin CSS and application CSS/JS | AdminAccessTest covers protected rendering, escaped identity, current navigation, profile access, CSRF form and logout |
 | Account presentation | login, password.request, password.reset, verification.notice, password.confirm | Existing Breeze auth forms and guest layout; official logo; existing Vite/Tailwind | Existing auth tests and branded login regression with no registration link |
 
 The protected backend route and Breeze profile restrictions remain in place. Future destinations are documented in ADMIN_TEMPLATE_MAP.md.
@@ -65,8 +66,8 @@ The backend presentation and branded Breeze account pages passed the isolated Ch
 
 | Module | Named routes | Controllers and requests | Models, storage and authorization | Views, assets and verification |
 |---|---|---|---|---|
-| General Settings | `backend.settings.edit`, `backend.settings.update` | `Backend/SettingController`, `Backend/UpdateSettingRequest` | `Setting` and `settings`, fixed key 1, restrictive logo and favicon references, existing verified admin gate | `backend/settings/edit`, shared multilingual fields and media picker, `public/assets/backend/{css,js}/cms.*`, `SettingsAndMediaTest` |
-| Media Library | `backend.media.index`, `store`, `edit`, `update`, `preview`, `destroy` | `Backend/MediaController`, `Backend/SaveMediaRequest`, `MediaService` | `Media` and `media`, private Laravel Storage disk, existing verified admin gate and `MediaPolicy` | `backend/media`, `backend/components/media-picker`, `lang/{fa,ps,en}/cms.php`, `SettingsAndMediaTest` |
+| General Settings | `backend.settings.edit`, `backend.settings.update` | `Backend/SettingController`, `Backend/UpdateSettingRequest` | `Setting` and `settings`, fixed key 1, restrictive logo and favicon references, existing verified admin gate | `backend/settings/edit`, shared multilingual fields and direct image upload, `public/assets/backend/{css,js}/cms.*`, `SettingsAndMediaTest` |
+| Media Library | `backend.media.index`, `store`, `edit`, `update`, `preview`, `destroy` | `Backend/MediaController`, `Backend/SaveMediaRequest`, `MediaService` | `Media` and `media`, private Laravel Storage disk, existing verified admin gate and `MediaPolicy` | `backend/media`, `lang/{fa,ps,en}/cms.php`, `SettingsAndMediaTest` |
 | Public branding | `frontend.home`, `frontend.branding.image` | `Frontend/HomeController`, `Frontend/BrandImageController` | `Setting::current()`, selected logo and favicon | `frontend/home/index`, `frontend/partials/footer/index`, `SettingsAndMediaTest`, `LocalizationTest` |
 
 The additive Phase 05 migrations are `2026_12_03_000000_create_media_table` and `2026_12_03_000001_create_settings_table`.
@@ -93,18 +94,18 @@ Additive migrations: `2026_12_03_000002_create_menus_table` and `2026_12_03_0000
 
 | Module | Routes and controllers | Data and authorization | Interface and verification |
 |---|---|---|---|
-| Slides | `backend.slides.*`, `Backend/HeroSlideController`, `Backend/SaveHeroSlideRequest` | `HeroSlide`, `hero_slides`, `HeroSlidePolicy`, existing verified administrator group, transactional `HeroSlideEditor` | `backend/slides/{index,edit}`, shared multilingual form fields and media picker, `lang/{fa,ps,en}/hero.php`, `HeroSlideTest`, `HeroPublicationTest` |
+| Slides | `backend.slides.*`, `Backend/HeroSlideController`, `Backend/SaveHeroSlideRequest` | `HeroSlide`, `hero_slides`, `HeroSlidePolicy`, existing verified administrator group, transactional `HeroSlideEditor`, allowlisted `RichTextSanitizer` | `backend/slides/{index,edit}`, shared language tabs and direct image upload, local TinyMCE 6.8.3 description editor, `lang/{fa,ps,en}/hero.php`, `HeroSlideTest`, `HeroPublicationTest` |
 | Playback | `backend.slides.playback`, `Backend/UpdateHeroPlaybackRequest` | `settings.hero_autoplay` and `settings.hero_interval`, existing verified administrator group | `backend/slides/index`, `HeroSlideTest` |
 | Public hero | `frontend.home`, `Frontend/HomeController`, `PublicHero` | Only published slides, sorted by display order and then ID, localized CTA resolution through `PublicNavigation` | `frontend/home/sections/hero`, responsive image component, frontend hero JavaScript and CSS, `HeroSlideTest` and loopback Chrome |
 | Hero media | `frontend.hero.image`, `Frontend/HeroImageController`, `MediaService` | A published hero reference authorizes delivery. Both image references restrict deletion, including on drafts. Branding routes retain their independent reference checks. | Private media disk, existing admin preview endpoint, `HeroSlideTest` |
 
-Additive migrations: `2026_12_03_000004_create_hero_slides_table` and `2026_12_03_000005_add_hero_playback_to_settings_table`.
+Additive migrations: `2026_12_03_000004_create_hero_slides_table`, `2026_12_03_000005_add_hero_playback_to_settings_table` and `2026_12_10_000000_change_hero_slide_descriptions_to_text` (widening the localized description columns; rollback refuses to truncate content).
 
 ## Phase 09 About Company
 
 | Module | Routes and controllers | Data and authorization | Interface and verification |
 |---|---|---|---|
-| Company profile | `backend.about.{edit,update,preview}`, `Backend/AboutCompanyController`, `Backend/UpdateAboutCompanyRequest` | `AboutCompany`, `about_companies`, `AboutCompanyPolicy` and the verified administrator route group | `backend/about/{edit,preview}`, shared language tabs and media picker, `lang/{fa,ps,en}/about.php`, `AboutCompanyTest` |
+| Company profile | `backend.about.{edit,update,preview}`, `Backend/AboutCompanyController`, `Backend/UpdateAboutCompanyRequest` | `AboutCompany`, `about_companies`, `AboutCompanyPolicy` and the verified administrator route group | `backend/about/{edit,preview}`, shared language tabs and direct image upload, `lang/{fa,ps,en}/about.php`, `AboutCompanyTest` |
 | Homepage About and full introduction | `frontend.home`, `frontend.about`, `Frontend/HomeController`, `PublicNavigation` | Published and visible singleton, optional homepage CTA to the localized About page, conditional named navigation destination | `frontend/home/sections/about`, `frontend/about`, public site CSS, `AboutCompanyTest` |
 | About images | `frontend.about.image`, `Frontend/AboutImageController`, `MediaService` | A visible published About reference authorizes delivery. Both restrictive foreign keys protect draft and published references. | Private media disk and the existing protected administrator media preview |
 
@@ -114,7 +115,7 @@ Additive migration `2026_12_04_000000_create_about_companies_table` seeds an emp
 
 | Module | Routes and controllers | Data and authorization | Interface and verification |
 |---|---|---|---|
-| Business area records | backend.business-areas resource routes, BusinessAreaController, SaveBusinessAreaRequest | BusinessArea, business_areas, BusinessAreaPolicy, verified administrator middleware | Searchable paginated list, localized editor, authenticated preview, confirmed deletion, shared media picker, BusinessAreaTest |
+| Business area records | backend.business-areas resource routes, BusinessAreaController, SaveBusinessAreaRequest | BusinessArea, business_areas, BusinessAreaPolicy, verified administrator middleware | Searchable paginated list, localized editor, authenticated preview, confirmed deletion, shared direct image upload, BusinessAreaTest |
 | Section copy | backend.business-areas.section, UpdateBusinessAreaSectionRequest | Localized headings and introductions on the existing settings singleton | Business area index section form |
 | Public activities | frontend.home and frontend.business-areas.index/show, HomeController, PublicNavigation | Published records only, order then ID, independent homepage toggle, localized canonical and alternate URLs | Homepage section, listing and detail views, BusinessAreaTest, loopback Chrome |
 | Images | frontend.business-areas.image, BusinessAreaImageController, MediaService | Restrictive media references and synchronized validation protect draft and published records. Published references authorize public delivery. | Private media disk and protected administrator preview |
@@ -125,7 +126,7 @@ Additive migration: 2026_12_04_000001_create_business_areas_table. No automatic 
 
 | Module | Routes and classes | Data and authorization | Views and verification |
 |---|---|---|---|
-| Services editor and preview | `backend.services.*`, `Backend/ServiceController`, `SaveServiceRequest`, `UpdateServiceSectionRequest` | `Service`, `ServicePolicy`, verified administrator gate, language-specific unique slugs, display order and homepage flag | `backend/services`, shared localized fields, media picker and CMS assets, `ServiceTest` |
+| Services editor and preview | `backend.services.*`, `Backend/ServiceController`, `SaveServiceRequest`, `UpdateServiceSectionRequest` | `Service`, `ServicePolicy`, verified administrator gate, language-specific unique slugs, display order and homepage flag | `backend/services`, shared localized fields, direct image upload and CMS assets, `ServiceTest` |
 | Services on the public site | `frontend.home`, `frontend.services.index/show/image`, `HomeController`, `ServiceImageController`, `PublicNavigation` | Published service lookup, local slug and language alternates, optional contact CTA, homepage visibility independent of listing | `frontend/home/sections/services`, `frontend/pages/services`, shared pagination, `site.css`, Chrome and `ServiceTest` |
 | Schema and media | `2026_12_04_000002_create_services_table`, `MediaService` | Independent services table, localized TEXT descriptions and section copy, restricted image foreign key, public delivery requires a published service reference | Guarded MariaDB refresh, development migration and media protection coverage |
 
@@ -134,7 +135,7 @@ Additive migration: 2026_12_04_000001_create_business_areas_table. No automatic 
 | Module | Routes and classes | Data and authorization | Views and verification |
 |---|---|---|---|
 | Categories | `backend.product-categories.*`, `Backend/ProductCategoryController`, `SaveCatalogRequest` | `ProductCategory`, `ProductCategoryPolicy`, verified administrators. Products restrict category deletion, including drafts. | `backend/catalog`, `ProductCatalogTest` |
-| Products | `backend.products.*`, `Backend/ProductController`, `SaveCatalogRequest`, `CatalogEditor` | `Product`, `ProductPolicy`, verified administrators. Private preview and atomic record and gallery writes. | `backend/catalog`, shared media picker and localized editor, `ProductCatalogTest` |
+| Products | `backend.products.*`, `Backend/ProductController`, `SaveCatalogRequest`, `CatalogEditor` | `Product`, `ProductPolicy`, verified administrators. Private preview and atomic record and gallery writes. | `backend/catalog`, shared direct image upload and localized editor, `ProductCatalogTest` |
 | Public catalog | `frontend.home`, `frontend.products.index/show`, `HomeController`, `PublicNavigation` | Published products in published categories. Localized category slugs and name search, featured precedence on the homepage and display order within each group. | `frontend/home/sections/products`, `frontend/pages/products`, shared product card and pagination, `site.css` |
 | Schema and media | `2026_12_04_000003_create_product_catalog_tables`, `frontend.products.image`, `CatalogImageController`, `MediaService` | `product_categories`, `products`, `product_gallery`. Per-language unique slugs and restrictive media references, including images used by drafts. Public image delivery checks current publication. | Guarded MariaDB refresh, development migration, media delivery tests and loopback Chrome |
 
@@ -142,7 +143,7 @@ Additive migration: 2026_12_04_000001_create_business_areas_table. No automatic 
 
 | Module | Routes and classes | Data and authorization | Views and verification |
 |---|---|---|---|
-| Quality section and items | `backend.quality.*`, `QualityController`, `QualityCommitmentPolicy`, `SaveQualityCommitmentRequest`, `UpdateQualitySectionRequest` | Verified administrators, localized settings and ordered items, optional library image, private preview, complete translations on publication | `backend/quality`, shared localized fields and media picker, `QualityTest` |
+| Quality section and items | `backend.quality.*`, `QualityController`, `QualityCommitmentPolicy`, `SaveQualityCommitmentRequest`, `UpdateQualitySectionRequest` | Verified administrators, localized settings and ordered items, optional library image, private preview, complete translations on publication | `backend/quality`, shared localized fields and direct image upload, `QualityTest` |
 | Public quality section | `frontend.home#quality`, `frontend.quality.image`, `QualityImageController`, `PublicNavigation` | Visible section and published items with evidence and approval required for certificates. Evidence references remain private. Public image authorization follows current visibility. | `frontend/home/sections/quality`, `site.css`, `QualityTest` |
 | Schema and media | `2026_12_04_000004_create_quality_commitments_table`, `MediaService` | Nullable TEXT translations, settings columns, ordered publication index and restrictive media foreign key. No seeded claims or credentials. | Guarded MariaDB refresh and media protection tests |
 
@@ -167,5 +168,22 @@ Additive migration: 2026_12_04_000001_create_business_areas_table. No automatic 
 
 | Module | Routes and handlers | Data and access | Views, assets and tests |
 |---|---|---|---|
-| Logo settings | `backend.settings.edit`, `backend.settings.update`, `SettingController`, `UpdateSettingRequest` | Existing settings singleton, verified administrator gate, four optional restrictive media references in `2026_12_05_000002_add_localized_logos_to_settings` | General Settings Branding tab, existing media picker, `SettingsAndMediaTest` |
+| Logo settings | `backend.settings.edit`, `backend.settings.update`, `SettingController`, `UpdateSettingRequest` | Existing settings singleton, verified administrator gate, four optional restrictive media references in `2026_12_05_000002_add_localized_logos_to_settings` | General Settings Branding tab, shared direct image upload, `SettingsAndMediaTest` |
 | Localized branding | `frontend.branding.image`, `BrandImageController`, `HomeController`, layout composer in `AppServiceProvider` | Only the selected public brand media for the route locale, with bundled English and shared Dari/Pashto assets as the final fallback | Public header, mobile navigation and footer, Breeze guest layout, Arefin sidebar, `DesignFoundationTest`, `AdminAccessTest` |
+
+## Direct image uploads
+
+| Forms | Image fields | Shared implementation |
+|---|---|---|
+| General Settings | Default logo, English and shared Dari/Pashto logos and dark variants, favicon | `ContentImageRequest`, `MediaService`, `backend.components.image-upload` |
+| Hero, About Company and Business Areas | Desktop and mobile hero images, primary and secondary content images | Existing media references, module editors and publication rules |
+| Services, Product Categories, Products, Quality and Certificates | Service and category images, product primary image and gallery, quality and certificate images | Existing media references, with up to 12 ordered product gallery entries |
+
+`DirectImageUploadTest` covers the admin routes, existing references, draft privacy, gallery changes, invalid files and rollback.
+
+## Local design preview content
+
+| Purpose | Entry point | Guardrails and data |
+|---|---|---|
+| Populate implemented public sections for local design review | `Database\Seeders\LocalDesignPreviewSeeder`, run with `php artisan db:seed --class=LocalDesignPreviewSeeder` | Local environment only; uncached MySQL configuration and live MariaDB identity must match `127.0.0.1:3306/asoudanegar`; missing required tables stop the run. Seed text is explicitly marked as unverified design-preview content. Existing non-empty localized settings and About content are preserved. |
+| Preview imagery and sample sections | Existing industry reference image copied through `MediaService` to the private media disk; existing models and public publication scopes | No external asset, real contact details, inquiry, account, product specification, partner or credential is seeded. Use only before local review and replace/remove preview entries before production. |

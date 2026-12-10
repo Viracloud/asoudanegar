@@ -53,7 +53,7 @@ index.html → backend/dashboard/index.blade.php and shared layout/header/sideba
 
 ## Phase 01 local confirmation
 
-All ten HTML pages exist and direct local assets resolve. The index sidebar, topbar/user menu, and main content map to backend/partials/sidebar/index.blade.php, backend/partials/header/index.blade.php, and backend/dashboard/index.blade.php within backend/layouts/app.blade.php. The source pages do not include a standalone footer. Form, table, and settings markup provide future module patterns. Breeze remains the account entry point. Replace filename-based menu state with named routes when integration is approved.
+All ten HTML pages exist and direct local assets resolve. The index sidebar, topbar/user menu, and main content map to backend/layouts/partials/sidebar/index.blade.php, backend/layouts/partials/header/index.blade.php, and backend/dashboard/index.blade.php within backend/layouts/app.blade.php. The source pages do not include a standalone footer. Form, table, and settings markup provide future module patterns. Breeze remains the account entry point. Replace filename-based menu state with named routes when integration is approved.
 
 Select the necessary CSS and JavaScript under assets/ for public/assets/backend/, preserving css/, js/, webfonts/ and vendor/tinymce/ dependency paths. Font Awesome references missing fa-v4compatibility.ttf and fa-v4compatibility.woff2; verify usage in Phase 03. TinyMCE requests oxide skin, icons, themes, models and lists, link, image, code, table and wordcount plugins. Include licenses and validate transitive requests if that editor is adopted. Keep demo charts, placeholder avatars, remote dependencies, raw HTML and nested repository files out of operational assets. No extraction performed.
 
@@ -62,15 +62,15 @@ Select the necessary CSS and JavaScript under assets/ for public/assets/backend/
 | Source | Operational destination or status |
 |---|---|
 | index.html wrapper, title and cards | resources/views/backend/layouts/app.blade.php, dashboard/index.blade.php, components/dashboard-card.blade.php |
-| index.html header and sidebar | backend/partials/header/index.blade.php and sidebar/index.blade.php |
+| index.html header and sidebar | backend/layouts/partials/header/index.blade.php and sidebar/index.blade.php |
 | index.html styles | public/assets/backend/css/bootstrap.min.css (5.3.3, source-map directive removed), style.css (unchanged Arefin stylesheet), and admin.css (brand and interaction overrides) |
 | Original sidebar and account interactions | public/assets/backend/js/admin.js implements responsive navigation, keyboard focus and account disclosure without jQuery or Bootstrap JavaScript |
 | Official logo | docs/reference/Asouda Negar Trading Company Logo.png copied to public/assets/backend/images/asouda-negar-logo.png |
 | login.html, forget-password.html, reset-password.html | Visual reference for the existing layouts/guest.blade.php and Breeze authentication views. Forms and controllers remain Breeze. |
 | form.html, table.html, datatable.html and settings/profile demos | Reference for future modules. None copied. |
-| Optional integrations | DataTables, Select2, Flatpickr, Chart.js, TinyMCE, Font Awesome, RTL CSS and demo scripts are not loaded. |
+| Optional integrations | DataTables, Select2, Flatpickr, Chart.js, Font Awesome, RTL CSS and demo scripts remain unloaded. TinyMCE 6.8.3 is selected for the Hero Slide description editor. |
 
-The raw Font Awesome CSS references missing legacy fa-v4compatibility.ttf and fa-v4compatibility.woff2. No runtime font or icon fetch depends on those files. Active navigation has text labels and uses the system font stack. TinyMCE 6.8.3 includes an MIT license in the raw template. Before a future activation, verify the version and applicable license, and preserve dynamic themes, icons, skins, models and selected plugin directories. Bootstrap retains its banner and licenses/BOOTSTRAP.txt. The raw dashboard has no standalone footer.
+The raw Font Awesome CSS references missing legacy fa-v4compatibility.ttf and fa-v4compatibility.woff2. No runtime font or icon fetch depends on those files. Active navigation has text labels and uses the system font stack. TinyMCE 6.8.3 includes an MIT license in the raw template. The slide editor uses the selected local runtime at `public/assets/backend/vendor/tinymce/`, including the silver theme, default icons, DOM model, oxide/default skins and lists, link, image, code, table, wordcount and directionality plugins. The MIT notice is copied alongside the runtime. The editor output is sanitized with an allowlist before persistence and again before public rendering. Bootstrap retains its banner and licenses/BOOTSTRAP.txt. The raw dashboard has no standalone footer.
 
 Active navigation: Dashboard (backend.dashboard), Profile (profile.edit) and Logout (POST logout with CSRF). The header also links to frontend.home. Reserved future modules: General Settings, Media Library, Header and Navigation, Hero Slides, About, Business Areas, Services, Products, Product Categories, Quality Commitments, Website Pages, Homepage Sections, Contact Inquiries, Footer Settings and SEO. Add links only with implemented routes inside the protected backend group.
 

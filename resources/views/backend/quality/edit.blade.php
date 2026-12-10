@@ -11,25 +11,29 @@
             @endif
         </div>
     </div>
-    <form class="card" method="POST" action="{{ $item->exists ? route('backend.quality.update', $item) : route('backend.quality.store') }}">
+    <form enctype="multipart/form-data" class="card admin-form" method="POST" action="{{ $item->exists ? route('backend.quality.update', $item) : route('backend.quality.store') }}">
         @csrf
         @if ($item->exists)
             @method('PUT')
         @endif
+        @include('backend.components.form-heading', ['title' => __('cms.form.'.($item->exists ? 'edit' : 'create'), ['item' => __('quality.title')])])
         <div class="card-body">
-            <p>{{ __('quality.publish_hint') }}</p>
-            <div class="row g-3 mb-4">
+            <section class="card-custom-p mb-4">
+                <h2 class="section-title">{{ __('cms.main_details') }}</h2>
+                <p>{{ __('quality.publish_hint') }}</p>
+                <div class="row g-3">
                 @include('backend.components.cms-field', ['field' => 'display_order', 'label' => __('services.display_order'),
                     'value' => $item->display_order, 'type' => 'number', 'maximum' => 4294967295])
                 @include('backend.quality.toggle', ['field' => 'is_published', 'label' => 'services.is_published',
                     'value' => $item->is_published, 'options' => [__('hero.draft'), __('hero.published')]])
-                @include('backend.components.media-picker', ['field' => 'image_id', 'label' => __('services.image'), 'value' => $item->image_id])
-            </div>
+                @include('backend.components.image-upload', ['field' => 'image_id', 'label' => __('services.image'), 'value' => $item->image_id])
+                </div>
+            </section>
             @include('backend.components.localized-content-fields', ['prefix' => 'quality-item', 'catalog' => 'quality',
                 'titleKey' => 'item_title', 'record' => $item, 'fields' => \App\Models\QualityCommitment::FIELDS])
 
-            <fieldset class="border rounded p-3 mt-4">
-                <legend class="float-none w-auto px-2 h6">{{ __('quality.certificate') }}</legend>
+            <fieldset class="card-custom-p mt-4">
+                <legend class="section-title">{{ __('quality.certificate') }}</legend>
                 <p>{{ __('quality.certificate_hint') }}</p>
                 <div class="row">
                     @include('backend.quality.toggle', ['field' => 'is_certificate', 'value' => $item->is_certificate,
@@ -41,7 +45,7 @@
                 </div>
             </fieldset>
         </div>
-        <div class="card-footer"><button class="btn btn-primary">{{ __('cms.save') }}</button></div>
+        <div class="card-footer"><button class="btn-admin-primary">{{ __('cms.save') }}</button></div>
     </form>
 @endsection
 

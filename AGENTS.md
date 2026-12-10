@@ -17,6 +17,11 @@ Routine work includes reading and editing project files, implementing the approv
 
 Run all required checks, review the final diff, update the module map and handover, and create a local commit after successful verification. Report actual outcomes, failed or blocked checks, commit status, remaining issues and readiness in one concise end-of-phase report. Wait for the owner to approve the next phase before starting it.
 
+## Admin image upload standard
+
+Use the shared direct image upload field in every CMS form with images, including new modules. Submit files with multipart forms and reuse the private Media Library storage, validation, protected previews and reference checks internally. Keep existing images unless an administrator replaces or removes them. Support multiple files for galleries. The Media Library is available for metadata and central management.
+
+
 ## Database workflow
 
 Use MySQL/MariaDB exclusively. The development schema is asoudanegar and the dedicated disposable test schema is asoudanegar_testing. Preserve the test connection, restricted account and fail-closed guards. Run Pest's normal guarded refresh and synthetic browser fixtures only on the verified test schema. Destructive test operations must never touch development or production.

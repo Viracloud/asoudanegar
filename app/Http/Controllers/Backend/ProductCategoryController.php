@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Backend\SaveCatalogRequest;
-use App\Models\Media;
 use App\Models\ProductCategory;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -32,7 +31,6 @@ class ProductCategoryController extends Controller
     {
         return view('backend.catalog.edit', [
             'record' => $productCategory,
-            'images' => Media::query()->available()->orderBy('original_name')->get(['id', 'original_name']),
             'productMode' => false,
             'resource' => 'product-categories',
         ]);
@@ -45,7 +43,7 @@ class ProductCategoryController extends Controller
 
     public function update(SaveCatalogRequest $request, ProductCategory $productCategory, CatalogEditor $editor): RedirectResponse
     {
-        $record = $editor->save($productCategory, $request->validated());
+        $record = $request->saveWithImages(fn (array $attributes) => $editor->save($productCategory, $attributes));
 
         return to_route('backend.product-categories.edit', $record)->with('status', __('catalog.saved'));
     }

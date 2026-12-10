@@ -14,7 +14,7 @@
         <div class="hero__copy">
             <p class="hero__subtitle">{{ $slide['subtitle'] }}</p>
             <h2 class="hero__headline">{{ $slide['headline'] }}</h2>
-            <p class="hero__description">{{ $slide['description'] }}</p>
+            <div class="hero__description">{!! $slide['description'] !!}</div>
             @if ($slide['links'])
                 <div class="hero__actions">
                     @foreach ($slide['links'] as $link)

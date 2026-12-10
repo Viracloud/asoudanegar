@@ -2,9 +2,10 @@
 @section('title', __('cms.settings'))
 @section('content')
     <h1 class="h3 mb-4">{{ __('cms.settings') }}</h1>
-    <form method="POST" action="{{ route('backend.settings.update') }}" class="card" data-settings-tabs>
+    <form enctype="multipart/form-data" method="POST" action="{{ route('backend.settings.update') }}" class="card admin-form" data-settings-tabs>
         @csrf
         @method('PUT')
+        @include('backend.components.form-heading', ['title' => __('cms.form.edit', ['item' => __('cms.settings')])])
         <div class="card-header">
             <div data-tab-list aria-label="{{ __('cms.settings') }}" hidden>
                 @foreach (['company', 'branding', 'contact', 'social', 'footer', 'seo'] as $tab)
@@ -15,23 +16,26 @@
             </div>
         </div>
         <div class="card-body">
-            <section id="panel-company">
-                <h2 class="h5 mb-3">{{ __('cms.tabs.company') }}</h2>
+            <section id="panel-company" class="card-custom-p mb-4">
+                <h2 class="section-title">{{ __('cms.tabs.company') }}</h2>
                 <p class="text-muted">{{ __('cms.translation_hint') }}</p>
                 @include('backend.components.localized-fields', [
-                    'record' => $settings, 'fields' => \Illuminate\Support\Arr::only(\App\Models\Setting::LOCALIZED_FIELDS, ['company_name', 'slogan', 'description', 'address']),
+                    'record' => $settings,
+                    'fields' => \Illuminate\Support\Arr::only(\App\Models\Setting::LOCALIZED_FIELDS, ['company_name', 'slogan', 'description', 'address']),
+                    'textareaRows' => ['description' => 8],
                 ])
             </section>
-            <section id="panel-branding">
-                <h2 class="h5 mb-3">{{ __('cms.tabs.branding') }}</h2>
+            <section id="panel-branding" class="card-custom-p mb-4">
+                <h2 class="section-title">{{ __('cms.tabs.branding') }}</h2>
+                <h3 class="section-title">{{ __('cms.main_details') }}</h3>
                 <div class="row g-3 mb-3">
                     @foreach (['logo_id', ...\App\Models\Setting::LOCALIZED_LOGO_FIELDS] as $field)
-                        @include('backend.components.media-picker', ['field' => $field, 'value' => $settings->$field])
+                        @include('backend.components.image-upload', ['field' => $field, 'value' => $settings->$field])
                     @endforeach
-                    @include('backend.components.media-picker', ['field' => 'favicon_id', 'value' => $settings->favicon_id])
+                    @include('backend.components.image-upload', ['field' => 'favicon_id', 'value' => $settings->favicon_id])
                     <div class="col-12 col-md-6">
-                        <label class="form-label" for="brand_preset">{{ __('cms.attributes.brand_preset') }}</label>
-                        <select class="form-select @error('brand_preset') is-invalid @enderror" name="brand_preset" id="brand_preset">
+                        <label class="label-custom" for="brand_preset">{{ __('cms.attributes.brand_preset') }}</label>
+                        <select class="form-control-custom @error('brand_preset') is-invalid @enderror" name="brand_preset" id="brand_preset">
                             @foreach (\App\Models\Setting::BRAND_PRESETS as $preset)
                                 <option value="{{ $preset }}" @selected(old('brand_preset', $settings->brand_preset) === $preset)>
                                     {{ __('cms.presets.'.$preset) }}
@@ -41,15 +45,18 @@
                         @error('brand_preset')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                 </div>
-                <a href="{{ route('backend.media.index') }}">{{ __('cms.media') }}</a>
+                <p class="mb-0"><a href="{{ route('backend.media.index') }}">{{ __('backend.gallery') }}</a></p>
             </section>
-            <section id="panel-contact">
-                <h2 class="h5 mb-3">{{ __('cms.tabs.contact') }}</h2>
+            <section id="panel-contact" class="card-custom-p mb-4">
+                <h2 class="section-title">{{ __('cms.tabs.contact') }}</h2>
+                <h3 class="section-title">{{ __('contact.fields.contact_heading') }}</h3>
                 @include('backend.components.localized-fields', [
                     'record' => $settings,
                     'fields' => \App\Models\Setting::CONTACT_FIELDS,
                     'fieldLabels' => __('contact.fields'),
                 ])
+
+                <h3 class="section-title">{{ __('cms.main_details') }}</h3>
                 <div class="row g-3 mb-3">
                     @foreach (\App\Models\Setting::PHONE_FIELDS as $field)
                         @include('backend.components.cms-field', ['field' => $field, 'value' => $settings->$field, 'type' => 'tel', 'limit' => 32])
@@ -59,6 +66,7 @@
                         @include('backend.components.cms-field', ['field' => $field, 'value' => $settings->$field, 'type' => 'url', 'limit' => 2048])
                     @endforeach
                 </div>
+                <h3 class="section-title">{{ __('contact.inquiry_notifications') }}</h3>
                 @foreach (['contact_map_verified', 'inquiry_notifications'] as $option)
                     <div class="form-check mb-3">
                         <input type="hidden" name="{{ $option }}" value="0">
@@ -73,21 +81,25 @@
                     </div>
                 @endforeach
             </section>
-            <section id="panel-social">
-                <h2 class="h5 mb-3">{{ __('cms.tabs.social') }}</h2>
+            <section id="panel-social" class="card-custom-p mb-4">
+                <h2 class="section-title">{{ __('cms.tabs.social') }}</h2>
+                <h3 class="section-title">{{ __('cms.main_details') }}</h3>
                 <div class="row g-3 mb-3">
                     @foreach (['facebook_url', 'instagram_url', 'linkedin_url', 'youtube_url'] as $field)
                         @include('backend.components.cms-field', ['field' => $field, 'value' => $settings->$field, 'type' => 'url', 'limit' => 2048])
                     @endforeach
                 </div>
             </section>
-            <section id="panel-footer">
-                <h2 class="h5 mb-3">{{ __('footer.title') }}</h2>
+            <section id="panel-footer" class="card-custom-p mb-4">
+                <h2 class="section-title">{{ __('footer.title') }}</h2>
                 <p class="text-muted">{{ __('footer.settings_hint') }}</p>
+                <h3 class="section-title">{{ __('footer.manage_links') }}</h3>
                 <p><a href="{{ route('backend.menus.index') }}">{{ __('footer.manage_links') }}</a></p>
+                <h3 class="section-title">{{ __('cms.main_details') }}</h3>
                 @include('backend.components.localized-fields', [
                     'record' => $settings, 'fields' => \App\Models\Setting::FOOTER_FIELDS, 'fieldLabels' => __('footer.fields'),
                 ])
+                <h3 class="section-title">{{ __('footer.title') }}</h3>
                 @foreach (\App\Models\Setting::FOOTER_VISIBILITY as $option)
                     <div class="form-check mb-3">
                         <input type="hidden" name="{{ $option }}" value="0">
@@ -97,16 +109,17 @@
                     </div>
                 @endforeach
             </section>
-            <section id="panel-seo">
-                <h2 class="h5 mb-3">{{ __('cms.tabs.seo') }}</h2>
+            <section id="panel-seo" class="card-custom-p mb-4">
+                <h2 class="section-title">{{ __('cms.tabs.seo') }}</h2>
                 <p class="text-muted">{{ __('cms.translation_hint') }}</p>
+                <h3 class="section-title">{{ __('cms.main_details') }}</h3>
                 @include('backend.components.localized-fields', [
                     'record' => $settings, 'fields' => \Illuminate\Support\Arr::only(\App\Models\Setting::LOCALIZED_FIELDS, ['seo_title', 'seo_description']),
                 ])
             </section>
         </div>
         <div class="card-footer">
-            <button type="submit" class="btn btn-primary">{{ __('cms.save') }}</button>
+            <button type="submit" class="btn-admin-primary">{{ __('cms.save') }}</button>
         </div>
     </form>
 @endsection

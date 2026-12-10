@@ -3,12 +3,19 @@
 namespace App\Http\Requests\Backend;
 
 use App\Models\AboutCompany;
-use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
-class UpdateAboutCompanyRequest extends FormRequest
+class UpdateAboutCompanyRequest extends ContentImageRequest
 {
+    protected const IMAGE_FIELDS = AboutCompany::IMAGES;
+
+    protected function imageOwner(): ?Model
+    {
+        return AboutCompany::query()->findOrFail(AboutCompany::ID);
+    }
+
     public function authorize(): bool
     {
         return Gate::allows('update', AboutCompany::class);
@@ -24,7 +31,7 @@ class UpdateAboutCompanyRequest extends FormRequest
         $rules = [
             'is_published' => ['required', 'boolean'],
             'is_visible' => ['required', 'boolean'],
-            'primary_image_id' => [Rule::requiredIf($publishing), ...$image],
+            'primary_image_id' => [Rule::requiredIf($publishing && $this->file('primary_image_id_upload') === null), ...$image],
             'secondary_image_id' => $image,
             'cta_destination' => [Rule::requiredIf($requiresCta), 'nullable', Rule::in([AboutCompany::PAGE_ROUTE])],
         ];
@@ -37,7 +44,7 @@ class UpdateAboutCompanyRequest extends FormRequest
             }
         }
 
-        return $rules;
+        return $rules + $this->imageRules();
     }
 
     public function attributes(): array

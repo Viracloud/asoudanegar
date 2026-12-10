@@ -1,6 +1,12 @@
 <?php
 
 return [
+    'form' => ['create' => 'ایجاد :item', 'edit' => 'ویرایش :item'],
+    'main_details' => 'اطلاعات اصلی',
+    'upload_limits' => 'JPEG، PNG یا WebP. حداکثر :size کیلوبایت و :width × :height پیکسل برای هر تصویر.',
+    'gallery_limit' => 'گالری تا ۱۲ تصویر می‌پذیرد. می‌توانید چند فایل را هم‌زمان انتخاب کنید.',
+    'remove_image' => 'حذف تصویر فعلی',
+    'clear_upload' => 'پاک کردن فایل‌های انتخاب‌شده',
     'settings' => 'تنظیمات عمومی',
     'media' => 'کتابخانهٔ رسانه',
     'save' => 'ذخیرهٔ تغییرات',

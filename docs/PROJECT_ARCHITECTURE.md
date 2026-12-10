@@ -51,9 +51,9 @@ resources/
       components/{button,section-heading,product-card,breadcrumb,pagination,responsive-image,empty-state,alert}.blade.php
     backend/
       layouts/app.blade.php
-      partials/header/{index,user-menu}.blade.php
-      partials/sidebar/{index,navigation}.blade.php
-      partials/footer/index.blade.php
+      layouts/partials/header/{index,user-menu}.blade.php
+      layouts/partials/sidebar/{index,navigation,icon}.blade.php
+      layouts/partials/footer/index.blade.php
       dashboard/index.blade.php
       dashboard/widgets/
       settings/{general,branding,contact,social-links}.blade.php
@@ -61,7 +61,7 @@ resources/
       products/{index,create,edit,show}.blade.php
       products/partials/{form,translations,gallery,seo-fields}.blade.php
       quality/ media/ homepage-sections/ footer/ inquiries/ legal-pages/ seo/ users/
-      components/{page-header,translation-fields,media-picker,status-badge,validation-errors,flash-message,confirm-delete,empty-state}.blade.php
+      components/{page-header,translation-fields,image-upload,status-badge,validation-errors,flash-message,confirm-delete,empty-state}.blade.php
     auth/ layouts/ components/ (existing Breeze files, preserve)
   css/frontend/  css/backend/ (only if compatible with existing build)
   js/frontend/   js/backend/ (only if compatible with existing build)
@@ -204,3 +204,9 @@ Section headings and introductions live on the existing settings singleton. The 
 The shared public shell uses the General Settings singleton for branding, localized company introduction, contact details and social links. Footer settings add optional localized headings and copyright text, plus four column visibility flags. The year comes from the application clock. The existing menu location and item hierarchy support footer quick links and allowlisted destinations.
 
 `HomeController` assembles footer data before rendering Blade. It uses the published and ordered scopes for business areas and services, with each detail link built from the current locale’s slug. The existing branding endpoint serves selected media. An empty or disabled column is omitted on the next request.
+
+## Direct image uploads in admin forms
+
+Use the shared `backend.components.image-upload` partial and multipart forms with the existing CMS script. Content requests validate each upload with the same raster rules as the Media Library. The write creates media rows and attaches their IDs in a single database transaction. If the write rolls back, the service removes new files written for that transaction. Unchanged references survive ordinary edits. Removal and replacement change references and leave existing media available for central management. Current restrictive foreign keys and published-reference delivery rules also apply to directly uploaded files.
+
+The catalog accepts up to 12 gallery images including retained entries. Deployment PHP limits must accommodate the desired combined size of the primary image and gallery. At the current 5 MiB per-image cap, supporting 13 maximum-size files requires a `post_max_size` above 65 MiB to allow multipart overhead, and `max_file_uploads` of at least 13.
