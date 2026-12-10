@@ -1,0 +1,29 @@
+<aside id="admin-sidebar" class="sidebar" aria-labelledby="admin-brand">
+    <div class="sidebar-header">
+        <a class="backend-brand" href="{{ route('backend.dashboard') }}">
+            <img src="{{ asset('assets/backend/images/asouda-negar-logo.png') }}" width="1718" height="1704" alt="">
+            <span id="admin-brand" class="sidebar-brand">{{ __('backend.brand_short') }}</span>
+        </a>
+        <button type="button" class="sidebar-close" data-sidebar-close aria-label="{{ __('backend.close_navigation') }}">{{ __('common.close') }}</button>
+    </div>
+
+    <nav class="sidebar-nav ready" aria-label="{{ __('backend.administration') }}">
+        <a href="{{ route('backend.dashboard') }}" @class(['nav-link', 'active' => request()->routeIs('backend.dashboard')])
+            @if (request()->routeIs('backend.dashboard')) aria-current="page" @endif>
+            {{ __('backend.dashboard') }}
+        </a>
+        @foreach (['settings.edit' => 'cms.settings', 'media.index' => 'cms.media', 'menus.index' => 'navigation.menus', 'slides.index' => 'hero.title', 'about.edit' => 'about.title'] as $destination => $label)
+            @php($module = str($destination)->before('.'))
+            <a href="{{ route('backend.'.$destination) }}"
+                @class(['nav-link', 'active' => request()->routeIs('backend.'.$module.'.*')])
+                @if (request()->routeIs('backend.'.$module.'.*')) aria-current="page" @endif>
+                {{ __($label) }}
+            </a>
+        @endforeach
+        <a href="{{ route('profile.edit') }}" class="nav-link">{{ __('common.profile') }}</a>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="nav-link">{{ __('common.logout') }}</button>
+        </form>
+    </nav>
+</aside>
