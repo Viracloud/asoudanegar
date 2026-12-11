@@ -238,3 +238,19 @@ Read-only verification after seeding confirmed one published sample About profil
 ## Shared admin row actions
 
 The owner requested consistent view, edit and delete icons across admin lists. Added a shared accessible row-action partial and applied it to catalog products/categories, slides, business areas, services, quality, media, inquiries and navigation menus. Added protected read-only detail pages for categories, slides and menus, which lacked a show route. Delete icons lead to existing confirmation forms, media remains protected by its reference checks, and a menu with items cannot be deleted. Inquiry content remains read-only and exposes view/delete actions only. PHP syntax checks, route registration and `git diff --check` passed. Automated tests and visual browser checks were not run.
+
+## Homepage About redesign preparation
+
+The new presentation rules are recorded in AGENTS.md and PROJECT_ARCHITECTURE.md. The About editor reuses the shared Blade language tabs and field markup with the existing translated field names and direct image controls. The supplied attachment contains the written specification only. The visual reference, homepage redesign, any schema extension and the required visual comparisons are pending.
+
+The source baseline includes tracked and non-ignored workspace source files. Production PHP stayed at 188 files and 9,366 lines, test PHP at 30 files and 3,087 lines, custom JavaScript at five files and 499 lines, and custom CSS at four files and 1,851 lines. Blade stayed at 132 files and decreased from 3,606 to 3,589 lines. The inventory counted 21 third-party assets and eight generated build files separately. These counts do not measure GitHub language percentages.
+
+The Vite build and Blade compilation passed. The focused About suite stopped all six tests at the dedicated MariaDB guard because the testing password was unavailable. No test assertions or migrations ran. A local commit is pending functional and visual verification.
+
+## Homepage About fields and development database
+
+The owner authorized reviewed additive migrations on the existing development connection without access to the testing schema. The live target was MariaDB 10.11.16 on local port 3306, schema `asoudanegar`. A full SQL backup was encrypted with the current Laravel application encrypter before writing it under `storage/app/private/`. Its file name is `asoudanegar-before-about-20261211-163322-cd4f5b50.sql.enc`. Decryption matched the original dump in memory. Retain the matching application key securely for recovery.
+
+The scoped migration added 30 nullable translated fields, the nullable shared statistic value and overlay destination, and the statistic visibility toggle with a default of off. The sole existing About record retained every original column value including its image references and publication settings. The admin editor groups the translated fields, retains direct image upload, and restricts both CTA destinations to the named About and Contact routes.
+
+PHP syntax, Blade compilation, Vite, route middleware inspection, validation without database fixtures, and HTTP checks for the six public Home and About URLs passed. No database-dependent automated tests were run in this step. The screenshot attachment is still absent. The homepage visual redesign, viewport captures and tab interaction verification are pending.

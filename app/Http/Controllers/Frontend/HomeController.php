@@ -22,8 +22,8 @@ class HomeController extends Controller
     public function __invoke(PublicNavigation $publicNavigation, PublicHero $publicHero): View
     {
         $about = AboutCompany::query()->published()->with('primaryImage')->first();
-        $aboutCta = $about?->cta_destination === AboutCompany::PAGE_ROUTE
-            ? route(AboutCompany::PAGE_ROUTE, ['locale' => app()->getLocale()])
+        $aboutCta = in_array($about?->cta_destination, AboutCompany::LINK_DESTINATIONS, true)
+            ? route($about->cta_destination, ['locale' => app()->getLocale()])
             : null;
         $slides = $publicHero->slides(app()->getLocale());
 

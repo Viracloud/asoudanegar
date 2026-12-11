@@ -15,6 +15,16 @@ Use Dari, Pashto, and English form tabs and an area for shared fields. Show erro
 ## Principles
 Keep installed Laravel, Breeze, existing asset stack and owner-supplied admin template. Keep Filament and framework reinstallation outside the established architecture. Obtain explicit approval for new external dependencies and material authentication or authorization policy changes. Use conventional Laravel MVC with feature-oriented views; avoid empty scaffolding, generic repositories, duplicated models and unnecessary abstractions. Inspect actual Laravel version before registering routes or middleware. Keep existing Breeze auth views, components and routes in their installed locations. All new public and admin business views belong to frontend and backend respectively. Backend views are presentation, not PHP business logic.
 
+## Presentation responsibilities
+
+Laravel MVC owns routing, persistence, authentication, authorization, validation and business rules. Keep controllers focused on orchestration. Prefer framework features and existing shared code. Add a backend abstraction only for a concrete responsibility such as shared business rules or transactional coordination.
+
+Blade is the primary presentation layer. Full pages extend the appropriate shared layout. Sections and partials contain their own markup and simple presentation directives. Use anonymous components and includes to remove actual duplication. Keep queries and security decisions outside templates and keep HTML structures outside PHP controllers, models and services.
+
+Use the existing native JavaScript assets for browser interactions such as tabs, navigation, sliders and image previews. CSS owns layout, responsive sizing, color, spacing, direction and visual states. Keep server-side validation and security checks authoritative. Use the shared direct image upload field with private media storage and retain regression coverage.
+
+Report application source counts for production PHP, test PHP, Blade, custom JavaScript and custom CSS separately. Exclude dependencies, generated output and third-party assets from these counts. Treat measured repository counts and GitHub Linguist percentages as different measures. Avoid changes made solely to alter either metric.
+
 ## Target directory map (create only when needed)
 ```text
 app/
@@ -125,6 +135,10 @@ Breeze rejects all administrator self-deletion requests with HTTP 403, regardles
 Administrators may update their name. The administrator email is displayed disabled, and server-side validation rejects any different email before saving profile attributes. Ordinary email changes continue to revoke verification. Password changes and reset retain the Breeze flow. Any future administrator email change or removal requires a separately approved workflow.
 
 ## Approved database strategy for development and release
+
+### Local database changes and isolated tests
+
+Normal development uses the current Laravel application connection to local `asoudanegar`. Review additive migrations in scope, confirm the live MariaDB target and effective configuration, create a verified private backup, apply only the reviewed migrations, and verify the resulting structure and the original records. Do not run destructive commands, destructive seeders or database-dependent automated tests against development. When the isolated test schema is unavailable, continue authorized development and report the automated checks that could not run.
 
 ### Local MariaDB test profile
 

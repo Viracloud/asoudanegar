@@ -40,7 +40,7 @@ class AboutCompanyController extends Controller
                 }
 
                 $about = AboutCompany::query()->lockForUpdate()->findOrFail(AboutCompany::ID);
-                $about->update($attributes + array_fill_keys($about->getFillable(), null));
+                $about->update($attributes + ['statistic_visible' => false] + array_fill_keys($about->getFillable(), null));
             }, 3);
         });
 

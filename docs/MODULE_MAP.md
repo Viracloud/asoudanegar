@@ -105,9 +105,11 @@ Additive migrations: `2026_12_03_000004_create_hero_slides_table`, `2026_12_03_0
 
 | Module | Routes and controllers | Data and authorization | Interface and verification |
 |---|---|---|---|
-| Company profile | `backend.about.{edit,update,preview}`, `Backend/AboutCompanyController`, `Backend/UpdateAboutCompanyRequest` | `AboutCompany`, `about_companies`, `AboutCompanyPolicy` and the verified administrator route group | `backend/about/{edit,preview}`, shared language tabs and direct image upload, `lang/{fa,ps,en}/about.php`, `AboutCompanyTest` |
+| Company profile | `backend.about.{edit,update,preview}`, `Backend/AboutCompanyController`, `Backend/UpdateAboutCompanyRequest` | `AboutCompany`, `about_companies`, `AboutCompanyPolicy` and the verified administrator route group | `resources/views/backend/about/{edit,preview}.blade.php`, shared `resources/views/backend/components/{localized-content-fields,image-upload}.blade.php`, `lang/{fa,ps,en}/about.php`, `tests/Feature/Backend/AboutCompanyTest.php` |
 | Homepage About and full introduction | `frontend.home`, `frontend.about`, `Frontend/HomeController`, `PublicNavigation` | Published and visible singleton, optional homepage CTA to the localized About page, conditional named navigation destination | `frontend/home/sections/about`, `frontend/about`, public site CSS, `AboutCompanyTest` |
 | About images | `frontend.about.image`, `Frontend/AboutImageController`, `MediaService` | A visible published About reference authorizes delivery. Both restrictive foreign keys protect draft and published references. | Private media disk and the existing protected administrator media preview |
+
+The About editor groups the existing localized headings, introduction, vision, full profile and CTA with new homepage fields. Migration `database/migrations/2026_12_11_000000_add_homepage_presentation_fields_to_about_companies_table.php` adds `about_tab_label`, `vision_tab_label`, `contact_tab_label`, `contact_tab_description`, `statistic_label`, `checklist_item_one`, `checklist_item_two`, `checklist_item_three`, `overlay_heading` and `overlay_link_label` in the three existing locale suffixes. The shared fields are `statistic_value`, `statistic_visible` and `overlay_destination`. The existing `cta_destination` and the new overlay destination accept the localized About or Contact page. The homepage layout awaits the reference image.
 
 Additive migration `2026_12_04_000000_create_about_companies_table` seeds an empty draft at ID 1.
 
