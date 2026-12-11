@@ -402,8 +402,87 @@ body {
     background: #fff;
 }
 
+.menu-item-list .list-group-item {
+    padding: 1rem 1.25rem;
+}
+
+.menu-item-row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) 11.5rem;
+    align-items: center;
+    gap: .75rem 1rem;
+    width: 100%;
+}
+
+.menu-item-row__order {
+    justify-self: start;
+    min-width: 2rem;
+    text-align: center;
+}
+
+.menu-item-row__label {
+    min-width: 0;
+    color: #0b315b;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-align: start;
+    text-decoration: none;
+}
+
+.menu-item-row__label:hover,
+.menu-item-row__label:focus-visible {
+    color: #082749;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
+.menu-item-row__badges {
+    display: grid;
+    grid-template-columns: 4.5rem 6rem;
+    align-items: center;
+    justify-content: start;
+    gap: .5rem;
+}
+
+.menu-item-row__badges .badge {
+    justify-self: stretch;
+    text-align: center;
+    white-space: normal;
+}
+
+.menu-item-row__featured[aria-hidden="true"] {
+    visibility: hidden;
+}
+
+.menu-item-children {
+    margin-block-start: .75rem;
+    padding-inline-start: 1.25rem;
+    border-inline-start: 2px solid #dce5ef;
+    list-style: none;
+}
+
 @media (max-width: 575.98px) {
     .admin-form .card-custom-p {
         padding-block: 1.25rem;
+    }
+
+    .menu-item-row {
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+        grid-template-areas:
+            "order label"
+            ". badges";
+    }
+
+    .menu-item-row__order {
+        grid-area: order;
+    }
+
+    .menu-item-row__label {
+        grid-area: label;
+    }
+
+    .menu-item-row__badges {
+        grid-area: badges;
+        grid-template-columns: 4.5rem 6rem;
     }
 }

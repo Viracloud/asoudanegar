@@ -40,12 +40,12 @@
                     <p>{{ __('navigation.no_items') }}</p>
                 @else
                     <p>{{ __('navigation.order_help') }}</p>
-                    <ul class="list-group">
+                    <ul class="list-group menu-item-list">
                         @foreach ($items->get('', []) as $item)
                             <li class="list-group-item py-3">
                                 @include('backend.menus.item-row', ['row' => $item])
                                 @if ($items->has($item->id))
-                                    <ul class="mt-2">
+                                    <ul class="menu-item-children">
                                         @foreach ($items->get($item->id) as $child)
                                             <li class="py-1">@include('backend.menus.item-row', ['row' => $child])</li>
                                         @endforeach
