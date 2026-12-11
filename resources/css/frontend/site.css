@@ -1026,6 +1026,27 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
     margin-block-start: auto;
 }
 
+.service-card__body .service-card__button {
+    align-self: flex-start;
+    inline-size: fit-content;
+    min-inline-size: min(100%, 10.625rem);
+    max-inline-size: 100%;
+    min-block-size: 3.125rem;
+    padding: .75rem clamp(1rem, 2vw, 1.5rem);
+    border-radius: 4px;
+    background: var(--brand-navy);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.service-card__body .service-card__button:hover {
+    background: #174673;
+    color: #fff;
+}
+
 .service-detail__heading,
 .service-detail__body {
     max-inline-size: 56rem;

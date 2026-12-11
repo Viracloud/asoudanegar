@@ -8,6 +8,6 @@
         @endif
         <p>{{ $service->localized('summary') }}</p>
         <x-site::button :href="route('frontend.services.show', ['locale' => app()->getLocale(), 'slug' => $service->localized('slug')])"
-            variant="secondary" :aria-label="__('services.details').' '.$service->localized('title')">{{ __('services.details') }}</x-site::button>
+            class="service-card__button" :aria-label="__('services.details').' '.$service->localized('title')">{{ __('services.details') }}</x-site::button>
     </div>
 </article>
