@@ -264,3 +264,5 @@ Chrome checked all three languages at 360, 768, 1024, 1440, 1483 and 1920 px. Th
 Vite, Blade compilation, JavaScript syntax and Git whitespace checks passed. No database-dependent automated tests ran. The comparison used the written specification.
 
 The homepage now leaves 24 to 56 px between the hero or intro and the About section. Chrome measured the spacing in Dari, Pashto and English at 360, 768, 1024 and 1440 px. The image and content kept their expected order without horizontal overflow. The mobile and desktop details are saved as `hero-gap-fa-360.png` and `hero-gap-fa-1440.png` in the About browser evidence folder.
+
+The About section now uses a centered white card on a light gray background. At 1483 px the card is 1320 px wide with equal 660 px columns and heights of 656 px in Dari and Pashto and approximately 685 px in English. Chrome passed 21 responsive and keyboard checks without console or request errors. The new `card-*-360.png` and `card-*-1483.png` captures are in the About browser evidence folder. Vite, Blade compilation and Git whitespace checks passed.

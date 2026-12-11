@@ -25,68 +25,70 @@
 @endphp
 
 <section @class(['about-home', 'about-home--with-image' => $about->primaryImage]) id="about" aria-labelledby="about-title" data-about-tabs>
-    @if ($about->primaryImage)
-        <figure class="about-home__image">
-            @include('frontend.about.image', ['image' => $about->primaryImage])
-            @if (filled($overlayHeading) && filled($overlayLinkLabel) && in_array($about->overlay_destination, \App\Models\AboutCompany::LINK_DESTINATIONS, true))
-                <figcaption class="about-home__overlay">
-                    <p class="about-home__overlay-heading">{{ $overlayHeading }}</p>
-                    <a href="{{ route($about->overlay_destination, ['locale' => $locale]) }}">
-                        {{ $overlayLinkLabel }}
-                        <span class="about-home__arrow" aria-hidden="true"><span>→</span></span>
-                    </a>
-                </figcaption>
-            @endif
-        </figure>
-    @endif
-
-    <div class="about-home__content">
-        <p class="about-home__eyebrow">{{ $about->localized('eyebrow') }}</p>
-        <h2 id="about-title">{{ $about->localized('heading') }}</h2>
-
-        <div class="about-home__tab-list" aria-labelledby="about-title" data-about-tab-list hidden>
-            @foreach ($tabs as $name => $tab)
-                <button type="button" id="about-tab-{{ $name }}" aria-controls="about-panel-{{ $name }}">
-                    {{ $tab['label'] }}
-                </button>
-            @endforeach
-        </div>
-        <div class="about-home__panels">
-            @foreach ($tabs as $name => $tab)
-                <section class="about-home__panel" id="about-panel-{{ $name }}" data-about-tab-panel>
-                    <h3 class="about-home__panel-heading">{{ $tab['label'] }}</h3>
-                    @if (filled($tab['text']))
-                        <p>{{ $tab['text'] }}</p>
-                    @endif
-                    @if ($name === 'contact')
-                        <a href="{{ route('frontend.contact', ['locale' => $locale]) }}">{{ __('contact.page_link') }}</a>
-                    @elseif ($name === 'vision' && blank($tab['text']))
-                        <a href="{{ route('frontend.about', ['locale' => $locale]) }}">{{ __('about.title') }}</a>
-                    @endif
-                </section>
-            @endforeach
-        </div>
-
-        @if ($showStatistic || $checklist)
-            <div class="about-home__highlights">
-                @if ($showStatistic)
-                    <p class="about-home__statistic">
-                        <bdi dir="ltr">{{ $about->statistic_value }}</bdi>
-                        <span>{{ $statisticLabel }}</span>
-                    </p>
+    <div class="about-home__card">
+        @if ($about->primaryImage)
+            <figure class="about-home__image">
+                @include('frontend.about.image', ['image' => $about->primaryImage])
+                @if (filled($overlayHeading) && filled($overlayLinkLabel) && in_array($about->overlay_destination, \App\Models\AboutCompany::LINK_DESTINATIONS, true))
+                    <figcaption class="about-home__overlay">
+                        <p class="about-home__overlay-heading">{{ $overlayHeading }}</p>
+                        <a href="{{ route($about->overlay_destination, ['locale' => $locale]) }}">
+                            {{ $overlayLinkLabel }}
+                            <span class="about-home__arrow" aria-hidden="true"><span>→</span></span>
+                        </a>
+                    </figcaption>
                 @endif
-                @if ($checklist)
-                    <ul class="about-home__checklist" role="list">
-                        @foreach ($checklist as $item)
-                            <li><span aria-hidden="true">✓</span>{{ $item }}</li>
-                        @endforeach
-                    </ul>
-                @endif
+            </figure>
+        @endif
+
+        <div class="about-home__content">
+            <p class="about-home__eyebrow">{{ $about->localized('eyebrow') }}</p>
+            <h2 id="about-title">{{ $about->localized('heading') }}</h2>
+
+            <div class="about-home__tab-list" aria-labelledby="about-title" data-about-tab-list hidden>
+                @foreach ($tabs as $name => $tab)
+                    <button type="button" id="about-tab-{{ $name }}" aria-controls="about-panel-{{ $name }}">
+                        {{ $tab['label'] }}
+                    </button>
+                @endforeach
             </div>
-        @endif
+            <div class="about-home__panels">
+                @foreach ($tabs as $name => $tab)
+                    <section class="about-home__panel" id="about-panel-{{ $name }}" data-about-tab-panel>
+                        <h3 class="about-home__panel-heading">{{ $tab['label'] }}</h3>
+                        @if (filled($tab['text']))
+                            <p>{{ $tab['text'] }}</p>
+                        @endif
+                        @if ($name === 'contact')
+                            <a href="{{ route('frontend.contact', ['locale' => $locale]) }}">{{ __('contact.page_link') }}</a>
+                        @elseif ($name === 'vision' && blank($tab['text']))
+                            <a href="{{ route('frontend.about', ['locale' => $locale]) }}">{{ __('about.title') }}</a>
+                        @endif
+                    </section>
+                @endforeach
+            </div>
 
-        @if ($aboutCta && filled($about->localized('cta_label')))
-            <x-site::button :href="$aboutCta" class="about-home__cta">{{ $about->localized('cta_label') }}</x-site::button>
-        @endif
+            @if ($showStatistic || $checklist)
+                <div class="about-home__highlights">
+                    @if ($showStatistic)
+                        <p class="about-home__statistic">
+                            <bdi dir="ltr">{{ $about->statistic_value }}</bdi>
+                            <span>{{ $statisticLabel }}</span>
+                        </p>
+                    @endif
+                    @if ($checklist)
+                        <ul class="about-home__checklist" role="list">
+                            @foreach ($checklist as $item)
+                                <li><span aria-hidden="true">✓</span>{{ $item }}</li>
+                            @endforeach
+                        </ul>
+                    @endif
+                </div>
+            @endif
+
+            @if ($aboutCta && filled($about->localized('cta_label')))
+                <x-site::button :href="$aboutCta" class="about-home__cta">{{ $about->localized('cta_label') }}</x-site::button>
+            @endif
+        </div>
     </div>
 </section>

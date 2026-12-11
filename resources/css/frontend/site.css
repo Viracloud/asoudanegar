@@ -378,21 +378,24 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .button--secondary:hover { background: var(--hover-tint); color: var(--brand-navy); }
 
 .about-home {
-    display: grid;
-    min-inline-size: 0;
-    background: var(--surface);
+    padding-block: clamp(2rem, 5.4vw, 5rem);
+    padding-inline: clamp(1rem, 3vw, 2.5rem);
+    background: #f4f6f8;
     scroll-margin-block-start: calc(var(--site-header-height, 8rem) + .75rem);
 }
 
-:is(.hero, .home-intro) + .about-home {
-    margin-block-start: clamp(1.5rem, 4vw, 3.5rem);
+.about-home__card {
+    display: grid;
+    max-inline-size: 82.5rem;
+    margin-inline: auto;
+    background: var(--surface);
 }
 
 .about-home__image {
     position: relative;
     display: grid;
     align-content: end;
-    min-block-size: clamp(17rem, 67vw, 29rem);
+    aspect-ratio: 4 / 3;
     background: var(--surface-tint);
 }
 
@@ -410,14 +413,14 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
     align-content: center;
     gap: .65rem;
     inline-size: 84%;
-    min-block-size: clamp(7rem, 14vw, 13.125rem);
-    padding: clamp(1rem, 3vw, 2.75rem);
+    min-block-size: clamp(6rem, 10.5vw, 10.5rem);
+    padding: clamp(1rem, 2.2vw, 2.25rem);
     background: var(--brand-navy);
     color: var(--surface);
 }
 
 .about-home__overlay-heading {
-    font-size: clamp(1.25rem, 2.1vw, 1.875rem);
+    font-size: clamp(1.2rem, 1.75vw, 1.625rem);
     font-weight: 700;
     line-height: 1.4;
 }
@@ -453,19 +456,19 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .about-home__content {
     display: grid;
     align-content: center;
-    gap: clamp(.9rem, 2vw, 1.65rem);
+    gap: clamp(.8rem, 1.15vw, 1rem);
     min-inline-size: 0;
-    padding: clamp(2rem, 5.5vw, 5rem) var(--gutter);
+    padding: clamp(1.5rem, 3.9vw, 3rem) clamp(1.5rem, 3.9vw, 3.75rem);
 }
 
 .about-home__eyebrow {
     color: #75500b;
-    font-size: clamp(1rem, 1.3vw, 1.125rem);
+    font-size: clamp(.9375rem, 1.15vw, 1.0625rem);
     font-weight: 700;
 }
 
 .about-home__content h2 {
-    font-size: clamp(1.85rem, 3.2vw, 3rem);
+    font-size: clamp(1.75rem, 2.95vw, 2.75rem);
     line-height: 1.35;
 }
 
@@ -479,13 +482,13 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 
 .about-home__tab-list button {
     position: relative;
-    min-block-size: clamp(3rem, 5.6vw, 5.25rem);
+    min-block-size: clamp(3rem, 4.7vw, 4.5rem);
     padding: .45rem .25rem .65rem;
     border: 0;
     background: transparent;
     color: var(--brand-navy);
     font: inherit;
-    font-size: clamp(.875rem, 1.4vw, 1.3125rem);
+    font-size: clamp(.875rem, 1.25vw, 1.1875rem);
     font-weight: 600;
     line-height: 1.4;
     overflow-wrap: anywhere;
@@ -510,7 +513,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .about-home__panel {
     color: var(--muted);
     font-size: clamp(1rem, 1.25vw, 1.125rem);
-    line-height: 1.85;
+    line-height: 1.8;
 }
 
 .about-home__panel p { white-space: pre-line; }
@@ -538,7 +541,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 
 .about-home__statistic bdi {
     color: var(--brand-gold);
-    font-size: clamp(2.75rem, 4.75vw, 4.5rem);
+    font-size: clamp(2.5rem, 4.25vw, 4rem);
     font-weight: 700;
     line-height: 1.1;
     overflow-wrap: anywhere;
@@ -558,7 +561,8 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
     display: flex;
     align-items: baseline;
     gap: .6rem;
-    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    font-size: clamp(.9375rem, 1.15vw, 1.0625rem);
+    line-height: 1.5;
 }
 
 .about-home__checklist li span {
@@ -575,24 +579,20 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .about-home__cta {
     justify-self: start;
     min-inline-size: min(9.375rem, 100%);
-    min-block-size: 3.5rem;
+    min-block-size: 3.25rem;
+    border-radius: .25rem;
     font-size: clamp(1rem, 1.2vw, 1.125rem);
     text-align: center;
 }
 
-@media (min-width: 48rem) {
-    .about-home--with-image {
+@media (min-width: 56rem) {
+    .about-home--with-image .about-home__card {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        min-block-size: clamp(33rem, 57vw, 53rem);
+        min-block-size: clamp(33rem, 46vw, 41rem);
     }
 
-    .about-home__image { min-block-size: 0; }
-    .about-home__overlay { inline-size: max(68%, min(17rem, 100%)); }
-    .about-home__content { padding-inline: clamp(1.5rem, 3.4vw, 3rem); }
-}
-
-@media (min-width: 72rem) {
-    .about-home__content { padding-inline: clamp(3.5rem, 6vw, 6.5rem); }
+    .about-home__image { aspect-ratio: auto; }
+    .about-home__overlay { inline-size: 68%; }
 }
 
 .about-company {
