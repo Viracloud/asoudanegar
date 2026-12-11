@@ -1,3 +1,5 @@
+import './about-tabs.js';
+
 const header = document.querySelector('.site-header');
 const nav = header?.querySelector('.site-navigation');
 
