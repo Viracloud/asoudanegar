@@ -34,10 +34,12 @@
                         <th scope="row"><bdi>{{ $item->localized('title') ?? __('services.untitled') }}</bdi></th>
                         <td>{{ $item->display_order }}</td>
                         <td>{{ $item->is_published ? __('hero.published') : __('hero.draft') }}</td>
-                        <td>
-                            <a class="btn btn-sm btn-outline-primary" href="{{ route('backend.quality.edit', $item) }}">{{ __('services.edit') }}</a>
-                            <a class="btn btn-sm btn-outline-secondary" href="{{ route('backend.quality.show', $item) }}">{{ __('about.preview') }}</a>
-                        </td>
+                        <td>@include('backend.components.row-actions', [
+                            'label' => $item->localized('title') ?? __('services.untitled'),
+                            'viewUrl' => route('backend.quality.show', $item),
+                            'editUrl' => route('backend.quality.edit', $item),
+                            'deleteUrl' => route('backend.quality.show', $item).'#delete-quality',
+                        ])</td>
                     </tr>
                 @empty
                     <tr><td colspan="4">{{ __('quality.empty') }}</td></tr>

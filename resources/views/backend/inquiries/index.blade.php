@@ -29,15 +29,21 @@
                             <th scope="col">{{ __('contact.fields.name') }}</th>
                             <th scope="col">{{ __('contact.status') }}</th>
                             <th scope="col">{{ __('contact.date') }}</th>
+                            <th scope="col">{{ __('services.actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($inquiries as $inquiry)
                             <tr>
-                                <td><a class="text-break" dir="auto" href="{{ route('backend.inquiries.show', $inquiry) }}">{{ $inquiry->subject }}</a></td>
+                                <td class="text-break" dir="auto">{{ $inquiry->subject }}</td>
                                 <td class="text-break" dir="auto">{{ $inquiry->name }}</td>
                                 <td>{{ __($inquiry->read_at ? 'contact.read' : 'contact.unread') }}</td>
                                 <td><time datetime="{{ $inquiry->created_at->toAtomString() }}" dir="ltr">{{ $inquiry->created_at->format('Y-m-d H:i') }}</time></td>
+                                <td>@include('backend.components.row-actions', [
+                                    'label' => $inquiry->subject,
+                                    'viewUrl' => route('backend.inquiries.show', $inquiry),
+                                    'deleteUrl' => route('backend.inquiries.show', $inquiry).'#delete-inquiry',
+                                ])</td>
                             </tr>
                         @endforeach
                     </tbody>

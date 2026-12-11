@@ -1,4 +1,4 @@
-<details class="mt-3">
+<details @isset($deleteId) id="{{ $deleteId }}" @endisset class="mt-3">
     <summary class="text-danger">{{ $deleteLabel }}</summary>
     <form method="POST" action="{{ route('backend.media.destroy', $media) }}" class="card-custom-p mt-2 space-y-3">
         @csrf

@@ -29,10 +29,12 @@
                         <td>{{ $service->display_order }}</td>
                         <td>{{ $service->is_published ? __('hero.published') : __('hero.draft') }}</td>
                         <td>{{ $service->show_on_homepage ? __('about.visible') : __('about.hidden') }}</td>
-                        <td>
-                            <a class="btn btn-sm btn-outline-primary" href="{{ route('backend.services.edit', $service) }}">{{ __('services.edit') }}</a>
-                            <a class="btn btn-sm btn-outline-danger" href="{{ route('backend.services.show', $service) }}#delete-service">{{ __('services.delete') }}</a>
-                        </td>
+                        <td>@include('backend.components.row-actions', [
+                            'label' => $service->localized('title') ?? __('services.untitled'),
+                            'viewUrl' => route('backend.services.show', $service),
+                            'editUrl' => route('backend.services.edit', $service),
+                            'deleteUrl' => route('backend.services.show', $service).'#delete-service',
+                        ])</td>
                     </tr>
                 @empty
                     <tr><td colspan="5">{{ __('services.empty') }}</td></tr>

@@ -9,6 +9,7 @@ use App\Models\HeroSlide;
 use App\Models\Setting;
 use App\Services\HeroSlideEditor;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
@@ -44,6 +45,15 @@ class HeroSlideController extends Controller
         Gate::authorize('update', $slide);
 
         return $this->form($slide);
+    }
+
+    public function show(HeroSlide $slide): Response
+    {
+        Gate::authorize('viewAny', HeroSlide::class);
+
+        return response()->view('backend.slides.preview', [
+            'slide' => $slide->load(['desktopImage', 'mobileImage']),
+        ])->header('Cache-Control', 'private, no-store');
     }
 
     public function update(SaveHeroSlideRequest $request, HeroSlide $slide, HeroSlideEditor $editor): RedirectResponse

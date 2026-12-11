@@ -32,9 +32,9 @@ class HeroSlide extends Model
         return ['publication_slot' => 'integer', 'overlay' => 'integer', 'sort_order' => 'integer'];
     }
 
-    public function localized(string $field): ?string
+    public function localized(string $field, ?string $locale = null): ?string
     {
-        return $this->getAttribute($field.'_'.app()->getLocale());
+        return $this->getAttribute($field.'_'.($locale ?? app()->getLocale()));
     }
 
     public function desktopImage(): BelongsTo

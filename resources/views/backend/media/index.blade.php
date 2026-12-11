@@ -41,7 +41,12 @@
                             <p>{{ __('cms.deletion_pending') }}</p>
                             @include('backend.media.delete', ['deleteLabel' => __('cms.retry_delete')])
                         @else
-                            <a class="btn btn-outline-primary" href="{{ route('backend.media.edit', $media) }}">{{ __('cms.edit') }}</a>
+                            @include('backend.components.row-actions', [
+                                'label' => $media->original_name,
+                                'viewUrl' => route('backend.media.preview', $media),
+                                'editUrl' => route('backend.media.edit', $media),
+                                'deleteUrl' => route('backend.media.edit', $media).'#delete-media',
+                            ])
                         @endif
                     </div>
                 </article>

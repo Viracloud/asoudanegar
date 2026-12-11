@@ -454,10 +454,12 @@ body {
     visibility: hidden;
 }
 
-.menu-item-row__actions {
+.menu-item-row__actions,
+.admin-row-actions {
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    flex-wrap: wrap;
     gap: .4rem;
 }
 

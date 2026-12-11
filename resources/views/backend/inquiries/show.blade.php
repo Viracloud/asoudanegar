@@ -31,7 +31,7 @@
             {{ __($inquiry->read_at ? 'contact.mark_unread' : 'contact.mark_read') }}
         </button>
     </form>
-    <details>
+    <details id="delete-inquiry">
         <summary>{{ __('contact.delete') }}</summary>
         <form method="POST" action="{{ route('backend.inquiries.destroy', $inquiry) }}" class="card-custom-p mt-2 space-y-3">
             @csrf

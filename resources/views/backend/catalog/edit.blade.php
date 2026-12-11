@@ -65,7 +65,7 @@
         <div class="card-footer"><button class="btn-admin-primary">{{ __('cms.save') }}</button></div>
     </form>
     @if ($record->exists)
-        <form class="card-custom-p mt-4 space-y-3" method="POST" action="{{ route('backend.'.$resource.'.destroy', $record) }}">
+        <form id="delete-record" class="card-custom-p mt-4 space-y-3" method="POST" action="{{ route('backend.'.$resource.'.destroy', $record) }}">
             @csrf
             @method('DELETE')
             <h2 class="section-title">{{ __('catalog.delete') }}</h2>

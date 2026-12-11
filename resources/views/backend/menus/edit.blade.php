@@ -56,7 +56,7 @@
                     </ul>
                 @endif
                 @if ($items->isEmpty())
-                    @include('backend.menus.delete', ['action' => route('backend.menus.destroy', $menu)])
+                    @include('backend.menus.delete', ['action' => route('backend.menus.destroy', $menu), 'deleteId' => 'delete-menu'])
                 @else
                     <p class="mt-3 mb-0">{{ __('navigation.menu_has_items') }}</p>
                 @endif

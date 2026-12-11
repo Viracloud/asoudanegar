@@ -32,11 +32,11 @@ Route::prefix('admin')->name('backend.')->middleware(['auth', 'can:access-admin'
         Route::resource('inquiries', InquiryController::class)->only(['index', 'show', 'update', 'destroy']);
     });
 
-    Route::resource('menus', MenuController::class)->except('show');
+    Route::resource('menus', MenuController::class);
     Route::resource('menus.items', MenuItemController::class)->except(['index', 'show'])->scoped(['item' => 'id']);
 
     Route::put('/slides/playback', [HeroSlideController::class, 'playback'])->name('slides.playback');
-    Route::resource('slides', HeroSlideController::class)->except('show');
+    Route::resource('slides', HeroSlideController::class);
 
     Route::put('/business-areas/section', [BusinessAreaController::class, 'updateSection'])->name('business-areas.section');
     Route::resource('business-areas', BusinessAreaController::class);
@@ -48,7 +48,7 @@ Route::prefix('admin')->name('backend.')->middleware(['auth', 'can:access-admin'
     });
     Route::resource('products', ProductController::class)->middleware('can:manage,'.Product::class);
     Route::resource('product-categories', ProductCategoryController::class)
-        ->except('show')->middleware('can:manage,'.ProductCategory::class);
+        ->middleware('can:manage,'.ProductCategory::class);
     Route::get('/about', [AboutCompanyController::class, 'edit'])->name('about.edit');
     Route::put('/about', [AboutCompanyController::class, 'update'])->name('about.update');
     Route::get('/about/preview', [AboutCompanyController::class, 'preview'])->name('about.preview');

@@ -41,10 +41,12 @@
                         <td>{{ $productMode ? ($record->category?->localized('name') ?? __('catalog.no_category')) : $record->products_count }}</td>
                         <td>{{ $record->display_order }}</td>
                         <td>
-                            <a class="btn btn-sm btn-outline-primary" href="{{ route('backend.'.$resource.'.edit', $record) }}">{{ __('services.edit') }}</a>
-                            @if ($productMode)
-                                <a class="btn btn-sm btn-outline-primary" href="{{ route('backend.products.show', $record) }}">{{ __('about.preview') }}</a>
-                            @endif
+                            @include('backend.components.row-actions', [
+                                'label' => $record->localized('name') ?? __('catalog.untitled'),
+                                'viewUrl' => $productMode ? route('backend.products.show', $record) : route('backend.product-categories.show', $record),
+                                'editUrl' => route('backend.'.$resource.'.edit', $record),
+                                'deleteUrl' => route('backend.'.$resource.'.edit', $record).'#delete-record',
+                            ])
                         </td>
                     </tr>
                 @empty

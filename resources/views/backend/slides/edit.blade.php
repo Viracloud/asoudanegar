@@ -76,7 +76,7 @@
         <div class="card-footer"><button class="btn-admin-primary">{{ __('cms.save') }}</button></div>
     </form>
     @if ($slide->exists)
-        @include('backend.menus.delete', ['action' => route('backend.slides.destroy', $slide)])
+        @include('backend.menus.delete', ['action' => route('backend.slides.destroy', $slide), 'deleteId' => 'delete-record'])
     @endif
 @endsection
 

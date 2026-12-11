@@ -12,7 +12,7 @@
                 <div class="card-body">
                     <h2 class="h6 text-break"><bdi>{{ $media->original_name }}</bdi></h2>
                     @include('backend.media.details')
-                    @include('backend.media.delete', ['deleteLabel' => __('cms.delete')])
+                    @include('backend.media.delete', ['deleteLabel' => __('cms.delete'), 'deleteId' => 'delete-media'])
                 </div>
             </div>
         </div>

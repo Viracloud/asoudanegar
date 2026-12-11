@@ -94,7 +94,7 @@ Additive migrations: `2026_12_03_000002_create_menus_table` and `2026_12_03_0000
 
 | Module | Routes and controllers | Data and authorization | Interface and verification |
 |---|---|---|---|
-| Slides | `backend.slides.*`, `Backend/HeroSlideController`, `Backend/SaveHeroSlideRequest` | `HeroSlide`, `hero_slides`, `HeroSlidePolicy`, existing verified administrator group, transactional `HeroSlideEditor`, allowlisted `RichTextSanitizer` | `backend/slides/{index,edit}`, shared language tabs and direct image upload, local TinyMCE 6.8.3 description editor, `lang/{fa,ps,en}/hero.php`, `HeroSlideTest`, `HeroPublicationTest` |
+| Slides | `backend.slides.*`, `Backend/HeroSlideController`, `Backend/SaveHeroSlideRequest` | `HeroSlide`, `hero_slides`, `HeroSlidePolicy`, existing verified administrator group, transactional `HeroSlideEditor`, allowlisted `RichTextSanitizer` | `backend/slides/{index,show,edit}`, shared language tabs and direct image upload, local TinyMCE 6.8.3 description editor, aligned view/edit/confirmed-delete row actions, `lang/{fa,ps,en}/hero.php`, `HeroSlideTest`, `HeroPublicationTest` |
 | Playback | `backend.slides.playback`, `Backend/UpdateHeroPlaybackRequest` | `settings.hero_autoplay` and `settings.hero_interval`, existing verified administrator group | `backend/slides/index`, `HeroSlideTest` |
 | Public hero | `frontend.home`, `Frontend/HomeController`, `PublicHero` | Only published slides, sorted by display order and then ID, localized CTA resolution through `PublicNavigation` | `frontend/home/sections/hero`, responsive image component, frontend hero JavaScript and CSS, `HeroSlideTest` and loopback Chrome |
 | Hero media | `frontend.hero.image`, `Frontend/HeroImageController`, `MediaService` | A published hero reference authorizes delivery. Both image references restrict deletion, including on drafts. Branding routes retain their independent reference checks. | Private media disk, existing admin preview endpoint, `HeroSlideTest` |
@@ -134,7 +134,7 @@ Additive migration: 2026_12_04_000001_create_business_areas_table. No automatic 
 
 | Module | Routes and classes | Data and authorization | Views and verification |
 |---|---|---|---|
-| Categories | `backend.product-categories.*`, `Backend/ProductCategoryController`, `SaveCatalogRequest` | `ProductCategory`, `ProductCategoryPolicy`, verified administrators. Products restrict category deletion, including drafts. | `backend/catalog`, `ProductCatalogTest` |
+| Categories | `backend.product-categories.*`, `Backend/ProductCategoryController`, `SaveCatalogRequest` | `ProductCategory`, `ProductCategoryPolicy`, verified administrators. Products restrict category deletion, including drafts. | `backend/catalog/{index,category-preview,edit}`, aligned view/edit/confirmed-delete row actions, `ProductCatalogTest` |
 | Products | `backend.products.*`, `Backend/ProductController`, `SaveCatalogRequest`, `CatalogEditor` | `Product`, `ProductPolicy`, verified administrators. Private preview and atomic record and gallery writes. | `backend/catalog`, shared direct image upload and localized editor, `ProductCatalogTest` |
 | Public catalog | `frontend.home`, `frontend.products.index/show`, `HomeController`, `PublicNavigation` | Published products in published categories. Localized category slugs and name search, featured precedence on the homepage and display order within each group. | `frontend/home/sections/products`, `frontend/pages/products`, shared product card and pagination, `site.css` |
 | Schema and media | `2026_12_04_000003_create_product_catalog_tables`, `frontend.products.image`, `CatalogImageController`, `MediaService` | `product_categories`, `products`, `product_gallery`. Per-language unique slugs and restrictive media references, including images used by drafts. Public image delivery checks current publication. | Guarded MariaDB refresh, development migration, media delivery tests and loopback Chrome |
@@ -155,6 +155,10 @@ Additive migration: 2026_12_04_000001_create_business_areas_table. No automatic 
 | Public inquiry form | frontend.home#contact, frontend.contact, frontend.contact.store, StoreInquiryRequest, Frontend/ContactController | Locale-aware guest form. CSRF, five attempts per minute per IP across locales, honeypot, bounded fields and no attachments. Submission is stored before optional notification to the configured company email. | frontend/home/sections/contact, frontend/pages/contact, ContactTest |
 | Private inquiry inbox | backend.inquiries.*, Backend/InquiryController, InquiryPolicy | Verified administrator access, search by name/email/subject, pagination by newest ID, explicit read/unread and confirmed permanent deletion. Private responses disable caching. | backend/inquiries, ContactTest |
 | Schema | 2026_12_05_000000_add_contact_settings_and_create_inquiries_table | Nullable localized settings, disabled map confirmation and alerts by default, separate inquiries table with no user-account requirement. No seeded inquiries. | Guarded MariaDB refresh and preserved development record counts |
+
+## Shared admin row actions
+
+Catalog products/categories, slides, business areas, services, quality items, media, inquiries and navigation menus use the shared `backend.components.row-actions` partial for aligned, accessible view/edit/delete icons where the resource supports each operation. Destructive icons open the resource's existing confirmation form; menu deletion stays disabled while items exist. Inquiry records are read-only, so their rows expose view and delete only. Menu item rows retain their specialized preview behavior and two-level hierarchy.
 
 ### Phase 15 — Dynamic footer
 

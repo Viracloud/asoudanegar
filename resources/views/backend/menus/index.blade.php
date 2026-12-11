@@ -10,10 +10,19 @@
     @forelse ($menus as $menu)
         <div class="card mb-3">
             <div class="card-body d-flex flex-wrap align-items-center gap-3">
-                <a href="{{ route('backend.menus.edit', $menu) }}"><bdi>{{ $menu->identifier }}</bdi></a>
+                <bdi>{{ $menu->identifier }}</bdi>
                 <span>{{ __('navigation.locations.'.$menu->location) }}</span>
                 <span class="badge text-bg-secondary">{{ $menu->items_count }}</span>
                 <span>{{ $menu->is_active ? __('navigation.active') : __('navigation.inactive') }}</span>
+                <div class="ms-auto">
+                    @include('backend.components.row-actions', [
+                        'label' => $menu->identifier,
+                        'viewUrl' => route('backend.menus.show', $menu),
+                        'editUrl' => route('backend.menus.edit', $menu),
+                        'deleteUrl' => $menu->items_count === 0 ? route('backend.menus.edit', $menu).'#delete-menu' : null,
+                        'deleteDisabled' => $menu->items_count > 0,
+                    ])
+                </div>
             </div>
         </div>
     @empty

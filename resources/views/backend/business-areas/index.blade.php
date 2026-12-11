@@ -29,10 +29,12 @@
                         <td>{{ $area->display_order }}</td>
                         <td>{{ $area->is_published ? __('hero.published') : __('hero.draft') }}</td>
                         <td>{{ $area->show_on_homepage ? __('about.visible') : __('about.hidden') }}</td>
-                        <td>
-                            <a class="btn btn-sm btn-outline-primary" href="{{ route('backend.business-areas.edit', $area) }}">{{ __('business-areas.edit') }}</a>
-                            <a class="btn btn-sm btn-outline-danger" href="{{ route('backend.business-areas.show', $area) }}#delete-area">{{ __('business-areas.delete') }}</a>
-                        </td>
+                        <td>@include('backend.components.row-actions', [
+                            'label' => $area->localized('title') ?? __('business-areas.untitled'),
+                            'viewUrl' => route('backend.business-areas.show', $area),
+                            'editUrl' => route('backend.business-areas.edit', $area),
+                            'deleteUrl' => route('backend.business-areas.show', $area).'#delete-area',
+                        ])</td>
                     </tr>
                 @empty
                     <tr><td colspan="5">{{ __('business-areas.empty') }}</td></tr>

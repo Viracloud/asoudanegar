@@ -19,7 +19,7 @@
     @if ($image = $item->image)
         <img class="img-fluid mb-4 d-block" src="{{ route('backend.media.preview', $image) }}" alt="{{ $image->alt() ?? '' }}">
     @endif
-    <details>
+    <details id="delete-quality">
         <summary>{{ __('services.delete') }}</summary>
         <form method="POST" class="card-custom-p mt-3 space-y-3" action="{{ route('backend.quality.destroy', $item) }}">
             @csrf

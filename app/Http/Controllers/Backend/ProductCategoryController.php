@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use App\Services\CatalogEditor;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class ProductCategoryController extends Controller
@@ -34,6 +35,13 @@ class ProductCategoryController extends Controller
             'productMode' => false,
             'resource' => 'product-categories',
         ]);
+    }
+
+    public function show(ProductCategory $productCategory): Response
+    {
+        return response()->view('backend.catalog.category-preview', [
+            'category' => $productCategory->load('image'),
+        ])->header('Cache-Control', 'private, no-store');
     }
 
     public function store(SaveCatalogRequest $request, CatalogEditor $editor): RedirectResponse

@@ -9,6 +9,7 @@ use App\Services\MenuEditor;
 use App\Services\PublicNavigation;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -50,6 +51,15 @@ class MenuController extends Controller
         ]);
 
         return view('backend.menus.edit', compact('menu', 'items', 'previewUrls'));
+    }
+
+    public function show(Menu $menu): Response
+    {
+        Gate::authorize('viewAny', Menu::class);
+
+        return response()->view('backend.menus.show', [
+            'menu' => $menu->load(['items' => fn ($query) => $query->ordered()]),
+        ])->header('Cache-Control', 'private, no-store');
     }
 
     public function update(SaveMenuRequest $request, Menu $menu): RedirectResponse

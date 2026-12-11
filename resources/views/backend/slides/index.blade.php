@@ -29,9 +29,12 @@
                                     <th scope="row">#{{ $slide->id }} {{ $slide->localized('headline') }}</th>
                                     <td>{{ $slide->sort_order }}</td>
                                     <td>{{ $slide->publication_slot ? __('hero.published') : __('hero.draft') }}</td>
-                                    <td>
-                                        <a href="{{ route('backend.slides.edit', $slide) }}">{{ __('cms.edit') }}</a>
-                                    </td>
+                                    <td>@include('backend.components.row-actions', [
+                                        'label' => $slide->localized('headline') ?? __('hero.title'),
+                                        'viewUrl' => route('backend.slides.show', $slide),
+                                        'editUrl' => route('backend.slides.edit', $slide),
+                                        'deleteUrl' => route('backend.slides.edit', $slide).'#delete-record',
+                                    ])</td>
                                 </tr>
                             @endforeach
                         </tbody>
