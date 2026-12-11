@@ -4,7 +4,7 @@
     <section class="services-section" aria-labelledby="services-title">
         <x-site::container>
             <header class="services-heading">
-                <div>
+                <div class="services-heading__content">
                     <h1 id="services-title">{{ $pageTitle }}</h1>
                     @if ($intro = $settings->localized('services_intro'))
                         <p>{{ $intro }}</p>

@@ -29,7 +29,7 @@ class HomeController extends Controller
 
         $areas = BusinessArea::query()->published()->where('show_on_homepage', true)->with('primaryImage')->ordered()->get();
 
-        $services = Service::query()->published()->where('show_on_homepage', true)->with('image')->ordered()->get();
+        $services = Service::query()->published()->where('show_on_homepage', true)->with('image')->ordered()->limit(3)->get();
 
         $products = Product::query()->published()->where('show_on_homepage', true)
             ->with(['image', 'category'])->orderByDesc('is_featured')->ordered()->limit(6)->get();

@@ -1,5 +1,6 @@
 <article class="service-card">
     @include('frontend.pages.services.image', ['image' => $service->image])
+    <span class="service-card__number" aria-hidden="true"></span>
     <div class="service-card__body">
         @if ($homepage ?? false)
             <h3>{{ $service->localized('title') }}</h3>
