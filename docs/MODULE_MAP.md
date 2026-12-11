@@ -85,7 +85,7 @@ The additive Phase 05 migrations are `2026_12_03_000000_create_media_table` and 
 | Module | Routes and controllers | Data and authorization | Interface and verification |
 |---|---|---|---|
 | Navigation menus | `backend.menus.*`, `Backend/MenuController`, `Backend/SaveMenuRequest` | `Menu`, `menus`, unique identifier and header placement, `MenuPolicy` and verified administrator group | `backend/menus/{index,edit}`, `lang/{fa,ps,en}/navigation.php`, `NavigationTest` |
-| Menu items | `backend.menus.items.*`, `Backend/MenuItemController`, `Backend/SaveMenuItemRequest` | `MenuItem`, `menu_items`, scoped binding, restrictive same-menu parent constraint, transactional `MenuEditor` | `backend/menus/item`, localized fields, hierarchy, ordering, aligned status/CTA columns, responsive RTL/LTR rows and safe deletion in `NavigationTest` |
+| Menu items | `backend.menus.items.*`, `Backend/MenuItemController`, `Backend/SaveMenuItemRequest` | `MenuItem`, `menu_items`, scoped binding, restrictive same-menu parent constraint, transactional `MenuEditor` | `backend/menus/item`, localized fields, parent selector for submenus, aligned status/CTA columns, view/edit/delete actions, responsive RTL/LTR rows and safe deletion in `NavigationTest` |
 | Public header | `frontend.home`, `Frontend/HomeController`, `PublicNavigation` | Resolved, ordered active items and localized fallback, settings-backed branding and contact | `frontend/partials/header`, `resources/js/frontend/navigation.js`, `resources/css/frontend/site.css`, `NavigationTest`, loopback Chrome |
 
 Additive migrations: `2026_12_03_000002_create_menus_table` and `2026_12_03_000003_create_menu_items_table`.

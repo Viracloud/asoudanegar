@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Backend\SaveMenuRequest;
 use App\Models\Menu;
 use App\Services\MenuEditor;
+use App\Services\PublicNavigation;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
@@ -38,13 +39,17 @@ class MenuController extends Controller
         return to_route('backend.menus.edit', $menu)->with('status', __('navigation.saved'));
     }
 
-    public function edit(Menu $menu): View
+    public function edit(Menu $menu, PublicNavigation $navigation): View
     {
         Gate::authorize('update', $menu);
 
-        $items = $menu->items()->ordered()->get()->groupBy('parent_id');
+        $menuItems = $menu->items()->ordered()->get();
+        $items = $menuItems->groupBy('parent_id');
+        $previewUrls = $menuItems->mapWithKeys(fn ($item) => [
+            $item->id => $navigation->resolve($item->link_type, $item->destination, app()->getLocale()),
+        ]);
 
-        return view('backend.menus.edit', compact('menu', 'items'));
+        return view('backend.menus.edit', compact('menu', 'items', 'previewUrls'));
     }
 
     public function update(SaveMenuRequest $request, Menu $menu): RedirectResponse

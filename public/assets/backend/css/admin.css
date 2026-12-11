@@ -408,7 +408,7 @@ body {
 
 .menu-item-row {
     display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr) 11.5rem;
+    grid-template-columns: 2.5rem minmax(0, 1fr) 11.5rem 7.25rem;
     align-items: center;
     gap: .75rem 1rem;
     width: 100%;
@@ -454,6 +454,93 @@ body {
     visibility: hidden;
 }
 
+.menu-item-row__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .4rem;
+}
+
+.menu-item-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 2.1rem;
+    width: 2.1rem;
+    height: 2.1rem;
+    padding: 0;
+    border: 1px solid #d8e0e9;
+    border-radius: .45rem;
+    background: #fff;
+    color: #0b315b;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.menu-item-action:hover,
+.menu-item-action:focus-visible {
+    border-color: #0b315b;
+    background: #f3f7fb;
+    color: #082749;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+}
+
+.menu-item-action svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.menu-item-action--delete {
+    color: #a12632;
+}
+
+.menu-item-action--delete:hover,
+.menu-item-action--delete:focus-visible {
+    border-color: #a12632;
+    background: #fff5f5;
+    color: #801c27;
+}
+
+.menu-item-action.is-disabled {
+    color: #8995a1;
+    cursor: not-allowed;
+}
+
+.menu-item-delete {
+    position: relative;
+}
+
+.menu-item-delete > summary {
+    list-style: none;
+}
+
+.menu-item-delete > summary::-webkit-details-marker {
+    display: none;
+}
+
+.menu-item-delete__confirm {
+    position: absolute;
+    z-index: 20;
+    inset-block-start: calc(100% + .5rem);
+    inset-inline-end: 0;
+    width: min(18rem, calc(100vw - 3rem));
+    padding: 1rem;
+    border: 1px solid #d8e0e9;
+    border-radius: .5rem;
+    background: #fff;
+    box-shadow: 0 .5rem 1.25rem rgb(16 36 58 / 16%);
+}
+
+.menu-item-delete__confirm p {
+    margin: 0 0 .75rem;
+}
+
 .menu-item-children {
     margin-block-start: .75rem;
     padding-inline-start: 1.25rem;
@@ -470,7 +557,8 @@ body {
         grid-template-columns: 2.25rem minmax(0, 1fr);
         grid-template-areas:
             "order label"
-            ". badges";
+            ". badges"
+            ". actions";
     }
 
     .menu-item-row__order {
@@ -484,5 +572,10 @@ body {
     .menu-item-row__badges {
         grid-area: badges;
         grid-template-columns: 4.5rem 6rem;
+    }
+
+    .menu-item-row__actions {
+        grid-area: actions;
+        justify-content: flex-start;
     }
 }

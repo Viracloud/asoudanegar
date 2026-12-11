@@ -43,11 +43,11 @@
                     <ul class="list-group menu-item-list">
                         @foreach ($items->get('', []) as $item)
                             <li class="list-group-item py-3">
-                                @include('backend.menus.item-row', ['row' => $item])
+                                @include('backend.menus.item-row', ['row' => $item, 'previewUrl' => $previewUrls->get($item->id), 'hasChildren' => $items->has($item->id)])
                                 @if ($items->has($item->id))
                                     <ul class="menu-item-children">
                                         @foreach ($items->get($item->id) as $child)
-                                            <li class="py-1">@include('backend.menus.item-row', ['row' => $child])</li>
+                                            <li class="py-1">@include('backend.menus.item-row', ['row' => $child, 'previewUrl' => $previewUrls->get($child->id), 'hasChildren' => false])</li>
                                         @endforeach
                                     </ul>
                                 @endif
