@@ -384,6 +384,10 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
     scroll-margin-block-start: calc(var(--site-header-height, 8rem) + .75rem);
 }
 
+:is(.hero, .home-intro) + .about-home {
+    margin-block-start: clamp(1.5rem, 4vw, 3.5rem);
+}
+
 .about-home__image {
     position: relative;
     display: grid;
