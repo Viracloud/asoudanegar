@@ -408,3 +408,9 @@ The scoped migration added three nullable `TEXT` columns on verified local Maria
 The Email follow-up form item in the administrator sidebar opens a single page for the heading, description and button label in all three languages. Existing saved headings are used. Blank fields display the localized defaults. The same page lists email-only inquiries with receipt date and read status, with links to the existing inquiry detail. The email-only form has always saved an empty sender name, while the full contact form requires a name. This allows the existing email records to appear without changing any inquiry data.
 
 The scoped migration added six nullable `TEXT` fields to local MariaDB after an encrypted, round-trip-verified backup. The existing settings and inquiry count were verified afterward. The guarded suite passed 193 tests with 3,133 assertions. Edge checked the public form and a rendered administrator screen with synthetic data in Dari, Pashto and English at 360, 768, 1024 and 1440 px. Vite, PHP syntax and route checks passed.
+
+### Pre-footer email form layout
+
+The public card uses a compact two-column desktop layout with a small envelope icon, balanced headline wrapping, a pale branded surface and a divider between the copy and form. The input and button share a frame on wider screens and stack on phones. Focus, error and confirmation states have distinct visual treatments.
+
+Edge checked all three locales at 360, 768, 1024 and 1440 px, including the longest permitted copy, keyboard focus and server-side validation feedback. The focused MariaDB suite passed 18 tests with 315 assertions. Vite and Git whitespace checks passed. Screenshots are under `storage/framework/testing/footer-polished-form/`.
