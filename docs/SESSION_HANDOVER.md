@@ -387,6 +387,6 @@ Vite built successfully. An extension-free Edge run measured the homepage at 100
 
 ### Hero photo direction by locale
 
-The homepage hero mirrors the displayed photo horizontally in Dari and Pashto. English shows the original orientation. The CSS rule applies to the responsive image, including pictures loaded during a slide change. Uploads and focal-point settings stay intact.
+The homepage hero shows the original photo orientation in Dari and Pashto. English mirrors the displayed photo horizontally. The CSS rule applies to responsive images, including pictures loaded during a slide change.
 
-Vite built successfully. Edge verified both the initial and second slide in Dari, Pashto and English at 360, 768, 1024 and 1440 px. The guarded Pest suite stopped before database access because Laravel configuration was cached and the local test password could not be decrypted in this session.
+Vite built successfully. Edge verified the image orientation on all three preview slides in Dari, Pashto and English at 360, 768, 1024 and 1440 px. Verification for the correction used the public preview without database fixtures.
