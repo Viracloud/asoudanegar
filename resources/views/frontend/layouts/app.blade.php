@@ -16,5 +16,8 @@
             @yield('content')
         </main>
         @include('frontend.partials.footer.index')
+        <a class="back-to-top" href="#page-top" aria-label="{{ __('frontend.back_to_top') }}" aria-hidden="true" tabindex="-1" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 14 6-6 6 6M12 8v12" /></svg>
+        </a>
     </body>
 </html>

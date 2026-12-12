@@ -1,6 +1,28 @@
 import './about-tabs.js';
 import './activities-slider.js';
 
+const backToTop = document.querySelector('.back-to-top');
+
+if (backToTop) {
+    const scrollThreshold = 400;
+    let scrollFrame = null;
+
+    function updateBackToTop() {
+        const visible = window.scrollY > scrollThreshold;
+        backToTop.hidden = !visible;
+        backToTop.setAttribute('aria-hidden', String(!visible));
+        backToTop.tabIndex = visible ? 0 : -1;
+        backToTop.classList.toggle('is-visible', visible);
+        scrollFrame = null;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (scrollFrame === null) scrollFrame = window.requestAnimationFrame(updateBackToTop);
+    }, { passive: true });
+
+    updateBackToTop();
+}
+
 const header = document.querySelector('.site-header');
 const nav = header?.querySelector('.site-navigation');
 const languageSelector = header?.querySelector('details.language-selector');
