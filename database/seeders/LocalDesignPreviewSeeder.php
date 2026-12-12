@@ -51,13 +51,24 @@ class LocalDesignPreviewSeeder extends Seeder
 
         $image = $this->previewImage();
 
-        DB::transaction(function () use ($image): void {
+        $vialImage = $this->previewProductImage('medicine-vials.jpg', [
+            'fa' => 'نمونهٔ تصویری ویال و قرص؛ محصول مشخص‌شده‌ای نیست.',
+            'ps' => 'د ویال او ګولیو بېلګه‌ییز انځور؛ کوم ځانګړی محصول نه ښيي.',
+            'en' => 'Sample photo of vials and tablets; it does not depict a specified product.',
+        ]);
+        $tabletImage = $this->previewProductImage('medicine-tablets.jpg', [
+            'fa' => 'نمونهٔ تصویری داروهای گوناگون؛ محصول مشخص‌شده‌ای نیست.',
+            'ps' => 'د بېلابېلو درملو بېلګه‌ییز انځور؛ کوم ځانګړی محصول نه ښيي.',
+            'en' => 'Sample photo of assorted medicines; it does not depict a specified product.',
+        ]);
+
+        DB::transaction(function () use ($image, $vialImage, $tabletImage): void {
             $settings = Setting::query()->findOrFail(Setting::ID);
             $this->seedSettings($settings);
             $this->seedAbout($image);
             $this->seedBusinessAreas($image);
             $this->seedServices($image);
-            $category = $this->seedCatalog($image);
+            $this->seedCatalog($image, $vialImage, $tabletImage);
             $this->seedQuality($image);
             $this->seedHero($image);
             $this->seedMenus();
@@ -112,6 +123,37 @@ class LocalDesignPreviewSeeder extends Seeder
             'alt_en' => 'Existing reference image for a design preview; not a product or credential image.',
             'source' => self::LOCAL_PREVIEW_SOURCE,
             'license' => 'Existing project reference asset; no additional license claim.',
+            'focal_x' => 50,
+            'focal_y' => 50,
+        ]);
+    }
+
+    private function previewProductImage(string $filename, array $alt): Media
+    {
+        $source = 'Owner-supplied design preview image: '.$filename;
+        $image = Media::query()->where('source', $source)->first();
+
+        if ($image) {
+            if ($image->deletion_started_at || ! Storage::disk('media')->exists($image->path)) {
+                throw new RuntimeException("The local preview image [{$filename}] exists in the library but its file is unavailable.");
+            }
+
+            return $image;
+        }
+
+        $path = database_path('seeders/assets/products/'.$filename);
+        if (! is_file($path)) {
+            throw new RuntimeException("The owner-supplied local preview image [{$filename}] is missing.");
+        }
+
+        $upload = new UploadedFile($path, $filename, 'image/jpeg', UPLOAD_ERR_OK, true);
+
+        return app(MediaService::class)->store($upload, [
+            'alt_fa' => $alt['fa'],
+            'alt_ps' => $alt['ps'],
+            'alt_en' => $alt['en'],
+            'source' => $source,
+            'license' => 'Supplied by the site owner; no additional rights claim.',
             'focal_x' => 50,
             'focal_y' => 50,
         ]);
@@ -221,7 +263,7 @@ class LocalDesignPreviewSeeder extends Seeder
         ]);
     }
 
-    private function seedCatalog(Media $image): ProductCategory
+    private function seedCatalog(Media $image, Media $vialImage, Media $tabletImage): ProductCategory
     {
         $category = ProductCategory::query()->firstOrCreate(['slug_en' => 'design-preview-category'], [
             'name_fa' => 'دستهٔ نمونه — پیش‌نمایش طراحی', 'name_ps' => 'نمونه‌ییزه کټګوري — د ډیزاین مخکتنه', 'name_en' => 'Sample category — design preview',
@@ -242,6 +284,48 @@ class LocalDesignPreviewSeeder extends Seeder
             'category_id' => $category->id, 'image_id' => $image->id, 'display_order' => 1,
             'is_published' => true, 'is_featured' => false, 'show_on_homepage' => true,
         ]);
+
+        foreach ([
+            [
+                'slug' => 'design-preview-sample-vials',
+                'image' => $vialImage,
+                'display_order' => 2,
+                'name' => ['fa' => 'نمونهٔ ویال دارویی — محصول واقعی نیست', 'ps' => 'د درملو د ویال نمونه — واقعي محصول نه دی', 'en' => 'Sample vial product — not real'],
+                'summary' => ['fa' => 'متن و تصویر نمونه برای نمایش کاتالوگ؛ این مورد محصول واقعی شرکت نیست.', 'ps' => 'د کټلاګ د ښودلو لپاره بېلګه‌ییز متن او انځور؛ دا د شرکت واقعي محصول نه دی.', 'en' => 'Sample catalog text and image; this is not an actual company product.'],
+                'description' => ['fa' => 'این مورد فقط برای نمایش چیدمان کاتالوگ ساخته شده است. نام، ترکیب، دوز، سازنده و مشخصات واقعی را نشان نمی‌دهد.', 'ps' => 'دا توکی یوازې د کټلاګ د بڼې ښودلو لپاره جوړ شوی. نوم، ترکیب، دوز، جوړوونکی او رښتیني مشخصات نه ښيي.', 'en' => 'This entry exists only to demonstrate the catalog layout. It does not state a real name, ingredient, dose, manufacturer, or specification.'],
+            ],
+            [
+                'slug' => 'design-preview-sample-tablets',
+                'image' => $tabletImage,
+                'display_order' => 3,
+                'name' => ['fa' => 'نمونهٔ قرص دارویی — محصول واقعی نیست', 'ps' => 'د درملو د ګولیو نمونه — واقعي محصول نه دی', 'en' => 'Sample tablet product — not real'],
+                'summary' => ['fa' => 'نمونهٔ تصویری و متنی برای پیش‌نمایش؛ محصول یا مشخصات واقعی را معرفی نمی‌کند.', 'ps' => 'د مخکتنې لپاره بېلګه‌ییز انځور او متن؛ واقعي محصول یا مشخصات نه پېژني.', 'en' => 'Illustrative copy and photo for preview; no real product or specification is represented.'],
+                'description' => ['fa' => 'این نمونه برای بررسی نمایش کارت و صفحهٔ محصول است. هیچ ادعایی دربارهٔ ترکیب، قدرت، کاربرد یا تولیدکننده ندارد.', 'ps' => 'دا نمونه د محصول د کارت او پاڼې د کتلو لپاره دی. د ترکیب، قوت، کارونې یا تولیدوونکي په اړه ادعا نه لري.', 'en' => 'This sample is for reviewing the product card and detail page. It makes no claim about ingredients, strength, use, or manufacturer.'],
+            ],
+        ] as $sample) {
+            $localized = [];
+            foreach (['fa', 'ps', 'en'] as $locale) {
+                $marker = match ($locale) {
+                    'fa' => self::MARKER_FA,
+                    'ps' => self::MARKER_PS,
+                    default => self::MARKER_EN,
+                };
+                $localized['name_'.$locale] = $sample['name'][$locale];
+                $localized['summary_'.$locale] = $sample['summary'][$locale].' '.$marker;
+                $localized['description_'.$locale] = $sample['description'][$locale].' '.$marker;
+                $localized['slug_'.$locale] = $sample['slug'].'-'.$locale;
+            }
+
+            Product::query()->firstOrCreate(['slug_en' => $sample['slug'].'-en'], [
+                ...$localized,
+                'category_id' => $category->id,
+                'image_id' => $sample['image']->id,
+                'display_order' => $sample['display_order'],
+                'is_published' => true,
+                'is_featured' => false,
+                'show_on_homepage' => true,
+            ]);
+        }
 
         return $category;
     }

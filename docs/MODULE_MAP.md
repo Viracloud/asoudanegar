@@ -183,7 +183,7 @@ Catalog products/categories, slides, business areas, services, quality items, me
 
 ## Shared cover photo
 
-The Branding tab in General Settings manages one cover for the inner public pages in all three languages. `settings.page_cover_id` references private Media Library storage with restricted deletion. `frontend.branding.image` serves the selected image. `frontend.partials.page-cover` renders it from the shared layout, including detail pages, and uses the licensed local industry photo when the cover is unavailable. `SettingsAndMediaTest` covers upload, rendering, removal and reference protection.
+The Branding tab in General Settings manages one cover for the inner public pages in all three languages. `settings.page_cover_id` references private Media Library storage with restricted deletion. `frontend.branding.image` serves the selected image. The shared layout renders the cover, a localized Home/current-page breadcrumb and one visually hidden page heading for accessible page structure. The licensed local industry photo appears if the selected cover is unavailable. `SettingsAndMediaTest` covers cover upload, rendering, removal and reference protection.
 
 ## Company brochure download
 
@@ -207,4 +207,4 @@ The Branding tab in General Settings manages one cover for the inner public page
 | Purpose | Entry point | Guardrails and data |
 |---|---|---|
 | Populate implemented public sections for local design review | `Database\Seeders\LocalDesignPreviewSeeder`, run with `php artisan db:seed --class=LocalDesignPreviewSeeder` | Local environment only; uncached MySQL configuration and live MariaDB identity must match `127.0.0.1:3306/asoudanegar`; missing required tables stop the run. Seed text is explicitly marked as unverified design-preview content. Existing non-empty localized settings and About content are preserved. |
-| Preview imagery and sample sections | Existing industry reference image copied through `MediaService` to the private media disk; existing models and public publication scopes | No external asset, real contact details, inquiry, account, product specification, partner or credential is seeded. Use only before local review and replace/remove preview entries before production. |
+| Preview imagery and sample sections | Existing industry reference plus two owner-supplied product preview images stored through `MediaService` on the private media disk; existing models and public publication scopes | Two extra localized sample products are clearly labelled as fictional and have no dosage or manufacturer claims. No external asset, real contact details, inquiry, account, partner or credential is seeded. Use only before local review and replace/remove preview entries before production. |

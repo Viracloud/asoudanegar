@@ -415,6 +415,10 @@ The owner requested one cover photo across the inner public pages. It appears be
 
 The scoped MariaDB migration added one nullable foreign key with restricted deletion. An encrypted backup was round-trip verified before applying the migration. The original settings and inquiries matched the backup afterward. The guarded test suite passed 195 tests with 3,230 assertions. The service pagination test now checks the listing without relying on the capped footer links. Edge verified the nine public page types in all three languages at 360, 768, 1024 and 1440 px. Vite, Blade compilation, PHP syntax and Git whitespace checks passed. Contact screenshots are under `storage/framework/testing/page-cover/`.
 
+### Breadcrumbs for inner pages
+
+The owner requested a Home link followed by the current page under the shared cover. Added a localized breadcrumb to the shared layout and removed the visible duplicate page titles from the About, Contact, activity, service and product pages and their details. The page heading stays available to assistive technology. The homepage has no breadcrumb and retains its existing hero heading.
+
 ### Pre-footer email form layout
 
 The public card uses a compact two-column desktop layout with a small envelope icon, balanced headline wrapping, a pale branded surface and a divider between the copy and form. The input and button share a frame on wider screens and stack on phones. Focus, error and confirmation states have distinct visual treatments.
@@ -428,3 +432,7 @@ The footer's business and services column displays up to four published links to
 ### Remove footer contact card
 
 The public footer no longer displays its contact card. The company and navigation columns, separate pre-footer email form, header contact links and standalone Contact page remain. Footer regression checks passed in all three locales with 18 Contact and Footer tests and 294 assertions.
+
+## Two product design samples
+
+Added two clearly identified fictional products to the existing local preview seeder and local preview catalog. Both have Dari, Pashto and English sample copy that makes no composition, dosage, manufacturer or product claims. The supplied vial and mixed-medicine photos are stored through `MediaService` in the private media library with sample alt text. The idempotent seeder completed against the guard-verified local preview database. HTTP checks returned both product detail pages and their private image routes in all three locales.
