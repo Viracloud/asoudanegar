@@ -44,7 +44,8 @@ test('administrators manage footer settings and the footer menu through existing
         ->assertSessionHasErrors('destination');
     $this->post(route('backend.menus.items.store', $menu), $item)->assertRedirect()->assertSessionHasNoErrors();
     $this->post($menus, ['identifier' => 'duplicate'] + $payload)->assertSessionHasErrors('location');
-    $this->get('/en')->assertSee('Footer home')->assertSee(now()->year.' · Example rights');
+    $this->get('/en')->assertSee('Footer home')->assertSee(now()->year.' · Example rights')
+        ->assertDontSee('href="'.route('dashboard').'"', false);
 });
 
 test('the footer localizes settings and filters unpublished content and unusable links', function (string $locale) {
@@ -91,8 +92,8 @@ test('the footer localizes settings and filters unpublished content and unusable
         ->not->toContain('draft-area', 'draft-service', 'example.test/disabled', 'javascript:', "/$locale/products");
 
     $company = str($html)->after('site-footer__company')->before('<nav')->toString();
-    expect($company)->toContain('site-footer__social', 'href="https://example.test/company" aria-label="LinkedIn"')
-        ->not->toContain('aria-label="Facebook"', 'aria-label="Instagram"');
+    expect($company)->toContain('site-footer__social', 'href="https://example.test/company" aria-label="LinkedIn"',
+        'role="img" aria-label="Facebook"', 'role="img" aria-label="Instagram"', 'role="img" aria-label="TikTok"', 'role="img" aria-label="X"');
 
     $contact = str($html)->after('class="site-footer__contact"')->toString();
     expect($contact)->toContain('site-footer__contact-icon', '<bdi dir="ltr">+1 202 555 0142</bdi>')

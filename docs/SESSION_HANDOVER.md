@@ -356,3 +356,9 @@ PHP syntax and `git diff --check` passed. `php artisan route:list --name=brochur
 The shared footer uses a navy and gold layout with a separate contact call to action above it. Configured social links appear as named icon buttons below the company introduction. The contact card pairs icons with clickable phone and email links, the address, and the verified map link when provided. It also supports configured business hours and the company website. General Settings controls the content and visibility. The public header and footer share their Blade icon components.
 
 The guarded MariaDB Pest suite passed 190 tests with 3,048 assertions. Vite, PHP syntax and Git whitespace checks passed. Loopback Chrome verified the footer in Dari, Pashto and English at 360, 768, 1024 and 1440 px, including direction, keyboard focus, no horizontal overflow, configured link targets, six localized detail destinations and hidden columns. Sample content was confined to the guarded test schema and cleaned up. Preview images are under `storage/framework/testing/footer-redesign/screenshots/`.
+
+### Footer icon visibility and copyright alignment
+
+The company section displays the same four default social icons as the header. A configured destination makes its icon a link. Icons without destinations remain visible without entering the keyboard tab order. The copyright text is centered, the dashboard shortcut is removed, and the guest login link sits below the copyright.
+
+Guarded MariaDB Pest passed 190 tests with 3,058 assertions. Vite and PHP syntax checks passed. Chrome verified the existing local preview at 360, 768, 1024 and 1440 px in each locale. Screenshots are under `storage/framework/testing/footer-polish/screenshots/`.

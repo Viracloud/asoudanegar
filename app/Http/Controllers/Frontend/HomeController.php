@@ -298,7 +298,6 @@ class HomeController extends Controller
         $locale = app()->getLocale();
         $brandLogo = $settings->brandLogo($locale);
         $footerLogo = $settings->footer_company_visible ? $settings->brandLogo($locale, dark: true) : null;
-        $footerSocialLinks = array_filter($socialLinks, fn (array $link) => isset($link['href']));
         $hasContact = $settings->footer_contact_visible && (bool) ($address || $footerMapLink || $footerContactLinks || $settings->localized('business_hours'));
         $navigation = $publicNavigation->header($locale, $hasContact);
         $footerMenu = $settings->footer_quick_visible ? $publicNavigation->footer($locale, $hasContact) : [];
@@ -311,7 +310,7 @@ class HomeController extends Controller
             );
         }
 
-        return compact('settings', 'companyName', 'theme', 'brandLogo', 'footerLogo', 'address', 'contactLinks', 'topbarLinks', 'socialLinks', 'navigation', 'hasContact', 'footerMenu', 'footerBusiness', 'footerContactLinks', 'footerMapLink', 'footerSocialLinks');
+        return compact('settings', 'companyName', 'theme', 'brandLogo', 'footerLogo', 'address', 'contactLinks', 'topbarLinks', 'socialLinks', 'navigation', 'hasContact', 'footerMenu', 'footerBusiness', 'footerContactLinks', 'footerMapLink');
     }
 
     private function footerDestinations(Builder $query, string $route, string $locale): array

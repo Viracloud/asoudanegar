@@ -20,17 +20,21 @@
                         @if ($intro = $settings->localized('description'))
                             <p class="site-footer__intro">{{ $intro }}</p>
                         @endif
-                        @if ($footerSocialLinks)
-                            <ul class="site-footer__social" aria-label="{{ __('cms.tabs.social') }}" role="list">
-                                @foreach ($footerSocialLinks as $network => $link)
-                                    <li>
+                        <ul class="site-footer__social" aria-label="{{ __('cms.tabs.social') }}" role="list">
+                            @foreach ($socialLinks as $network => $link)
+                                <li>
+                                    @isset($link['href'])
                                         <a href="{{ $link['href'] }}" aria-label="{{ $link['label'] }}">
                                             <x-site::social-icon :network="$network" />
                                         </a>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @endif
+                                    @else
+                                        <span role="img" aria-label="{{ $link['label'] }}">
+                                            <x-site::social-icon :network="$network" />
+                                        </span>
+                                    @endisset
+                                </li>
+                            @endforeach
+                        </ul>
                     </div>
                 @endif
                 @if ($footerMenu)
@@ -52,11 +56,9 @@
         @endif
         <div class="site-footer__bottom">
             <p>© {{ now()->year }} · {{ $settings->localized('footer_copyright') ?? __('footer.rights') }}</p>
-            @auth
-                <a href="{{ route('dashboard') }}">{{ __('backend.dashboard') }}</a>
-            @else
+            @guest
                 <a href="{{ route('login') }}">{{ __('auth.login') }}</a>
-            @endauth
+            @endguest
         </div>
     </x-site::container>
 </footer>
