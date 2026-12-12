@@ -239,6 +239,20 @@ Read-only verification after seeding confirmed one published sample About profil
 
 The owner requested consistent view, edit and delete icons across admin lists. Added a shared accessible row-action partial and applied it to catalog products/categories, slides, business areas, services, quality, media, inquiries and navigation menus. Added protected read-only detail pages for categories, slides and menus, which lacked a show route. Delete icons lead to existing confirmation forms, media remains protected by its reference checks, and a menu with items cannot be deleted. Inquiry content remains read-only and exposes view/delete actions only. PHP syntax checks, route registration and `git diff --check` passed. Automated tests and visual browser checks were not run.
 
+## Public contact bar and menu
+
+The public header has an orange-to-navy contact bar that follows the reading direction. It uses the phone and email from General Settings. When both fields are empty, it links to the localized contact page. The localized logo appears once at the start of the main menu, on the left in English and the right in Dari and Pashto.
+
+Vite, PHP syntax and Git whitespace checks passed. Local HTTP checks confirmed the header markup, contact fallback, locale direction and built CSS for all three languages. The local settings do not contain a phone number or email. The protected test database credential could not be decrypted in this session, so Pest did not run. Headless Chrome failed to start its rendering process and the browser access host was unavailable. The visual checks at 360, 768, 1024 and 1440 pixels and the local commit remain pending.
+
+The language selector now opens from a rectangular control in the top bar and preserves the existing localized destinations. The phone and email each have an icon and a direct link. Vite, JavaScript syntax and Git whitespace checks passed. Local HTTP checks confirmed the dropdown and its three choices in each language. Rendering the top bar with synthetic contact values confirmed both icons and link schemes in all three languages without writing contact settings. The browser access host remains unavailable.
+
+### Header layout refinement — 2026-12-12
+
+The top bar places the phone and email at the start and the CMS featured button and language selector at the end. The main row contains the logo and regular navigation. Both rows follow the locale's reading direction. At narrow widths, the action controls stack when contact links occupy the other column. The unconfigured menu uses the localized Contact button.
+
+Vite, PHP and JavaScript syntax, and Git whitespace checks passed. All three locale URLs returned HTTP 200 with the expected header order. Blade rendering with sample contacts verified the phone, email, featured link and localized language destinations without writing database fixtures. Browser verification at 360, 768, 1024 and 1440 pixels remains blocked by unavailable browser access. The protected test database credential file was unavailable, so the navigation Pest suite could not run. The local commit remains pending verification.
+
 ## Homepage About redesign preparation
 
 The new presentation rules are recorded in AGENTS.md and PROJECT_ARCHITECTURE.md. The About editor reuses the shared Blade language tabs and field markup with the existing translated field names and direct image controls. The supplied attachment contains the written specification only. The visual reference, homepage redesign, any schema extension and the required visual comparisons are pending.
@@ -267,6 +281,33 @@ The homepage now leaves 24 to 56 px between the hero or intro and the About sect
 
 The About section now uses a centered white card on a light gray background. At 1483 px the card is 1320 px wide with equal 660 px columns and heights of 656 px in Dari and Pashto and approximately 685 px in English. Chrome passed 21 responsive and keyboard checks without console or request errors. The new `card-*-360.png` and `card-*-1483.png` captures are in the About browser evidence folder. Vite, Blade compilation and Git whitespace checks passed.
 
+## Homepage activities slideshow
+
+The homepage presents published activities as centered photographic slides with localized captions and rectangular links. The slide track supports native horizontal scrolling and swipe, with previous and next buttons, slide indicators and keyboard navigation. Movement is reduced when the visitor requests it. The existing activity list, published records and media delivery supply the content.
+
+Vite, Blade compilation, JavaScript syntax and Git whitespace checks passed. Local HTTP returned 200 and three slides in Dari, Pashto and English. Headless Chrome could not start its GPU process, so visual verification at 360, 768, 1024 and 1440 px and the commit remain pending.
+
+The carousel now centers the middle published slide on load and hides the scrollbar while preserving native swipe. The caption groups the heading and summary, with a rectangular link beside the copy on desktop and below it on smaller screens. Vite, Blade compilation, JavaScript syntax and Git whitespace checks passed.
+
+From 1024 px, the carousel sizes each card to fit three complete cards across the initial view. The shorter desktop cards place their caption links below the copy.
+
+After reviewing the owner's screenshot, the carousel now shows a compact navy caption only on the active card. It displays up to two lines of summary with a smaller rectangular detail link. Adjacent cards display their photos without overlays. The underlying preview images and CMS content were retained. Vite and Git whitespace checks passed. The browser access host was unavailable for visual checks.
+
+The active caption now sits on a navy gradient that fades into the photo. It has a compact gold detail link, an outlined section link and grouped slide controls. Vite and Git whitespace checks passed.
+
+Captions now appear on every slide. The section link sits beside the heading and wraps on narrow screens. The carousel uses compact chevron controls that follow the reading direction.
+
+The section link is again opposite the heading. Slide controls now display only dots. With more than three activities, autoplay advances every six seconds and pauses while hovered or while the page is hidden. It stops on manual interaction and respects reduced motion. Three or fewer slides use manual navigation. Vite, Blade compilation, JavaScript syntax and Git whitespace checks passed.
+
+The homepage product section now uses a horizontal heading and catalog link, a one, two or four column layout, and compact product cards with uniform image areas and localized category labels. The local homepage repeats the existing labeled sample in four slots for layout preview. Vite, Blade compilation and Git whitespace checks passed. Local HTTP returned four cards in all three locales.
+
+The homepage hero uses a direction-aware navy gradient over the existing CMS photo, compact copy spacing, gold primary and outlined secondary buttons, and centered indicators. The hero rendered over local HTTP in all three locales. Browser access was unavailable for visual verification.
+
+The homepage hero now gives side-aligned slides a split wide-screen composition with a dedicated navy copy area and a larger photograph. On mobile, the photo is placed above the copy. Centered slides retain their full-width photography on larger screens.
+
+The owner requested removal of the split composition. The hero now uses full-bleed photos with larger overlaid headlines, centered bottom indicators, and translucent circular previous/next controls on the image.
+
+The local preview repeats the existing sample hero slide twice so that the carousel controls and slide changes can be previewed with three slides. Production and non-sample hero data are unchanged.
 
 ## Public header redesign — 2026-12-12
 

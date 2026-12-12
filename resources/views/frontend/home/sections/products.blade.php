@@ -1,12 +1,12 @@
-<section id="products" class="catalog-section" aria-labelledby="home-products-title">
+<section id="products" class="catalog-section home-products" aria-labelledby="home-products-title">
     <x-site::container>
-        <header class="services-heading">
+        <header class="home-products__heading">
             <h2 id="home-products-title">{{ __('catalog.products') }}</h2>
             <x-site::button :href="route('frontend.products.index', app()->getLocale())" variant="secondary">{{ __('catalog.browse') }}</x-site::button>
         </header>
         <div class="catalog-grid">
             @foreach ($products as $product)
-                @include('frontend.components.product-card', ['headingTag' => 'h3'])
+                @include('frontend.components.product-card', ['headingTag' => 'h3', 'homepage' => true])
             @endforeach
         </div>
     </x-site::container>

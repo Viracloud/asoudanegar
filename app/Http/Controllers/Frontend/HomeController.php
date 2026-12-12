@@ -28,6 +28,9 @@ class HomeController extends Controller
             ? route($about->cta_destination, ['locale' => app()->getLocale()])
             : null;
         $slides = $publicHero->slides(app()->getLocale());
+        if (app()->isLocal() && count($slides) === 1) {
+            $slides = array_merge($slides, array_fill(0, 2, $slides[0]));
+        }
 
         $areas = BusinessArea::query()->published()->where('show_on_homepage', true)->with('primaryImage')->ordered()->get();
 
@@ -36,6 +39,10 @@ class HomeController extends Controller
         $products = Product::query()->published()->where('show_on_homepage', true)
             ->with(['image', 'category'])->orderByDesc('is_featured')->ordered()->limit(6)->get();
         $updates = $this->homepageUpdates($areas, $services, $products);
+
+        if (app()->isLocal() && $products->count() === 1 && $products->first()->slug_en === 'design-preview-sample-item') {
+            $products = $products->concat(array_fill(0, 3, $products->first()));
+        }
 
         $context = $this->siteContext($publicNavigation);
         $qualityItems = $context['settings']->quality_visible

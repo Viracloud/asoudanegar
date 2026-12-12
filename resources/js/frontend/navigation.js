@@ -1,4 +1,5 @@
 import './about-tabs.js';
+import './activities-slider.js';
 
 const header = document.querySelector('.site-header');
 const nav = header?.querySelector('.site-navigation');

@@ -119,7 +119,7 @@ Additive migration `2026_12_04_000000_create_about_companies_table` seeds an emp
 |---|---|---|---|
 | Business area records | backend.business-areas resource routes, BusinessAreaController, SaveBusinessAreaRequest | BusinessArea, business_areas, BusinessAreaPolicy, verified administrator middleware | Searchable paginated list, localized editor, authenticated preview, confirmed deletion, shared direct image upload, BusinessAreaTest |
 | Section copy | backend.business-areas.section, UpdateBusinessAreaSectionRequest | Localized headings and introductions on the existing settings singleton | Business area index section form |
-| Public activities | frontend.home and frontend.business-areas.index/show, HomeController, PublicNavigation | Published records only, order then ID, independent homepage toggle, localized canonical and alternate URLs | Homepage section, listing and detail views, BusinessAreaTest, loopback Chrome |
+| Public activities | frontend.home and frontend.business-areas.index/show, HomeController, PublicNavigation | Published records only, order then ID, independent homepage toggle, localized canonical and alternate URLs | Homepage photo carousel with scroll snap, native swipe, keyboard controls and indicators via `activities-slider.js` and `site.css`. Listing and detail views, BusinessAreaTest |
 | Images | frontend.business-areas.image, BusinessAreaImageController, MediaService | Restrictive media references and synchronized validation protect draft and published records. Published references authorize public delivery. | Private media disk and protected administrator preview |
 
 Additive migration: 2026_12_04_000001_create_business_areas_table. No automatic content seed.

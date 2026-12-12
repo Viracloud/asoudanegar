@@ -4,15 +4,17 @@
             <div class="services-heading__content">
                 <x-site::section-heading :title="$settings->localized('services_heading') ?? __('services.title')" id="services-title" />
                 @if ($intro = $settings->localized('services_intro'))
-                    <p>{{ $intro }}</p>
+                    <p class="services-heading__intro">{{ $intro }}</p>
                 @endif
             </div>
-            <x-site::button :href="route('frontend.services.index', app()->getLocale())" variant="secondary" class="services-heading__all">{{ __('services.back') }}</x-site::button>
         </header>
         <div class="services-grid">
             @foreach ($services as $service)
                 @include('frontend.home.sections.services.card', ['homepage' => true])
             @endforeach
+        </div>
+        <div class="services-section__actions">
+            <x-site::button :href="route('frontend.services.index', app()->getLocale())" variant="secondary">{{ __('services.back') }}</x-site::button>
         </div>
     </x-site::container>
 </section>
