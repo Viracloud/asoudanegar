@@ -1,5 +1,5 @@
 @php($multiple = count($slides) > 1)
-<section class="hero" aria-labelledby="hero-title"
+<section @class(['hero', 'hero--without-overlay' => app()->isLocal()]) aria-labelledby="hero-title"
     @if ($multiple)
         data-hero data-autoplay="{{ (int) $settings->hero_autoplay }}"
         data-interval="{{ max(5, min(20, $settings->hero_interval)) }}"

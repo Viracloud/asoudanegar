@@ -381,6 +381,8 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
         rgb(0 13 29 / var(--hero-overlay));
 }
 
+.hero--without-overlay .hero__slide::before { content: none; }
+
 .hero__content { padding-block: clamp(2.25rem, 4vw, 4.5rem); }
 .hero__copy { max-inline-size: min(100%, 50rem); }
 .hero__slide--center .hero__copy { margin-inline: auto; text-align: center; }

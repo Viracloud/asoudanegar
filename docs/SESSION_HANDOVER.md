@@ -291,3 +291,7 @@ Chrome verified the behavior at 360, 768, 1024 and 1440 px in Dari, Pashto and E
 The hero replaces the arrows and dots with numbered circles. The buttons form a vertical column at the trailing edge on desktop and a horizontal row below the image on mobile. The stage and headline are smaller. On slide changes, the image is decoded before the switch, then the title, description and buttons enter in sequence. Reduced motion shows the slide without effects. The existing CMS images, text, autoplay setting and focal points remain in use.
 
 Chrome verified the layout, image loading, animation order and numbered keyboard navigation at 360, 768, 1024 and 1440 px in Dari, Pashto and English. At 1440 px the preview stage measured 619 px and the heading 64 px. At 360 px they measured 416 px and 24 px. Reduced motion passed in all locales. Vite, PHP and JavaScript syntax, and Git whitespace checks passed. The guarded hero suites passed 14 tests and 154 assertions.
+
+### Hero preview without the photo overlay
+
+The local development environment suppresses the dark layer for visual comparison. Outside the local environment the slider uses the existing CMS overlay. The original image and overlay settings are retained. Chrome verified the local photo and numbered controls at all four required widths in the three locales. The Dari desktop preview is in `storage/framework/testing/hero-preview/without-overlay-fa-1440.png`. Vite and Git whitespace checks passed. The guarded hero suites passed 14 tests and 154 assertions.
