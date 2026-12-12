@@ -29,10 +29,9 @@
                 <h2 class="section-title">{{ __('cms.tabs.branding') }}</h2>
                 <h3 class="section-title">{{ __('cms.main_details') }}</h3>
                 <div class="row g-3 mb-3">
-                    @foreach (['logo_id', ...\App\Models\Setting::LOCALIZED_LOGO_FIELDS] as $field)
+                    @foreach (\App\Models\Setting::BRAND_MEDIA_FIELDS as $field)
                         @include('backend.components.image-upload', ['field' => $field, 'value' => $settings->$field])
                     @endforeach
-                    @include('backend.components.image-upload', ['field' => 'favicon_id', 'value' => $settings->favicon_id])
                     <div class="col-12 col-md-6">
                         <label class="label-custom" for="brand_preset">{{ __('cms.attributes.brand_preset') }}</label>
                         <select class="form-control-custom @error('brand_preset') is-invalid @enderror" name="brand_preset" id="brand_preset">

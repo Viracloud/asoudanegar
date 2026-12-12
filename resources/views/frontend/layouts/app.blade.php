@@ -13,6 +13,9 @@
         <a class="skip-link" href="#main-content">{{ __('frontend.skip_to_content') }}</a>
         @include('frontend.partials.header.index')
         <main id="main-content" tabindex="-1">
+            @if (($pageRoute ?? 'frontend.home') !== 'frontend.home')
+                @include('frontend.partials.page-cover')
+            @endif
             @yield('content')
         </main>
         @include('frontend.partials.footer.index')

@@ -837,6 +837,30 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 
 .about-company--page { background: var(--surface); }
 
+.page-cover {
+    position: relative;
+    block-size: clamp(10rem, 23vw, 21rem);
+    border-block-end: .2rem solid var(--accent-line);
+    background: var(--brand-navy);
+}
+
+.page-cover img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+.page-cover figcaption {
+    position: absolute;
+    inset-inline-end: var(--gutter);
+    inset-block-end: .75rem;
+    padding: .2rem .6rem;
+    background: var(--brand-navy);
+    color: #fff;
+    font-size: .75rem;
+}
+
 .public-page-title {
     max-inline-size: 22ch;
     overflow-wrap: anywhere;

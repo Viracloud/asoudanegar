@@ -409,6 +409,12 @@ The Email follow-up form item in the administrator sidebar opens a single page f
 
 The scoped migration added six nullable `TEXT` fields to local MariaDB after an encrypted, round-trip-verified backup. The existing settings and inquiry count were verified afterward. The guarded suite passed 193 tests with 3,133 assertions. Edge checked the public form and a rendered administrator screen with synthetic data in Dari, Pashto and English at 360, 768, 1024 and 1440 px. Vite, PHP syntax and route checks passed.
 
+## Shared cover photo for inner pages
+
+The owner requested one cover photo across the inner public pages. It appears below the site header on About, Contact, the business area, service and product listings, and their detail pages. The shared layout uses the licensed local industry photograph by default. General Settings → Branding accepts a replacement through the shared direct upload field. Removing that replacement restores the default. The cover uses the selected media's focal point.
+
+The scoped MariaDB migration added one nullable foreign key with restricted deletion. An encrypted backup was round-trip verified before applying the migration. The original settings and inquiries matched the backup afterward. The guarded test suite passed 195 tests with 3,230 assertions. The service pagination test now checks the listing without relying on the capped footer links. Edge verified the nine public page types in all three languages at 360, 768, 1024 and 1440 px. Vite, Blade compilation, PHP syntax and Git whitespace checks passed. Contact screenshots are under `storage/framework/testing/page-cover/`.
+
 ### Pre-footer email form layout
 
 The public card uses a compact two-column desktop layout with a small envelope icon, balanced headline wrapping, a pale branded surface and a divider between the copy and form. The input and button share a frame on wider screens and stack on phones. Focus, error and confirmation states have distinct visual treatments.

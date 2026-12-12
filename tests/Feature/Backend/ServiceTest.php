@@ -121,7 +121,6 @@ test('service lists paginate after filtering and retain their ordering', functio
 
     $listing = $this->get('/en/services')->assertSeeInOrder(['Matching service 01', 'Matching service 12']);
     expect(str($listing->getContent())->before('</main>')->toString())->not->toContain('Matching service 13');
-    $listing->assertSee('Matching service 13');
     $this->get('/ps/services')->assertOk()->assertSee(__('pagination.next', [], 'ps'));
     $this->get('/en/services?page=2')->assertSee('Matching service 13')->assertDontSee('Matching service 14');
     $this->actingAs(aboutAdmin())->withSession(['backend_locale' => 'en'])

@@ -16,6 +16,7 @@ class BrandImageController extends Controller
             'logo' => $settings->brandLogoMedia($locale),
             'logo-dark' => $settings->brandLogoMedia($locale, dark: true),
             'favicon' => $settings->favicon,
+            'page-cover' => $settings->pageCover,
         };
         abort_if($media === null, 404);
 

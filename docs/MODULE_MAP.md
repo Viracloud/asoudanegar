@@ -181,6 +181,10 @@ Catalog products/categories, slides, business areas, services, quality items, me
 | Logo settings | `backend.settings.edit`, `backend.settings.update`, `SettingController`, `UpdateSettingRequest` | Existing settings singleton, verified administrator gate, four optional restrictive media references in `2026_12_05_000002_add_localized_logos_to_settings` | General Settings Branding tab, shared direct image upload, `SettingsAndMediaTest` |
 | Localized branding | `frontend.branding.image`, `BrandImageController`, `HomeController`, layout composer in `AppServiceProvider` | Only the selected public brand media for the route locale, with bundled English and shared Dari/Pashto assets as the final fallback | Public header, mobile navigation and footer, Breeze guest layout, Arefin sidebar, `DesignFoundationTest`, `AdminAccessTest` |
 
+## Shared cover photo
+
+The Branding tab in General Settings manages one cover for the inner public pages in all three languages. `settings.page_cover_id` references private Media Library storage with restricted deletion. `frontend.branding.image` serves the selected image. `frontend.partials.page-cover` renders it from the shared layout, including detail pages, and uses the licensed local industry photo when the cover is unavailable. `SettingsAndMediaTest` covers upload, rendering, removal and reference protection.
+
 ## Company brochure download
 
 | Surface | Routes and handlers | Data, access and storage | Views and verification |

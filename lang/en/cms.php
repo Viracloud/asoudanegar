@@ -65,6 +65,7 @@ return [
         'logo_dark_en_id' => 'English logo for dark backgrounds',
         'logo_dark_rtl_id' => 'Dari and Pashto logo for dark backgrounds',
         'favicon_id' => 'Favicon',
+        'page_cover_id' => 'Shared cover photo for inner pages',
         'brand_preset' => 'Brand colors',
         'brochure_upload' => 'Company brochure file',
         'phone_primary' => 'Primary telephone',

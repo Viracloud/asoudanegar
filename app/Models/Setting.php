@@ -57,7 +57,7 @@ class Setting extends Model
 
     public const LOCALIZED_LOGO_FIELDS = ['logo_en_id', 'logo_rtl_id', 'logo_dark_en_id', 'logo_dark_rtl_id'];
 
-    public const BRAND_MEDIA_FIELDS = ['logo_id', ...self::LOCALIZED_LOGO_FIELDS, 'favicon_id'];
+    public const BRAND_MEDIA_FIELDS = ['logo_id', ...self::LOCALIZED_LOGO_FIELDS, 'favicon_id', 'page_cover_id'];
 
     protected $fillable = [
         'company_name_fa', 'company_name_ps', 'company_name_en',
@@ -182,5 +182,10 @@ class Setting extends Model
     public function favicon(): BelongsTo
     {
         return $this->belongsTo(Media::class, 'favicon_id');
+    }
+
+    public function pageCover(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'page_cover_id');
     }
 }
