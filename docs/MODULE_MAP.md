@@ -76,7 +76,7 @@ The additive Phase 05 migrations are `2026_12_03_000000_create_media_table` and 
 
 | Module | Routes and controllers | Views and assets | Data, verification, and status |
 |---|---|---|---|
-| Public layout and homepage | `frontend.root`, `frontend.home`, `Frontend/HomeController` | `frontend/layouts/app`, `frontend/partials/{header,footer,seo}`, `frontend/home/index`, `resources/css/frontend/site.css` | Localized content uses the shared responsive container, including the About card, activities track and services grid. Section backgrounds can span the viewport. `DesignFoundationTest` and `LocalizationTest`. |
+| Public layout and homepage | `frontend.root`, `frontend.home`, `Frontend/HomeController` | `frontend/layouts/app`, `frontend/partials/{header,footer,seo}`, `frontend/home/index`, `resources/css/frontend/site.css` | Localized content uses the shared responsive container. The activities track shows one complete card below 1024 px and fits three at desktop widths. Section backgrounds can span the viewport. `DesignFoundationTest` and `LocalizationTest`. |
 | Frontend components | Used by the public layout and homepage | `frontend/components` contains container, button, responsive-image, section-heading, information-card, language-selector, form-field, and empty-state | Registered under `x-site::`. Homepage, locale, and validation markup covered. |
 | Public brand media | `frontend.branding.image`, `Frontend/BrandImageController` | `frontend/partials/header/index`, `frontend/partials/seo/meta`, `public/assets/frontend/images` | Existing settings relations and private media delivery. `DesignFoundationTest` and `SettingsAndMediaTest`. No schema changes. |
 

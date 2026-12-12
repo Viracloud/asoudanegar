@@ -930,7 +930,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .activities-slider__title-row > .button:hover { background: var(--brand-navy); color: white; }
 .activities-slider__track {
     --track-width: min(100cqi - 2 * var(--gutter), var(--container-width));
-    --slide-width: calc(.92 * var(--track-width));
+    --slide-width: var(--track-width);
     --slide-gap: clamp(.75rem, 1.5vw, 1.75rem);
     display: flex;
     align-items: stretch;
@@ -1051,7 +1051,6 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
     background: transparent;
 }
 @media (min-width: 48rem) {
-    .activities-slider__track { --slide-width: min(58vw, 49rem); }
     .activities-slider__track[tabindex] .activities-slider__slide:not(.is-active) { transform: scaleY(.94); }
 }
 @media (min-width: 64rem) {

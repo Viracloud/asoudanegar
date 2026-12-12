@@ -368,3 +368,9 @@ Guarded MariaDB Pest passed 190 tests with 3,058 assertions. Vite and PHP syntax
 The About card, activities track and services grid now align with the shared homepage content container in both reading directions. The desktop activities carousel fits three cards inside that width while preserving native scrolling and keyboard navigation.
 
 Chrome verified matching left and right content margins and no document overflow in Dari, Pashto and English at 360, 768, 1024 and 1440 px. Activity cards centered correctly with Home and End, and all three cards fit the initial desktop view. The focused MariaDB suite passed 43 tests with 1,591 assertions. Vite and Git whitespace checks passed. Screenshots and browser measurements are under `storage/framework/testing/home-margins/`.
+
+### Activity cards at 100% zoom
+
+At widths of 768 and 900 px, the activity carousel showed fragments of neighboring cards and cut off their titles or actions. It now shows one complete card at a time below 1024 px. The desktop carousel keeps three full slots. Native scrolling, dot buttons and Home/End navigation remain available.
+
+Chrome checked 31 homepage views at 100% zoom across the two local entry points. Once the carousel settled, no cards or page content extended past their visible edges. An earlier run saw intermittent image HTTP 500 responses on the Apache subdirectory URL. Direct image requests and the final browser run completed without errors. The focused MariaDB suite passed 43 tests with 1,591 assertions and Vite built successfully. Evidence is under `storage/framework/testing/home-viewport/`.
