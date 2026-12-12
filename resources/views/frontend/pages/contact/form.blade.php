@@ -1,6 +1,5 @@
 <form class="contact-form" method="POST" action="{{ route('frontend.contact.store', ['locale' => app()->getLocale()]) }}">
     @csrf
-    <input type="hidden" name="return_to" value="{{ $standalone ? 'contact' : 'home' }}">
     <h2>{{ __('contact.send_heading') }}</h2>
     @if (session('inquiry_received'))
         <p class="contact-feedback" role="status">{{ __('contact.received') }}</p>

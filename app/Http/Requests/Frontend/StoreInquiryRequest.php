@@ -43,10 +43,8 @@ class StoreInquiryRequest extends FormRequest
             parent::failedValidation($validator);
         }
 
-        $response = redirect(route(
-            $this->input('return_to') === 'home' ? 'frontend.home' : 'frontend.contact',
-            ['locale' => $this->route('locale')]
-        ).'#contact')->withErrors($validator);
+        $response = redirect(route('frontend.contact', ['locale' => $this->route('locale')]).'#contact')
+            ->withErrors($validator);
 
         throw new ValidationException($validator, $response);
     }

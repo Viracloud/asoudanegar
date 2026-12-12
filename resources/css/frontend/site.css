@@ -1522,6 +1522,75 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
     }
 }
 
+.home-updates {
+    padding-block: clamp(2.75rem, 5vw, 5rem);
+    background: var(--surface-tint);
+}
+
+.home-updates h2 {
+    margin-block-end: clamp(1.5rem, 3.5vw, 3rem);
+    text-align: center;
+}
+
+.home-updates__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+}
+
+.home-updates__card {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.home-updates__media { position: relative; aspect-ratio: 5 / 4; }
+.home-updates__media img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+.home-updates__category {
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+    max-inline-size: calc(100% - 2rem);
+    padding: .3rem .7rem;
+    border-radius: .2rem;
+    background: var(--brand-navy);
+    color: #fff;
+    font-size: .8125rem;
+    font-weight: 700;
+}
+
+.home-updates__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: clamp(1.125rem, 2.5vw, 2rem);
+}
+
+.home-updates__date { margin-block-end: .5rem; color: var(--muted); font-size: .875rem; }
+.home-updates__body h3 { margin-block-end: 1.25rem; font-size: clamp(1.15rem, 1rem + .6vw, 1.5rem); }
+
+.home-updates__footer {
+    margin-block-start: auto;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--line);
+}
+
+.home-updates__arrow { display: inline-block; margin-inline-start: .4rem; }
+.home-updates__arrow:dir(rtl) { rotate: 180deg; }
+
+@media (min-width: 42rem) {
+    .home-updates__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+    .home-updates__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 .contact-section {
     padding-block: var(--space-section);
     background: var(--surface-tint);

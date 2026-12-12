@@ -295,3 +295,9 @@ Chrome verified the layout, image loading, animation order and numbered keyboard
 ### Hero preview without the photo overlay
 
 The local development environment suppresses the dark layer for visual comparison. Outside the local environment the slider uses the existing CMS overlay. The original image and overlay settings are retained. Chrome verified the local photo and numbered controls at all four required widths in the three locales. The Dari desktop preview is in `storage/framework/testing/hero-preview/without-overlay-fa-1440.png`. Vite and Git whitespace checks passed. The guarded hero suites passed 14 tests and 154 assertions.
+
+### Homepage updates and standalone contact
+
+The homepage replaces the contact section with a news-style grid inspired by the owner's reference. The cards show up to three recently updated published homepage records from the existing activities, services and products, with their real update dates and detail links. The preview records currently share the same CMS image. The standalone contact page remains the destination for the form, its results and legacy CMS contact anchors.
+
+Vite, PHP syntax and Git whitespace checks passed. The guarded contact, navigation and hero suites passed 42 tests and 405 assertions. Chrome checked the card images, detail links, responsive grid and separate contact form in Dari, Pashto and English at 360, 768, 1024 and 1440 px. The Dari desktop capture is in `storage/framework/testing/home-updates/updates-fa-1440.png`.

@@ -36,9 +36,7 @@ class ContactController extends Controller
             }
         }
 
-        $route = $request->input('return_to') === 'home' ? 'frontend.home' : 'frontend.contact';
-
-        return redirect(route($route, ['locale' => $locale]).'#contact')
+        return redirect(route('frontend.contact', ['locale' => $locale]).'#contact')
             ->with('inquiry_received', true);
     }
 }

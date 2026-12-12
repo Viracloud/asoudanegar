@@ -14,6 +14,8 @@ use App\Services\PublicHero;
 use App\Services\PublicNavigation;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -33,13 +35,57 @@ class HomeController extends Controller
 
         $products = Product::query()->published()->where('show_on_homepage', true)
             ->with(['image', 'category'])->orderByDesc('is_featured')->ordered()->limit(6)->get();
+        $updates = $this->homepageUpdates($areas, $services, $products);
 
         $context = $this->siteContext($publicNavigation);
         $qualityItems = $context['settings']->quality_visible
             ? QualityCommitment::query()->published()->ordered()->with('image')->get()
             : collect();
 
-        return view('frontend.home.index', $context + compact('about', 'aboutCta', 'slides', 'areas', 'services', 'products', 'qualityItems'));
+        return view('frontend.home.index', $context + compact('about', 'aboutCta', 'slides', 'areas', 'services', 'products', 'qualityItems', 'updates'));
+    }
+
+    private function homepageUpdates(Collection $areas, Collection $services, Collection $products): array
+    {
+        $locale = app()->getLocale();
+        $sources = [
+            [$areas, 'title', 'primaryImage', 'business-areas', __('frontend.activities')],
+            [$services, 'title', 'image', 'services', __('services.title')],
+            [$products, 'name', 'image', 'products', __('catalog.products')],
+        ];
+        $updates = [];
+
+        foreach ($sources as [$records, $titleField, $imageRelation, $routeGroup, $category]) {
+            foreach ($records as $record) {
+                $title = $record->localized($titleField);
+                $slug = $record->localized('slug');
+                if (blank($title) || blank($slug)) {
+                    continue;
+                }
+
+                $updates[] = [
+                    'title' => $title,
+                    'category' => $category,
+                    'updatedAt' => $record->updated_at,
+                    'href' => route('frontend.'.$routeGroup.'.show', ['locale' => $locale, 'slug' => $slug]),
+                    'image' => $record->$imageRelation,
+                    'imageRoute' => 'frontend.'.$routeGroup.'.image',
+                ];
+            }
+        }
+
+        return collect($updates)->sortByDesc('updatedAt')->take(3)->values()->map(function (array $update) use ($locale) {
+            $image = $update['image'];
+            $update['image'] = $image && Storage::disk('media')->exists($image->path) ? [
+                'src' => route($update['imageRoute'], ['locale' => $locale, 'media' => $image]),
+                'width' => $image->width,
+                'height' => $image->height,
+                'alt' => $image->alt() ?? '',
+                'position' => max(0, min(100, (int) ($image->focal_x ?? 50))).'% '.max(0, min(100, (int) ($image->focal_y ?? 50))).'%',
+            ] : null;
+
+            return $update;
+        })->all();
     }
 
     public function about(PublicNavigation $publicNavigation): View
