@@ -57,10 +57,7 @@ class UpdateSettingRequest extends ContentImageRequest
             $keys = array_map(fn ($locale) => "{$field}_{$locale}", array_keys(config('locales.supported')));
             foreach ($keys as $key) {
                 $others = implode(',', array_diff($keys, [$key]));
-                $rules[$key] = ['nullable', 'string', "max:{$limit}"];
-                if ($field !== 'footer_follow_up_heading') {
-                    array_unshift($rules[$key], "required_with:{$others}");
-                }
+                $rules[$key] = ["required_with:{$others}", 'nullable', 'string', "max:{$limit}"];
             }
         }
 

@@ -108,6 +108,7 @@
             <section id="panel-footer" class="card-custom-p mb-4">
                 <h2 class="section-title">{{ __('footer.title') }}</h2>
                 <p class="text-muted">{{ __('footer.settings_hint') }}</p>
+                <p><a href="{{ route('backend.email-form.edit') }}">{{ __('footer.email_form') }}</a></p>
                 <h3 class="section-title">{{ __('footer.manage_links') }}</h3>
                 <p><a href="{{ route('backend.menus.index') }}">{{ __('footer.manage_links') }}</a></p>
                 <h3 class="section-title">{{ __('cms.main_details') }}</h3>

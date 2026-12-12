@@ -48,25 +48,46 @@ test('administrators manage footer settings and the footer menu through existing
         ->assertDontSee('href="'.route('dashboard').'"', false);
 });
 
-test('the email form heading can be edited or reset independently in each language', function () {
-    $settings = route('backend.settings.update');
+test('the email form copy can be edited or reset independently in each language', function () {
+    $settings = route('backend.email-form.update');
+    $editor = route('backend.email-form.edit');
     $headingKey = 'footer_follow_up_heading_fa';
+    $descriptionKey = 'footer_follow_up_description_fa';
+    $buttonKey = 'footer_follow_up_button_label_fa';
     $heading = 'Follow-up <sample>';
+    $description = 'Description <sample>';
+    $button = 'Send <sample>';
 
+    $this->get($editor)->assertRedirect(route('login'));
+    $this->put($settings)->assertRedirect(route('login'));
+    $this->actingAs(User::factory()->create())->get($editor)->assertForbidden();
+    $this->put($settings)->assertForbidden();
     $this->actingAs(User::factory()->create(['is_admin' => true]));
-    $this->get(route('backend.settings.edit'))->assertOk()->assertSee('name="'.$headingKey.'"', false);
-    $this->put($settings, ['brand_preset' => 'navy-gold', $headingKey => str_repeat('A', 161)])
-        ->assertSessionHasErrors($headingKey);
-    $this->put($settings, ['brand_preset' => 'navy-gold', $headingKey => $heading, 'footer_follow_up_heading_ps' => 'Follow-up in Pashto'])
-        ->assertRedirect(route('backend.settings.edit'))->assertSessionHasNoErrors();
+    $this->get($editor)->assertOk()->assertHeader('Cache-Control', 'no-store, private')
+        ->assertSee('name="'.$headingKey.'"', false)->assertSee('name="'.$descriptionKey.'"', false)
+        ->assertSee('name="'.$buttonKey.'"', false);
+    $this->put($settings, [
+        $headingKey => str_repeat('A', 161),
+        $descriptionKey => str_repeat('A', 361),
+        $buttonKey => str_repeat('A', 49),
+    ])->assertSessionHasErrors([$headingKey, $descriptionKey, $buttonKey]);
+    $this->put($settings, [
+        $headingKey => $heading, $descriptionKey => $description, $buttonKey => $button,
+        'footer_follow_up_heading_ps' => 'Follow-up in Pashto', 'brand_preset' => 'navy',
+    ])->assertRedirect($editor)->assertSessionHasNoErrors();
+    expect(Setting::current()->brand_preset)->toBe('navy-gold');
 
-    $this->get('/fa')->assertSee($heading)->assertDontSee($heading, false);
+    $this->get('/fa')->assertSee($heading)->assertDontSee($heading, false)
+        ->assertSee($description)->assertDontSee($description, false)
+        ->assertSee($button)->assertDontSee($button, false);
     $this->get('/ps')->assertSee('Follow-up in Pashto')->assertDontSee($heading);
-    $this->get('/en')->assertSee(__('footer.cta_title', [], 'en'))->assertDontSee($heading);
+    $this->get('/en')->assertSee(__('footer.cta_title', [], 'en'))->assertDontSee($heading)
+        ->assertSee(__('footer.cta_hint', [], 'en'))->assertSee(__('footer.cta_submit', [], 'en'));
 
-    $this->put($settings, ['brand_preset' => 'navy-gold', $headingKey => ''])
-        ->assertRedirect(route('backend.settings.edit'))->assertSessionHasNoErrors();
-    $this->get('/fa')->assertSee(__('footer.cta_title', [], 'fa'));
+    $this->put($settings, [$headingKey => '', $descriptionKey => '', $buttonKey => ''])
+        ->assertRedirect($editor)->assertSessionHasNoErrors();
+    $this->get('/fa')->assertSee(__('footer.cta_title', [], 'fa'))
+        ->assertSee(__('footer.cta_hint', [], 'fa'))->assertSee(__('footer.cta_submit', [], 'fa'));
     $this->get('/ps')->assertSee('Follow-up in Pashto');
 });
 

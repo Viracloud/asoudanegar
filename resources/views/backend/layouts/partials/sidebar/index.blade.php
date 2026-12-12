@@ -26,6 +26,7 @@
         @php($items = [
             ['route' => 'backend.dashboard', 'active' => 'backend.dashboard', 'label' => __('backend.dashboard'), 'icon' => 'dashboard'],
             ['route' => 'backend.settings.edit', 'active' => 'backend.settings.*', 'label' => __('cms.settings'), 'icon' => 'settings'],
+            ['route' => 'backend.email-form.edit', 'active' => 'backend.email-form.*', 'label' => __('footer.email_form'), 'icon' => 'email-form'],
             ['route' => 'backend.media.index', 'active' => 'backend.media.*', 'label' => __('backend.gallery'), 'icon' => 'media'],
             ['route' => 'backend.menus.index', 'active' => 'backend.menus.*', 'label' => __('navigation.menus'), 'icon' => 'menus'],
             ['route' => 'backend.slides.index', 'active' => 'backend.slides.*', 'label' => __('hero.title'), 'icon' => 'slides'],

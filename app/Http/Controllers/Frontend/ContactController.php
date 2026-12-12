@@ -29,7 +29,7 @@ class ContactController extends Controller
     {
         $this->saveInquiry([
             'email' => $request->validated('email'),
-            'name' => '',
+            'name' => Inquiry::EMAIL_ONLY_NAME,
             'subject' => __('footer.follow_up_subject'),
             'message' => __('footer.follow_up_message'),
         ], $locale);

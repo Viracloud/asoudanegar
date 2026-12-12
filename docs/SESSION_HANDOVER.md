@@ -402,3 +402,9 @@ Edge checked the form in Dari, Pashto and English at 360, 768, 1024 and 1440 px,
 General Settings → Footer now includes the email form heading in the Dari, Pashto and English tabs. Each language can be saved or reset independently. An empty field renders the current translation from the site.
 
 The scoped migration added three nullable `TEXT` columns on verified local MariaDB and preserved the original settings row. Its encrypted database backup was round-trip verified under `storage/app/private/`. The unrelated pending hero migration remained pending. The guarded MariaDB suite passed 193 tests with 3,106 assertions, including the admin form, length validation, save, locale fallback and escaping. Edge verified default and long headings at 360, 768, 1024 and 1440 px in all three public locales. Vite and PHP syntax checks passed.
+
+### Dedicated email form management
+
+The Email follow-up form item in the administrator sidebar opens a single page for the heading, description and button label in all three languages. Existing saved headings are used. Blank fields display the localized defaults. The same page lists email-only inquiries with receipt date and read status, with links to the existing inquiry detail. The email-only form has always saved an empty sender name, while the full contact form requires a name. This allows the existing email records to appear without changing any inquiry data.
+
+The scoped migration added six nullable `TEXT` fields to local MariaDB after an encrypted, round-trip-verified backup. The existing settings and inquiry count were verified afterward. The guarded suite passed 193 tests with 3,133 assertions. Edge checked the public form and a rendered administrator screen with synthetic data in Dari, Pashto and English at 360, 768, 1024 and 1440 px. Vite, PHP syntax and route checks passed.

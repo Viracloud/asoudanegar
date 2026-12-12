@@ -151,8 +151,12 @@ test('the footer accepts an email alone and saves an unread follow-up in the pri
 
     $this->get('/fa')->assertSee(__('footer.cta_received', [], 'fa'))->assertDontSee($inquiry->email);
     $this->get(route('backend.inquiries.show', $inquiry))->assertRedirect(route('login'));
-    $this->actingAs(contactAdministrator())->get(route('backend.inquiries.show', $inquiry))
-        ->assertOk()->assertSee($inquiry->email);
+    Inquiry::create(contactSubmission() + ['locale' => 'en']);
+    $this->actingAs(contactAdministrator());
+    $this->get(route('backend.email-form.edit'))->assertOk()->assertHeader('Cache-Control', 'no-store, private')
+        ->assertSee($inquiry->email)->assertSee(route('backend.inquiries.show', $inquiry))
+        ->assertDontSee('visitor@example.test');
+    $this->get(route('backend.inquiries.show', $inquiry))->assertOk()->assertSee($inquiry->email);
 });
 
 test('the footer request rejects invalid email and spam in its own error bag', function () {

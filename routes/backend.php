@@ -3,6 +3,7 @@
 use App\Http\Controllers\Backend\AboutCompanyController;
 use App\Http\Controllers\Backend\BusinessAreaController;
 use App\Http\Controllers\Backend\DashboardController;
+use App\Http\Controllers\Backend\EmailFormController;
 use App\Http\Controllers\Backend\HeroSlideController;
 use App\Http\Controllers\Backend\InquiryController;
 use App\Http\Controllers\Backend\LocaleController;
@@ -28,6 +29,8 @@ Route::prefix('admin')->name('backend.')->middleware(['auth', 'can:access-admin'
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
 
     Route::middleware('can:manage,'.Inquiry::class)->group(function () {
+        Route::get('/email-form', [EmailFormController::class, 'edit'])->name('email-form.edit');
+        Route::put('/email-form', [EmailFormController::class, 'update'])->name('email-form.update');
         Route::post('/inquiries/search', [InquiryController::class, 'search'])->name('inquiries.search');
         Route::resource('inquiries', InquiryController::class)->only(['index', 'show', 'update', 'destroy']);
     });

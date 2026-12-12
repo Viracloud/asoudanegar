@@ -20,11 +20,16 @@ class Setting extends Model
     ];
 
     public const FOOTER_FIELDS = [
-        'footer_follow_up_heading' => 160,
         'footer_quick_heading' => 160,
         'footer_business_heading' => 160,
         'footer_contact_heading' => 160,
         'footer_copyright' => 160,
+    ];
+
+    public const EMAIL_FORM_FIELDS = [
+        'footer_follow_up_heading' => 160,
+        'footer_follow_up_description' => 360,
+        'footer_follow_up_button_label' => 48,
     ];
 
     public const FOOTER_VISIBILITY = [
@@ -69,6 +74,8 @@ class Setting extends Model
         'business_hours_fa', 'business_hours_ps', 'business_hours_en',
         'contact_map_verified', 'inquiry_notifications',
         'footer_follow_up_heading_fa', 'footer_follow_up_heading_ps', 'footer_follow_up_heading_en',
+        'footer_follow_up_description_fa', 'footer_follow_up_description_ps', 'footer_follow_up_description_en',
+        'footer_follow_up_button_label_fa', 'footer_follow_up_button_label_ps', 'footer_follow_up_button_label_en',
         'footer_quick_heading_fa', 'footer_quick_heading_ps', 'footer_quick_heading_en',
         'footer_business_heading_fa', 'footer_business_heading_ps', 'footer_business_heading_en',
         'footer_contact_heading_fa', 'footer_contact_heading_ps', 'footer_contact_heading_en',

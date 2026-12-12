@@ -12,6 +12,7 @@
         'quality' => 'M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11zM9 12l2 2 4-4',
         'categories' => 'M3 6h7l2 2h9v11H3z',
         'inquiries' => 'M4 4h16v13H8l-4 3zM8 9h8M8 13h5',
+        'email-form' => 'M3 5h18v14H3zM3 6l9 7 9-7',
         'profile' => 'M20 21a8 8 0 0 0-16 0M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
         'logout' => 'M10 17l5-5-5-5M15 12H3M21 3v18h-8',
     ];

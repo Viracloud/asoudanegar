@@ -5,7 +5,7 @@
                 <span class="site-footer-cta__icon"><x-site::contact-icon type="email" /></span>
                 <div>
                     <h2 id="site-footer-cta-title">{{ $settings->localized('footer_follow_up_heading') ?? __('footer.cta_title') }}</h2>
-                    <p id="footer-contact-hint">{{ __('footer.cta_hint') }}</p>
+                    <p id="footer-contact-hint">{{ $settings->localized('footer_follow_up_description') ?? __('footer.cta_hint') }}</p>
                 </div>
             </div>
             <form class="site-footer-cta__form" method="POST" action="{{ route('frontend.contact.email', ['locale' => app()->getLocale()]) }}">
@@ -20,7 +20,7 @@
                         autocapitalize="none" spellcheck="false" placeholder="name@example.com" required
                         aria-describedby="footer-contact-hint{{ $errors->footerContact->any() ? ' footer-contact-error' : '' }}"
                         @error('email', 'footerContact') aria-invalid="true" @enderror>
-                    <x-site::button type="submit">{{ __('footer.cta_submit') }}</x-site::button>
+                    <x-site::button type="submit">{{ $settings->localized('footer_follow_up_button_label') ?? __('footer.cta_submit') }}</x-site::button>
                 </div>
                 @if (session('footer_contact_received'))
                     <p class="site-footer-cta__feedback" role="status">{{ __('footer.cta_received') }}</p>
