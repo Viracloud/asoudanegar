@@ -8,7 +8,7 @@
             <p class="business-area-intro">{{ $intro }}</p>
         @endif
     </x-site::container>
-    <div class="activities-slider__track" id="activities-track" role="group" aria-labelledby="activities-title">
+    <x-site::container class="activities-slider__track" id="activities-track" role="group" aria-labelledby="activities-title">
         @foreach ($areas as $area)
             <article class="activities-slider__slide" id="activity-slide-{{ $loop->iteration }}">
                 @include('frontend.pages.business-areas.image', ['image' => $area->primaryImage])
@@ -22,7 +22,7 @@
                 </div>
             </article>
         @endforeach
-    </div>
+    </x-site::container>
     @if ($areas->count() > 1)
         <div class="activities-slider__controls" data-activity-controls hidden role="group" aria-label="{{ __('hero.carousel') }}">
             @foreach ($areas as $area)

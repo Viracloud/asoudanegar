@@ -25,7 +25,7 @@
 @endphp
 
 <section @class(['about-home', 'about-home--with-image' => $about->primaryImage]) id="about" aria-labelledby="about-title" data-about-tabs>
-    <div class="about-home__card">
+    <x-site::container class="about-home__card">
         @if ($about->primaryImage)
             <figure class="about-home__image">
                 @include('frontend.about.image', ['image' => $about->primaryImage])
@@ -90,5 +90,5 @@
                 <x-site::button :href="$aboutCta" class="about-home__cta">{{ $about->localized('cta_label') }}</x-site::button>
             @endif
         </div>
-    </div>
+    </x-site::container>
 </section>

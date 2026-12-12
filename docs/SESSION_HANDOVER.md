@@ -362,3 +362,9 @@ The guarded MariaDB Pest suite passed 190 tests with 3,048 assertions. Vite, PHP
 The company section displays the same four default social icons as the header. A configured destination makes its icon a link. Icons without destinations remain visible without entering the keyboard tab order. The copyright text is centered, the dashboard shortcut is removed, and the guest login link sits below the copyright.
 
 Guarded MariaDB Pest passed 190 tests with 3,058 assertions. Vite and PHP syntax checks passed. Chrome verified the existing local preview at 360, 768, 1024 and 1440 px in each locale. Screenshots are under `storage/framework/testing/footer-polish/screenshots/`.
+
+### Homepage side margins
+
+The About card, activities track and services grid now align with the shared homepage content container in both reading directions. The desktop activities carousel fits three cards inside that width while preserving native scrolling and keyboard navigation.
+
+Chrome verified matching left and right content margins and no document overflow in Dari, Pashto and English at 360, 768, 1024 and 1440 px. Activity cards centered correctly with Home and End, and all three cards fit the initial desktop view. The focused MariaDB suite passed 43 tests with 1,591 assertions. Vite and Git whitespace checks passed. Screenshots and browser measurements are under `storage/framework/testing/home-margins/`.

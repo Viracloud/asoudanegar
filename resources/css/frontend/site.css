@@ -33,6 +33,7 @@
     --error: #9e2525;
     --container-width: 76rem;
     --gutter: clamp(1rem, 4.2vw, 3.75rem);
+    --site-content-width: min(100% - 2 * var(--gutter), var(--container-width));
     --space-section: clamp(2.5rem, 6vw, 5.75rem);
     --radius: .375rem;
 }
@@ -73,7 +74,7 @@ a:hover { color: var(--accent-ink); }
 img { display: block; max-inline-size: 100%; block-size: auto; }
 
 .site-container {
-    inline-size: min(100% - 2 * var(--gutter), var(--container-width));
+    inline-size: var(--site-content-width);
     margin-inline: auto;
 }
 
@@ -606,15 +607,12 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 
 .about-home {
     padding-block: clamp(2rem, 5.4vw, 5rem);
-    padding-inline: clamp(1rem, 3vw, 2.5rem);
     background: #f4f6f8;
     scroll-margin-block-start: calc(var(--site-header-height, 8rem) + .75rem);
 }
 
 .about-home__card {
     display: grid;
-    max-inline-size: 82.5rem;
-    margin-inline: auto;
     background: var(--surface);
 }
 
@@ -901,6 +899,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .home-activities { padding-block: var(--space-section); }
 
 .activities-slider {
+    container-type: inline-size;
     background: linear-gradient(180deg, #fafbfc, #eef2f5);
 }
 .activities-slider__heading {
@@ -930,14 +929,16 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 }
 .activities-slider__title-row > .button:hover { background: var(--brand-navy); color: white; }
 .activities-slider__track {
-    --slide-width: min(86vw, 49rem);
+    --track-width: min(100cqi - 2 * var(--gutter), var(--container-width));
+    --slide-width: calc(.92 * var(--track-width));
     --slide-gap: clamp(.75rem, 1.5vw, 1.75rem);
     display: flex;
     align-items: stretch;
     gap: var(--slide-gap);
     overflow-x: auto;
     scrollbar-width: none;
-    padding: .25rem calc((100% - var(--slide-width)) / 2);
+    padding-block: .25rem;
+    padding-inline: calc((var(--track-width) - var(--slide-width)) / 2);
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
 }
@@ -1055,7 +1056,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 }
 @media (min-width: 64rem) {
     .activities-slider__track {
-        --slide-width: min(30vw, 31rem);
+        --slide-width: calc((var(--track-width) - 2 * var(--slide-gap)) / 3);
     }
     .activities-slider__slide {
         min-block-size: clamp(21rem, 27vw, 29rem);
@@ -1455,10 +1456,6 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .services-section--home {
     background: #f0f1f2;
     padding-block: 1.5rem;
-}
-
-.services-section--home > .site-container {
-    inline-size: min(96%, 92rem);
 }
 
 #services {
