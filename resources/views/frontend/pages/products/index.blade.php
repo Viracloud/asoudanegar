@@ -3,7 +3,7 @@
 @section('content')
     <section class="catalog-section" aria-labelledby="catalog-title">
         <x-site::container>
-            <header class="catalog-heading">
+            <header class="catalog-heading public-page-heading">
                 <div>
                     @if ($category)
                         <a href="{{ route('frontend.products.index', app()->getLocale()) }}">{{ __('catalog.products') }}</a>

@@ -5,7 +5,7 @@
         <x-site::container>
             <header class="service-detail__heading">
                 <x-site::button :href="route('frontend.services.index', app()->getLocale())" variant="secondary">{{ __('services.back') }}</x-site::button>
-                <h1 id="service-title">{{ $pageTitle }}</h1>
+                <h1 id="service-title" class="public-page-title">{{ $pageTitle }}</h1>
                 <p>{{ $service->localized('summary') }}</p>
             </header>
             <div class="service-detail__body">

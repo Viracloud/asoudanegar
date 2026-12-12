@@ -6,6 +6,7 @@
 |---|---|---|
 | Locale resolution | Web middleware | `config/locales.php`, `bootstrap/app.php`, `app/Http/Middleware/SetLocale.php` |
 | Homepage | `frontend.root`, `frontend.home` | `routes/frontend.php`, `resources/views/frontend/home/index.blade.php`, `resources/views/frontend/components/language-selector.blade.php` |
+| Public menu pages | `frontend.about`, `frontend.business-areas.*`, `frontend.services.*`, `frontend.products.*`, `frontend.contact` | `resources/views/frontend/about/`, `resources/views/frontend/pages/`, shared `.public-page-heading` and `.public-page-title` styles in `resources/css/frontend/site.css` |
 | Admin preference | `backend.locale.update` | `routes/backend.php`, `app/Http/Controllers/Backend/LocaleController.php`, `app/Http/Requests/Backend/UpdateLocaleRequest.php`, `resources/views/backend/layouts/partials/header/language-switcher.blade.php` |
 | Operational UI | Existing Arefin and Breeze routes | `lang/{fa,ps,en}/`, backend layouts and navigation, Breeze auth and profile views, `public/assets/backend/css/admin.css` |
 | Shared admin form design | Existing backend create, edit and singleton update screens | `resources/views/backend/components/form-heading.blade.php`, `cms-field.blade.php`, `localized-fields.blade.php`, `localized-content-fields.blade.php`; scoped `.admin-form` styles in `public/assets/backend/css/admin.css` and language-tab behavior in `public/assets/backend/js/cms.js` |

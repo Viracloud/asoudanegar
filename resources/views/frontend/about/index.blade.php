@@ -6,7 +6,7 @@
             <div class="about-company__split">
                 <div class="about-company__copy">
                     <p class="about-company__eyebrow">{{ $about->localized('eyebrow') }}</p>
-                    <h1 id="about-title">{{ $about->localized('heading') }}</h1>
+                    <h1 id="about-title" class="public-page-title">{{ $about->localized('heading') }}</h1>
                     <p class="about-company__lead">{{ $about->localized('introduction') }}</p>
                 </div>
                 @if ($about->primaryImage)

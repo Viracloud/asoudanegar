@@ -835,6 +835,44 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 
 .about-company--page { background: var(--surface); }
 
+.public-page-title {
+    max-inline-size: 22ch;
+    overflow-wrap: anywhere;
+}
+
+.public-page-title::after,
+.public-page-heading > h1::after,
+.public-page-heading > div > h1::after {
+    content: "";
+    display: block;
+    inline-size: 2.75rem;
+    block-size: .2rem;
+    margin-block-start: .8rem;
+    background: var(--brand-gold);
+}
+
+.public-page-heading {
+    display: grid;
+    justify-items: center;
+    gap: .65rem;
+    max-inline-size: 64rem;
+    margin: 0 auto clamp(2rem, 4vw, 3.5rem);
+    text-align: center;
+}
+
+.public-page-heading h1 {
+    max-inline-size: 22ch;
+    overflow-wrap: anywhere;
+}
+
+.public-page-heading > h1::after,
+.public-page-heading > div > h1::after { margin-inline: auto; }
+
+.public-page-heading p {
+    max-inline-size: 65ch;
+    color: var(--muted);
+}
+
 .about-company__split {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
