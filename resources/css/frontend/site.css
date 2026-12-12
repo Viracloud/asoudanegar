@@ -92,7 +92,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 
 .site-header {
     position: relative;
-    z-index: 2;
+    z-index: 10;
     border-block-end: 1px solid var(--line);
     background: var(--surface);
     box-shadow: 0 .35rem 1.25rem rgb(6 45 89 / .06);
