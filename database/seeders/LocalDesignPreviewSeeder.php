@@ -61,14 +61,19 @@ class LocalDesignPreviewSeeder extends Seeder
             'ps' => 'د بېلابېلو درملو بېلګه‌ییز انځور؛ کوم ځانګړی محصول نه ښيي.',
             'en' => 'Sample photo of assorted medicines; it does not depict a specified product.',
         ]);
+        $pharmacyImage = $this->previewProductImage('medicine-pharmacy.jpg', [
+            'fa' => 'نمونهٔ تصویری داروخانه؛ محصول مشخص‌شده‌ای نیست.',
+            'ps' => 'د درملتون بېلګه‌ییز انځور؛ کوم ځانګړی محصول نه ښيي.',
+            'en' => 'Sample pharmacy photo; it does not depict a specified product.',
+        ]);
 
-        DB::transaction(function () use ($image, $vialImage, $tabletImage): void {
+        DB::transaction(function () use ($image, $vialImage, $tabletImage, $pharmacyImage): void {
             $settings = Setting::query()->findOrFail(Setting::ID);
             $this->seedSettings($settings);
             $this->seedAbout($image);
             $this->seedBusinessAreas($image);
             $this->seedServices($image);
-            $this->seedCatalog($image, $vialImage, $tabletImage);
+            $this->seedCatalog($image, $vialImage, $tabletImage, $pharmacyImage);
             $this->seedQuality($image);
             $this->seedHero($image);
             $this->seedMenus();
@@ -263,7 +268,7 @@ class LocalDesignPreviewSeeder extends Seeder
         ]);
     }
 
-    private function seedCatalog(Media $image, Media $vialImage, Media $tabletImage): ProductCategory
+    private function seedCatalog(Media $image, Media $vialImage, Media $tabletImage, Media $pharmacyImage): ProductCategory
     {
         $category = ProductCategory::query()->firstOrCreate(['slug_en' => 'design-preview-category'], [
             'name_fa' => 'دستهٔ نمونه — پیش‌نمایش طراحی', 'name_ps' => 'نمونه‌ییزه کټګوري — د ډیزاین مخکتنه', 'name_en' => 'Sample category — design preview',
@@ -301,6 +306,14 @@ class LocalDesignPreviewSeeder extends Seeder
                 'name' => ['fa' => 'نمونهٔ قرص دارویی — محصول واقعی نیست', 'ps' => 'د درملو د ګولیو نمونه — واقعي محصول نه دی', 'en' => 'Sample tablet product — not real'],
                 'summary' => ['fa' => 'نمونهٔ تصویری و متنی برای پیش‌نمایش؛ محصول یا مشخصات واقعی را معرفی نمی‌کند.', 'ps' => 'د مخکتنې لپاره بېلګه‌ییز انځور او متن؛ واقعي محصول یا مشخصات نه پېژني.', 'en' => 'Illustrative copy and photo for preview; no real product or specification is represented.'],
                 'description' => ['fa' => 'این نمونه برای بررسی نمایش کارت و صفحهٔ محصول است. هیچ ادعایی دربارهٔ ترکیب، قدرت، کاربرد یا تولیدکننده ندارد.', 'ps' => 'دا نمونه د محصول د کارت او پاڼې د کتلو لپاره دی. د ترکیب، قوت، کارونې یا تولیدوونکي په اړه ادعا نه لري.', 'en' => 'This sample is for reviewing the product card and detail page. It makes no claim about ingredients, strength, use, or manufacturer.'],
+            ],
+            [
+                'slug' => 'design-preview-sample-pharmacy',
+                'image' => $pharmacyImage,
+                'display_order' => 4,
+                'name' => ['fa' => 'محصول داروخانه — نمونه، واقعی نیست', 'ps' => 'د درملتون محصول — نمونه، واقعي نه دی', 'en' => 'Pharmacy product — sample, not real'],
+                'summary' => ['fa' => 'متن و تصویر نمونه برای پیش‌نمایش کاتالوگ؛ محصول مشخصی را معرفی نمی‌کند.', 'ps' => 'د کټلاګ د مخکتنې لپاره بېلګه‌ییز متن او انځور؛ کوم ځانګړی محصول نه پېژني.', 'en' => 'Sample text and photo for the catalog preview; no specific product is represented.'],
+                'description' => ['fa' => 'این ورودی فقط برای نمایش صفحهٔ محصول است و نام، ترکیب، دوز، کاربرد یا مشخصات محصول واقعی را بیان نمی‌کند.', 'ps' => 'دا توکی یوازې د محصول د پاڼې د ښودلو لپاره دی او د رښتیني محصول نوم، ترکیب، دوز، کارونه یا مشخصات نه بیانوي.', 'en' => 'This entry is only for displaying the product page. It does not state a real product name, ingredient, dose, use, or specification.'],
             ],
         ] as $sample) {
             $localized = [];
