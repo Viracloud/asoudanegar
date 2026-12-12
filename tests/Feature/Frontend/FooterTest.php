@@ -136,12 +136,12 @@ test('the footer localizes settings and filters unpublished content and unusable
 
     $response = $this->get("/$locale/contact")->assertOk();
     $html = str($response->getContent())->after('<footer class="site-footer"')->before('</footer>')->toString();
-    expect($html)->toContain('Quick &lt;sample&gt;', 'Business sample', 'Company introduction',
+    expect($html)->toContain('Quick &lt;sample&gt;', 'Business sample', 'Contact sample', 'Company introduction',
+        'Company address', 'tel:+12025550142', 'mailto:company@example.test', 'https://www.google.com/maps?q=sample',
         'https://example.test/legal', $item["label_$locale"], 'rel="noopener noreferrer"',
         "/$locale/business-areas/area-$locale", "/$locale/services/service-$locale")
         ->not->toContain('draft-area', 'draft-service', 'area-extra', 'service-extra', 'example.test/disabled',
-            'javascript:', "/$locale/products", 'Contact sample', 'Company address', 'tel:+12025550142',
-            'mailto:company@example.test', 'https://www.google.com/maps?q=sample');
+            'javascript:', "/$locale/products");
     $businessLinks = str($html)->after('<nav aria-labelledby="footer-business-heading">')->before('</nav>')->toString();
     expect(substr_count($businessLinks, '<li>'))->toBe(4);
 
@@ -149,8 +149,13 @@ test('the footer localizes settings and filters unpublished content and unusable
     expect($company)->toContain('site-footer__social', 'href="https://example.test/company" aria-label="LinkedIn"',
         'role="img" aria-label="Facebook"', 'role="img" aria-label="Instagram"', 'role="img" aria-label="TikTok"', 'role="img" aria-label="X"');
 
+    $contact = str($html)->after('class="site-footer__contact"')->toString();
+    expect($contact)->toContain('site-footer__contact-icon', '<bdi dir="ltr">+1 202 555 0142</bdi>')
+        ->not->toContain('https://example.test/company');
+
     $menu->update(['is_active' => false]);
-    $this->get("/$locale/contact")->assertDontSee('footer-quick-heading', false);
+    $this->get("/$locale/contact")->assertDontSee('footer-quick-heading', false)
+        ->assertDontSee('id="footer-contact"', false);
     Setting::current()->update(array_fill_keys(Setting::FOOTER_VISIBILITY, false));
     $this->get("/$locale/contact")->assertDontSee('site-footer__grid', false)->assertSee(now()->year.' ·');
 })->with(['fa', 'ps', 'en']);

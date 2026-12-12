@@ -3,7 +3,7 @@
 @endunless
 <footer class="site-footer" id="site-footer">
     <x-site::container>
-        @if ($settings->footer_company_visible || $footerMenu || $footerBusiness)
+        @if ($settings->footer_company_visible || $footerMenu || $footerBusiness || $hasContact)
             <div class="site-footer__grid">
                 @if ($settings->footer_company_visible)
                     <div class="site-footer__company">
@@ -41,6 +41,9 @@
                         <h2 id="footer-business-heading">{{ $settings->localized('footer_business_heading') ?? __('footer.business') }}</h2>
                         @include('frontend.partials.footer.links', ['links' => $footerBusiness])
                     </nav>
+                @endif
+                @if ($hasContact)
+                    @include('frontend.partials.footer.contact')
                 @endif
             </div>
         @endif

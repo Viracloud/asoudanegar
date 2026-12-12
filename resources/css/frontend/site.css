@@ -1363,10 +1363,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .site-footer__links a[aria-current] { text-decoration: underline; }
 
 .site-footer__contact {
-    padding: 1rem;
-    border: 1px solid var(--footer-rule);
-    border-radius: .875rem;
-    background: rgb(255 255 255 / .045);
+    min-inline-size: 0;
 }
 
 .site-footer__contact-list { display: grid; gap: .65rem; }
