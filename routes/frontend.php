@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Frontend\AboutImageController;
+use App\Http\Controllers\Frontend\BrochureController;
 use App\Http\Controllers\Frontend\BrandImageController;
 use App\Http\Controllers\Frontend\HeroImageController;
 use App\Http\Controllers\Frontend\BusinessAreaImageController;
@@ -17,6 +18,7 @@ Route::get('/', fn () => redirect()->route('frontend.home', ['locale' => config(
 Route::prefix('{locale}')->where(['locale' => implode('|', array_keys(config('locales.supported')))])->name('frontend.')
     ->group(function () {
         Route::get('/', HomeController::class)->name('home');
+        Route::get('/brochure', BrochureController::class)->name('brochure.download');
         Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
         Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:contact-inquiries')->name('contact.store');
         Route::get('/business-areas', [HomeController::class, 'businessAreas'])->name('business-areas.index');

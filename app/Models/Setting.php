@@ -60,7 +60,7 @@ class Setting extends Model
         'address_fa', 'address_ps', 'address_en',
         'seo_title_fa', 'seo_title_ps', 'seo_title_en',
         'seo_description_fa', 'seo_description_ps', 'seo_description_en',
-        ...self::BRAND_MEDIA_FIELDS, 'brand_preset', 'email', 'hero_autoplay', 'hero_interval',
+        ...self::BRAND_MEDIA_FIELDS, 'brochure_path', 'brand_preset', 'email', 'hero_autoplay', 'hero_interval',
         'quality_visible', 'quality_heading_fa', 'quality_heading_ps', 'quality_heading_en',
         'quality_intro_fa', 'quality_intro_ps', 'quality_intro_en',
         'contact_heading_fa', 'contact_heading_ps', 'contact_heading_en',

@@ -33,6 +33,7 @@ return [
     'home' => 'Home',
     'primary' => 'Main navigation',
     'toggle' => 'Menu',
+    'download_brochure' => 'Download Brochure',
     'toggle_children' => ':label submenu',
     'locations' => [
         'footer' => 'Footer',

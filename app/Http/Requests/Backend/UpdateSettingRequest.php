@@ -25,6 +25,8 @@ class UpdateSettingRequest extends ContentImageRequest
         $rules = [
             'brand_preset' => ['required', Rule::in(Setting::BRAND_PRESETS)],
             'email' => ['nullable', 'string', 'max:254', 'email:rfc'],
+            'brochure_upload' => ['nullable', 'file', 'extensions:pdf', 'mimes:pdf', 'mimetypes:application/pdf', 'max:10240'],
+            'remove_brochure' => ['sometimes', 'boolean'],
             'contact_map_verified' => ['sometimes', 'boolean'],
             'inquiry_notifications' => ['sometimes', 'boolean'],
         ];

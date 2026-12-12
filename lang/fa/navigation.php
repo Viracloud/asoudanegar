@@ -33,6 +33,7 @@ return [
     'home' => 'صفحهٔ اصلی',
     'primary' => 'ناوبری اصلی',
     'toggle' => 'منو',
+    'download_brochure' => 'دانلود بروشور',
     'toggle_children' => 'زیرمنوی :label',
     'locations' => [
         'footer' => 'پابرگ',

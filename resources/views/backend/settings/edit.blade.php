@@ -45,6 +45,21 @@
                         @error('brand_preset')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                 </div>
+                <div class="mb-3">
+                    <label class="label-custom" for="brochure_upload">{{ __('cms.brochure') }}</label>
+                    <input class="form-control-custom @error('brochure_upload') is-invalid @enderror" type="file" id="brochure_upload" name="brochure_upload" accept="application/pdf,.pdf" aria-describedby="brochure-upload-help">
+                    <div class="form-text" id="brochure-upload-help">{{ __('cms.brochure_upload') }}</div>
+                    @error('brochure_upload')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    @if ($settings->brochure_path)
+                        <p class="mt-2 mb-2">{{ __('cms.brochure_current') }}: <a href="{{ route('frontend.brochure.download', ['locale' => config('locales.default')]) }}">{{ basename($settings->brochure_path) }}</a></p>
+                        <div class="form-check">
+                            <input type="hidden" name="remove_brochure" value="0">
+                            <input class="form-check-input" type="checkbox" name="remove_brochure" id="remove_brochure" value="1" @checked(old('remove_brochure'))>
+                            <label class="form-check-label" for="remove_brochure">{{ __('cms.brochure_remove') }}</label>
+                        </div>
+                    @endif
+                    @error('remove_brochure')<div class="text-danger">{{ $message }}</div>@enderror
+                </div>
                 <p class="mb-0"><a href="{{ route('backend.media.index') }}">{{ __('backend.gallery') }}</a></p>
             </section>
             <section id="panel-contact" class="card-custom-p mb-4">

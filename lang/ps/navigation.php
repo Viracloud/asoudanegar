@@ -33,6 +33,7 @@ return [
     'home' => 'کورپاڼه',
     'primary' => 'اصلي غورنۍ',
     'toggle' => 'غورنۍ',
+    'download_brochure' => 'بروشر ډاونلوډ کړئ',
     'toggle_children' => 'د :label فرعي غورنۍ',
     'locations' => [
         'footer' => 'پاورقی',

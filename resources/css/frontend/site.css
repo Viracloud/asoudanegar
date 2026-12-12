@@ -204,6 +204,33 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 
 .site-brand img { max-height: 2.5rem; }
 
+.site-brochure {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-block-size: 2.5rem;
+    padding: .45rem .8rem;
+    border: 1px solid var(--brand-navy);
+    border-radius: 0;
+    background: var(--brand-navy);
+    color: var(--surface);
+    font-size: .8125rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.site-brochure svg { inline-size: 1.1rem; block-size: 1.1rem; flex: 0 0 auto; }
+.site-brochure:hover { border-color: var(--accent-line); background: var(--accent-line); color: var(--brand-navy); transform: translateY(-1px); }
+.site-brochure:focus-visible { outline: 3px solid var(--accent-line); outline-offset: 3px; }
+
+@media (width < 40rem) {
+    .site-brochure { min-block-size: 2.25rem; padding: .35rem .65rem; font-size: .75rem; }
+}
+
 @media (min-width: 48rem) {
     .site-brand { max-inline-size: 12rem; }
     .site-brand img { max-height: 2.75rem; }
@@ -1154,7 +1181,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .button { transition: none; }
+    .button, .site-brochure { transition: none; }
 }
 
 

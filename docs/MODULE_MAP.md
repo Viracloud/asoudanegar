@@ -178,6 +178,13 @@ Catalog products/categories, slides, business areas, services, quality items, me
 | Logo settings | `backend.settings.edit`, `backend.settings.update`, `SettingController`, `UpdateSettingRequest` | Existing settings singleton, verified administrator gate, four optional restrictive media references in `2026_12_05_000002_add_localized_logos_to_settings` | General Settings Branding tab, shared direct image upload, `SettingsAndMediaTest` |
 | Localized branding | `frontend.branding.image`, `BrandImageController`, `HomeController`, layout composer in `AppServiceProvider` | Only the selected public brand media for the route locale, with bundled English and shared Dari/Pashto assets as the final fallback | Public header, mobile navigation and footer, Breeze guest layout, Arefin sidebar, `DesignFoundationTest`, `AdminAccessTest` |
 
+## Company brochure download
+
+| Surface | Routes and handlers | Data, access and storage | Views and verification |
+|---|---|---|---|
+| Public download | `frontend.brochure.download`, `Frontend\\BrochureController` | Localized URL, PDF delivered as an attachment from private media storage; path restricted to UUID-named brochure files | Public header download button, Dari/Pashto/English navigation labels |
+| Admin upload | `backend.settings.edit`, `backend.settings.update`, `Backend\\SettingController`, `UpdateSettingRequest` | Existing settings singleton, `brochure_path` in `2026_12_12_000000_add_brochure_to_settings_table`; verified administrator gate, PDF MIME/extension/size validation, replacement and removal | General Settings Branding tab, private `media` disk |
+
 ## Direct image uploads
 
 | Forms | Image fields | Shared implementation |
