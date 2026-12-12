@@ -1165,8 +1165,8 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
     --footer-cta-tint: #fbf6ec;
     display: grid;
     align-items: center;
-    gap: clamp(1.25rem, 3vw, 2.5rem);
-    padding: clamp(1rem, 2.6vw, 2.25rem);
+    gap: clamp(.875rem, 2vw, 1.75rem);
+    padding: clamp(.875rem, 2vw, 1.5rem);
     border: 1px solid var(--line);
     border-inline-start: 3px solid var(--accent-line);
     border-radius: 1rem;
@@ -1178,25 +1178,16 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 [data-theme="navy"] .site-footer-cta__inner { --footer-cta-tint: #edf4fa; }
 
 .site-footer-cta__intro {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
     min-inline-size: 0;
-    gap: clamp(.75rem, 1.5vw, 1rem);
 }
 
-.site-footer-cta__icon {
+.site-footer-cta__intro > div {
     display: grid;
-    place-items: center;
-    inline-size: clamp(2.375rem, 3.6vw, 3rem);
-    aspect-ratio: 1;
-    border: 1px solid var(--line);
-    border-radius: .75rem;
-    background: var(--surface);
-    color: var(--accent-ink);
+    align-content: center;
+    min-block-size: 3rem;
+    min-inline-size: 0;
 }
 
-.site-footer-cta__icon svg { inline-size: 55%; }
 .site-footer-cta h2 {
     font-size: clamp(1.25rem, 1rem + .8vw, 1.7rem);
     text-wrap: balance;
@@ -1204,7 +1195,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 }
 
 .site-footer-cta__intro p {
-    margin-block-start: .375rem;
+    margin-block-start: .25rem;
     color: var(--muted);
     font-size: .9375rem;
     overflow-wrap: anywhere;
@@ -1213,7 +1204,6 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 
 .site-footer-cta__form {
     display: grid;
-    gap: .5rem;
     min-inline-size: 0;
 }
 
@@ -1232,8 +1222,8 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .site-footer-cta__fields input {
     flex: 1 1 10rem;
     min-inline-size: 0;
-    min-block-size: 2.875rem;
-    padding: .55rem .875rem;
+    min-block-size: 2.625rem;
+    padding: .375rem .75rem;
     border: 1px solid transparent;
     border-radius: .5rem;
     background: transparent;
@@ -1248,7 +1238,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .site-footer-cta__fields .button {
     flex: 0 0 auto;
     max-inline-size: 100%;
-    min-block-size: 2.875rem;
+    min-block-size: 2.625rem;
     border-radius: .5rem;
     overflow-wrap: anywhere;
 }

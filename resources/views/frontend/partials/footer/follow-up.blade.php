@@ -2,7 +2,6 @@
     <x-site::container>
         <div class="site-footer-cta__inner">
             <div class="site-footer-cta__intro">
-                <span class="site-footer-cta__icon"><x-site::contact-icon type="email" /></span>
                 <div>
                     <h2 id="site-footer-cta-title">{{ $settings->localized('footer_follow_up_heading') ?? __('footer.cta_title') }}</h2>
                     <p id="footer-contact-hint">{{ $settings->localized('footer_follow_up_description') ?? __('footer.cta_hint') }}</p>
@@ -14,10 +13,10 @@
                     <label for="footer-contact-website">{{ __('contact.fields.website') }}</label>
                     <input id="footer-contact-website" type="text" name="website" tabindex="-1" autocomplete="off">
                 </div>
-                <label for="footer-contact-email">{{ __('contact.fields.email') }}</label>
                 <div class="site-footer-cta__fields">
                     <input id="footer-contact-email" type="email" name="email" dir="ltr" autocomplete="email" maxlength="254"
                         autocapitalize="none" spellcheck="false" placeholder="name@example.com" required
+                        aria-label="{{ __('contact.fields.email') }}"
                         aria-describedby="footer-contact-hint{{ $errors->footerContact->any() ? ' footer-contact-error' : '' }}"
                         @error('email', 'footerContact') aria-invalid="true" @enderror>
                     <x-site::button type="submit">{{ $settings->localized('footer_follow_up_button_label') ?? __('footer.cta_submit') }}</x-site::button>
