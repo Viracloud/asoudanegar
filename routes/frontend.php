@@ -21,6 +21,7 @@ Route::prefix('{locale}')->where(['locale' => implode('|', array_keys(config('lo
         Route::get('/brochure', BrochureController::class)->name('brochure.download');
         Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
         Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:contact-inquiries')->name('contact.store');
+        Route::post('/contact/email', [ContactController::class, 'storeEmail'])->middleware('throttle:contact-inquiries')->name('contact.email');
         Route::get('/business-areas', [HomeController::class, 'businessAreas'])->name('business-areas.index');
         Route::get('/business-areas/images/{media}', BusinessAreaImageController::class)->whereNumber('media')->name('business-areas.image');
         Route::get('/business-areas/{slug}', [HomeController::class, 'businessArea'])->name('business-areas.show');

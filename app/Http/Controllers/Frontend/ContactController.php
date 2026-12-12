@@ -17,12 +17,33 @@ class ContactController extends Controller
 {
     public function store(StoreInquiryRequest $request, string $locale): RedirectResponse
     {
+        $this->saveInquiry($request->safe()->only([
+            'name', 'company', 'email', 'phone', 'subject', 'message',
+        ]), $locale);
+
+        return redirect(route('frontend.contact', ['locale' => $locale]).'#contact')
+            ->with('inquiry_received', true);
+    }
+
+    public function storeEmail(StoreInquiryRequest $request, string $locale): RedirectResponse
+    {
+        $this->saveInquiry([
+            'email' => $request->validated('email'),
+            'name' => '',
+            'subject' => __('footer.follow_up_subject'),
+            'message' => __('footer.follow_up_message'),
+        ], $locale);
+
+        return redirect(route('frontend.home', ['locale' => $locale]).'#footer-contact')
+            ->with('footer_contact_received', true);
+    }
+
+    private function saveInquiry(array $fields, string $locale): void
+    {
         $settings = Setting::current();
 
         try {
-            Inquiry::query()->create($request->safe()->only([
-                'name', 'company', 'email', 'phone', 'subject', 'message',
-            ]) + ['locale' => $locale]);
+            Inquiry::query()->create($fields + ['locale' => $locale]);
         } catch (QueryException) {
             Log::error('Contact inquiry storage failed.');
             abort(503, __('contact.unavailable'));
@@ -35,8 +56,5 @@ class ContactController extends Controller
                 Log::warning('Contact inquiry notification delivery failed.');
             }
         }
-
-        return redirect(route('frontend.contact', ['locale' => $locale]).'#contact')
-            ->with('inquiry_received', true);
     }
 }

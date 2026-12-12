@@ -10,16 +10,23 @@ class StoreInquiryRequest extends FormRequest
 {
     public function rules(): array
     {
-        return [
-            'name' => ['required', 'string', 'max:120'],
-            'company' => ['nullable', 'string', 'max:160'],
+        $rules = [
             'email' => ['required', 'string', 'max:254', 'not_regex:/[\x00-\x20\x7f]/', 'email:rfc'],
-            'phone' => ['nullable', 'string', 'max:32', 'regex:/\A\+?[0-9][0-9 ()-]{4,30}[0-9]\z/'],
-            'subject' => ['required', 'string', 'max:160', 'not_regex:/[\x00-\x1f\x7f]/'],
-            'message' => ['required', 'string', 'max:5000'],
             'website' => ['prohibited'],
             'attachment' => ['prohibited'],
             'attachments' => ['prohibited'],
+        ];
+
+        if ($this->routeIs('frontend.contact.email')) {
+            return $rules;
+        }
+
+        return $rules + [
+            'name' => ['required', 'string', 'max:120'],
+            'company' => ['nullable', 'string', 'max:160'],
+            'phone' => ['nullable', 'string', 'max:32', 'regex:/\A\+?[0-9][0-9 ()-]{4,30}[0-9]\z/'],
+            'subject' => ['required', 'string', 'max:160', 'not_regex:/[\x00-\x1f\x7f]/'],
+            'message' => ['required', 'string', 'max:5000'],
         ];
     }
 
@@ -43,8 +50,10 @@ class StoreInquiryRequest extends FormRequest
             parent::failedValidation($validator);
         }
 
-        $response = redirect(route('frontend.contact', ['locale' => $this->route('locale')]).'#contact')
-            ->withErrors($validator);
+        $locale = ['locale' => $this->route('locale')];
+        $response = $this->routeIs('frontend.contact.email')
+            ? redirect(route('frontend.home', $locale).'#footer-contact')->withErrors($validator, 'footerContact')
+            : redirect(route('frontend.contact', $locale).'#contact')->withErrors($validator);
 
         throw new ValidationException($validator, $response);
     }

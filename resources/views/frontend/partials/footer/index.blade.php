@@ -1,13 +1,6 @@
-@if ($hasContact && ! request()->routeIs('frontend.contact'))
-    <aside class="site-footer-cta" aria-labelledby="site-footer-cta-title">
-        <x-site::container>
-            <div class="site-footer-cta__inner">
-                <h2 id="site-footer-cta-title">{{ __('footer.cta_title') }}</h2>
-                <x-site::button :href="route('frontend.contact', ['locale' => app()->getLocale()])">{{ __('footer.cta_link') }}</x-site::button>
-            </div>
-        </x-site::container>
-    </aside>
-@endif
+@unless (request()->routeIs('frontend.contact'))
+    @include('frontend.partials.footer.follow-up')
+@endunless
 <footer class="site-footer" id="site-footer">
     <x-site::container>
         @if ($settings->footer_company_visible || $footerMenu || $footerBusiness || $hasContact)

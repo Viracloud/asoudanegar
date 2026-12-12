@@ -390,3 +390,9 @@ Vite built successfully. An extension-free Edge run measured the homepage at 100
 The homepage hero shows the original photo orientation in Dari and Pashto. English mirrors the displayed photo horizontally. The CSS rule applies to responsive images, including pictures loaded during a slide change.
 
 Vite built successfully. Edge verified the image orientation on all three preview slides in Dari, Pashto and English at 360, 768, 1024 and 1440 px. Verification for the correction used the public preview without database fixtures.
+
+### Pre-footer email follow-up form
+
+The pre-footer form lets guests request follow-up with a single email address. Submissions use the existing verified-administrator inquiry inbox and optional company notification. The request is stored unread with a localized follow-up subject. The form uses the same throttling and validation protections as the contact page. No schema changes were required.
+
+Edge checked the form in Dari, Pashto and English at 360, 768, 1024 and 1440 px, including keyboard access and server-side validation feedback. A request without a valid origin or token returned HTTP 419. The guarded MariaDB suite passed 192 tests with 3,088 assertions. Vite and PHP syntax checks passed. Browser captures are under `storage/framework/testing/footer-contact/`.

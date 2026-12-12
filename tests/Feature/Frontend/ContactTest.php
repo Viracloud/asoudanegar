@@ -44,13 +44,15 @@ test('localized contact pages keep the form while the homepage links to contact'
     ]);
 
     $this->get('/'.$locale)->assertOk()->assertSee('/'.$locale.'/contact')
+        ->assertSee('action="'.route('frontend.contact.email', ['locale' => $locale]).'"', false)
         ->assertDontSee('class="contact-form"', false)->assertDontSee('Introduction '.$locale);
 
     $this->get('/'.$locale.'/contact')->assertOk()->assertSee('dir="'.$dir.'"', false)
         ->assertSee('Heading '.$locale)->assertSee('Introduction '.$locale)->assertSee('Hours '.$locale)
         ->assertSee('Shared address')->assertSee('tel:+12025550101')->assertSee('mailto:company@example.test')
         ->assertSee('https://wa.me/12025550102')->assertSee('https://www.openstreetmap.org/node/123')
-        ->assertSee('name="_token"', false)->assertSee('/ps/contact')->assertSee('/en/contact')->assertSee('/fa/contact');
+        ->assertSee('name="_token"', false)->assertSee('/ps/contact')->assertSee('/en/contact')->assertSee('/fa/contact')
+        ->assertDontSee('id="footer-contact"', false);
 })->with([['fa', 'rtl'], ['ps', 'rtl'], ['en', 'ltr']]);
 
 test('homepage updates use recent published homepage records and link to their details', function () {
@@ -132,12 +134,47 @@ test('invalid inputs honeypot and any attached files are rejected without flashi
     Mail::assertNothingSent();
 });
 
+test('the footer accepts an email alone and saves an unread follow-up in the private inbox', function () {
+    Mail::fake();
+
+    $this->post('/fa/contact/email', ['email' => 'follow-up@example.test'])
+        ->assertRedirect(route('frontend.home', ['locale' => 'fa']).'#footer-contact')
+        ->assertSessionHas('footer_contact_received');
+
+    $inquiry = Inquiry::sole();
+    expect($inquiry->email)->toBe('follow-up@example.test')
+        ->and($inquiry->locale)->toBe('fa')
+        ->and($inquiry->name)->toBe('')
+        ->and($inquiry->subject)->toBe(__('footer.follow_up_subject', [], 'fa'))
+        ->and($inquiry->read_at)->toBeNull();
+    Mail::assertNothingSent();
+
+    $this->get('/fa')->assertSee(__('footer.cta_received', [], 'fa'))->assertDontSee($inquiry->email);
+    $this->get(route('backend.inquiries.show', $inquiry))->assertRedirect(route('login'));
+    $this->actingAs(contactAdministrator())->get(route('backend.inquiries.show', $inquiry))
+        ->assertOk()->assertSee($inquiry->email);
+});
+
+test('the footer request rejects invalid email and spam in its own error bag', function () {
+    $this->post('/ps/contact/email', [
+        'email' => 'invalid-email',
+        'website' => 'bot',
+        'file' => UploadedFile::fake()->create('unexpected.txt'),
+    ])->assertRedirect(route('frontend.home', ['locale' => 'ps']).'#footer-contact')
+        ->assertSessionHasErrors(['email', 'website', 'attachments'], errorBag: 'footerContact')
+        ->assertSessionMissing('_old_input');
+
+    $this->assertDatabaseCount('inquiries', 0);
+});
+
 test('inquiry submissions are rate limited across locale URLs', function () {
     Mail::fake();
-    foreach (['en', 'ps', 'fa', 'en', 'fa'] as $locale) {
+    foreach (['en', 'ps', 'fa', 'en'] as $locale) {
         $this->post('/'.$locale.'/contact', contactSubmission())->assertRedirect();
     }
+    $this->post('/fa/contact/email', ['email' => 'follow-up@example.test'])->assertRedirect();
     $this->post('/ps/contact', contactSubmission())->assertTooManyRequests();
+    $this->post('/ps/contact/email', ['email' => 'follow-up@example.test'])->assertTooManyRequests();
     $this->assertDatabaseCount('inquiries', 5);
 });
 
