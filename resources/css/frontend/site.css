@@ -396,6 +396,8 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
     object-position: var(--hero-mobile-focal);
 }
 
+.hero__picture:dir(rtl) img { transform: scaleX(-1); }
+
 .hero__slide::before {
     content: "";
     z-index: -1;

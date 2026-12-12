@@ -384,3 +384,9 @@ Chrome checked 31 homepage views at 100% zoom across the two local entry points.
 The owner's latest viewport screenshot shows the header, hero copy and logo clipped along the right edge. The shared container now uses explicit `calc(100% - 2 * gutter)` width with a maximum width, and header items and hero copy have bounded minimum sizing. This replaces the calculated `min()` expression that did not match the reported viewport behavior.
 
 Vite built successfully. An extension-free Edge run measured the homepage at 100% and corresponding 70% zoom viewport dimensions, with no document overflow and centered header and hero containers. The owner screenshot's exact Windows browser state was unavailable for direct inspection, so local acceptance against that window remains pending.
+
+### Hero photo direction by locale
+
+The homepage hero mirrors the displayed photo horizontally in Dari and Pashto. English shows the original orientation. The CSS rule applies to the responsive image, including pictures loaded during a slide change. Uploads and focal-point settings stay intact.
+
+Vite built successfully. Edge verified both the initial and second slide in Dari, Pashto and English at 360, 768, 1024 and 1440 px. The guarded Pest suite stopped before database access because Laravel configuration was cached and the local test password could not be decrypted in this session.
