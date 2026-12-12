@@ -11,19 +11,22 @@ if (hero) {
     const interval = Number(hero.dataset.interval) * 1000;
     let playing = hero.dataset.autoplay === '1' && !motion.matches;
     let current = 0;
+    let request = 0;
     let timer;
     let animation;
 
     function schedule() {
         window.clearTimeout(timer);
+        timer = undefined;
         animation?.cancel();
         if (!playing || document.hidden || motion.matches) return;
 
         animation = progress?.animate?.({ transform: ['scaleX(0)', 'scaleX(1)'] }, interval);
-        timer = window.setTimeout(() => {
-            show(current + 1);
-            schedule();
+        const scheduled = window.setTimeout(async () => {
+            await show(current + 1, false, scheduled);
+            if (timer === scheduled) schedule();
         }, interval);
+        timer = scheduled;
     }
 
     function setPlaying(value) {
@@ -35,7 +38,8 @@ if (hero) {
         schedule();
     }
 
-    function show(index, announce = false) {
+    async function show(index, announce = false, playbackTimer = null) {
+        const requested = ++request;
         const next = (index + slides.length) % slides.length;
         if (next === current) return;
 
@@ -46,6 +50,9 @@ if (hero) {
             picture.querySelector('img').loading = 'eager';
             template.replaceWith(picture);
         }
+        await slide.querySelector('.hero__picture img').decode().catch(() => {});
+        if (requested !== request || (playbackTimer !== null && timer !== playbackTimer)) return;
+
         slides[current].hidden = true;
         slides[current].classList.remove('is-entering');
         slides[current].inert = true;
@@ -69,8 +76,6 @@ if (hero) {
         show(index, true);
     }
 
-    hero.querySelector('[data-hero-previous]').addEventListener('click', () => navigate(current - 1));
-    hero.querySelector('[data-hero-next]').addEventListener('click', () => navigate(current + 1));
     indicators.forEach((indicator, index) => indicator.addEventListener('click', () => navigate(index)));
     playback?.addEventListener('click', () => setPlaying(!playing));
     hero.addEventListener('pointerenter', event => {
@@ -81,11 +86,19 @@ if (hero) {
     });
     controls.addEventListener('keydown', event => {
         const direction = document.documentElement.dir === 'rtl' ? -1 : 1;
-        const destinations = { ArrowLeft: current - direction, ArrowRight: current + direction, Home: 0, End: slides.length - 1 };
+        const index = indicators.indexOf(event.target);
+        if (index === -1) return;
+
+        const destinations = {
+            ArrowLeft: index - direction, ArrowRight: index + direction,
+            ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: slides.length - 1,
+        };
         if (!Object.hasOwn(destinations, event.key)) return;
 
         event.preventDefault();
-        navigate(destinations[event.key]);
+        const next = (destinations[event.key] + slides.length) % slides.length;
+        indicators[next].focus();
+        navigate(next);
     });
     document.addEventListener('visibilitychange', schedule);
     motion.addEventListener('change', () => setPlaying(false));

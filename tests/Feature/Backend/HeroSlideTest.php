@@ -141,6 +141,8 @@ test('public slides are sorted and localized and their images require a publishe
     $this->get('/fa')->assertOk()->assertSeeInOrder(['اسلاید اول', 'اسلاید بعدی'])
         ->assertSee('https://example.test/partner')->assertSee('/fa/hero/images/'.$mobile->id)
         ->assertSee('<template data-hero-picture>', false)->assertSee('data-hero-controls')
+        ->assertSeeInOrder(['aria-controls="hero-slide-1"', '>01</span>', 'aria-controls="hero-slide-2"', '>02</span>'], false)
+        ->assertDontSee('data-hero-previous')->assertDontSee('data-hero-next')
         ->assertSee('خانه')->assertDontSee('frontend.home')->assertDontSee('Draft-only title')->assertDontSee($desktop->path);
     $this->get('/en')->assertOk()->assertSee('Home')->assertSee('<script>Review</script>')->assertDontSee('<script>Review</script>', false);
     $this->get('/ps')->assertOk()->assertSee('کورپاڼه')->assertSee('پښتو سرلیک')->assertSee('href="'.route('frontend.home', 'ps').'#activities"', false);

@@ -285,3 +285,9 @@ Headless Chrome verified icon order and fit at 360, 768, 1024 and 1440 px in Dar
 The top bar scrolls out of view while the main navigation stays at the top of the viewport. The page content keeps its position, and the top bar reappears when scrolling back. Keyboard focus reveals the top bar while it contains the focused control. The mobile menu opens beneath the visible navigation, and anchor offsets use the main navigation height.
 
 Chrome verified the behavior at 360, 768, 1024 and 1440 px in Dari, Pashto and English. The top bar measured 63 px in the two-row mobile layout and 33 px in the single-row layout. The navigation measured 58 px below 1024 px and 66 px from 1024 px. Vite, JavaScript syntax and Git whitespace checks passed. The guarded NavigationTest suite passed 18 tests and 129 assertions.
+
+### Compact hero with numbered slide controls
+
+The hero replaces the arrows and dots with numbered circles. The buttons form a vertical column at the trailing edge on desktop and a horizontal row below the image on mobile. The stage and headline are smaller. On slide changes, the image is decoded before the switch, then the title, description and buttons enter in sequence. Reduced motion shows the slide without effects. The existing CMS images, text, autoplay setting and focal points remain in use.
+
+Chrome verified the layout, image loading, animation order and numbered keyboard navigation at 360, 768, 1024 and 1440 px in Dari, Pashto and English. At 1440 px the preview stage measured 619 px and the heading 64 px. At 360 px they measured 416 px and 24 px. Reduced motion passed in all locales. Vite, PHP and JavaScript syntax, and Git whitespace checks passed. The guarded hero suites passed 14 tests and 154 assertions.
