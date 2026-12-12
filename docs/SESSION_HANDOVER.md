@@ -374,3 +374,9 @@ Chrome verified matching left and right content margins and no document overflow
 At widths of 768 and 900 px, the activity carousel showed fragments of neighboring cards and cut off their titles or actions. It now shows one complete card at a time below 1024 px. The desktop carousel keeps three full slots. Native scrolling, dot buttons and Home/End navigation remain available.
 
 Chrome checked 31 homepage views at 100% zoom across the two local entry points. Once the carousel settled, no cards or page content extended past their visible edges. An earlier run saw intermittent image HTTP 500 responses on the Apache subdirectory URL. Direct image requests and the final browser run completed without errors. The focused MariaDB suite passed 43 tests with 1,591 assertions and Vite built successfully. Evidence is under `storage/framework/testing/home-viewport/`.
+
+### Homepage clipping at normal browser zoom
+
+The owner's latest viewport screenshot shows the header, hero copy and logo clipped along the right edge. The shared container now uses explicit `calc(100% - 2 * gutter)` width with a maximum width, and header items and hero copy have bounded minimum sizing. This replaces the calculated `min()` expression that did not match the reported viewport behavior.
+
+Vite built successfully. An extension-free Edge run measured the homepage at 100% and corresponding 70% zoom viewport dimensions, with no document overflow and centered header and hero containers. The owner screenshot's exact Windows browser state was unavailable for direct inspection, so local acceptance against that window remains pending.
