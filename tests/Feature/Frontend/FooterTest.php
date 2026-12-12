@@ -54,7 +54,10 @@ test('the footer localizes settings and filters unpublished content and unusable
         "footer_contact_heading_$locale" => 'Contact sample',
         "description_$locale" => 'Company introduction',
         "address_$locale" => 'Company address',
+        'phone_primary' => '+1 202 555 0142',
         'email' => 'company@example.test',
+        'map_url' => 'https://www.google.com/maps?q=sample',
+        'contact_map_verified' => true,
         'linkedin_url' => 'https://example.test/company',
         'facebook_url' => 'javascript:alert(1)',
     ]);
@@ -82,10 +85,18 @@ test('the footer localizes settings and filters unpublished content and unusable
     $response = $this->get("/$locale/contact")->assertOk();
     $html = str($response->getContent())->after('<footer class="site-footer"')->before('</footer>')->toString();
     expect($html)->toContain('Quick &lt;sample&gt;', 'Business sample', 'Contact sample', 'Company introduction',
-        'Company address', 'mailto:company@example.test', 'https://example.test/company',
+        'Company address', 'tel:+12025550142', 'mailto:company@example.test', 'https://www.google.com/maps?q=sample',
         'https://example.test/legal', $item["label_$locale"], 'rel="noopener noreferrer"',
         "/$locale/business-areas/area-$locale", "/$locale/services/service-$locale")
         ->not->toContain('draft-area', 'draft-service', 'example.test/disabled', 'javascript:', "/$locale/products");
+
+    $company = str($html)->after('site-footer__company')->before('<nav')->toString();
+    expect($company)->toContain('site-footer__social', 'href="https://example.test/company" aria-label="LinkedIn"')
+        ->not->toContain('aria-label="Facebook"', 'aria-label="Instagram"');
+
+    $contact = str($html)->after('class="site-footer__contact"')->toString();
+    expect($contact)->toContain('site-footer__contact-icon', '<bdi dir="ltr">+1 202 555 0142</bdi>')
+        ->not->toContain('https://example.test/company');
 
     $menu->update(['is_active' => false]);
     $this->get("/$locale/contact")->assertDontSee('footer-quick-heading', false);

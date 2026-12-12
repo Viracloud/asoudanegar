@@ -236,12 +236,12 @@ class HomeController extends Controller
 
         foreach (['phone_primary', 'phone_secondary'] as $field) {
             if ($phone = $settings->$field) {
-                $directContactLinks[$field] = ['label' => $phone, 'href' => 'tel:'.preg_replace('/[^0-9+]/', '', $phone), 'dir' => 'ltr'];
+                $directContactLinks[$field] = ['label' => $phone, 'href' => 'tel:'.preg_replace('/[^0-9+]/', '', $phone), 'dir' => 'ltr', 'icon' => 'phone'];
             }
         }
 
         if ($settings->email) {
-            $directContactLinks['email'] = ['label' => $settings->email, 'href' => 'mailto:'.$settings->email, 'dir' => 'ltr'];
+            $directContactLinks['email'] = ['label' => $settings->email, 'href' => 'mailto:'.$settings->email, 'dir' => 'ltr', 'icon' => 'email'];
         }
 
         $topbarLinks = array_filter([
@@ -249,6 +249,8 @@ class HomeController extends Controller
             'email' => $directContactLinks['email'] ?? null,
         ]);
         $contactLinks = array_values($directContactLinks);
+        $footerContactLinks = $contactLinks;
+        $footerMapLink = null;
         $socialLinks = [
             'facebook' => ['label' => 'Facebook'],
             'instagram' => ['label' => 'Instagram'],
@@ -277,7 +279,16 @@ class HomeController extends Controller
 
                 if (in_array($field, Setting::SOCIAL_URL_FIELDS, true)) {
                     $network = Str::beforeLast($field, '_url');
-                    $socialLinks[$network] = ($socialLinks[$network] ?? []) + $link;
+                    $label = match ($network) {
+                        'linkedin' => 'LinkedIn',
+                        'youtube' => 'YouTube',
+                        default => $link['label'],
+                    };
+                    $socialLinks[$network] = ($socialLinks[$network] ?? ['label' => $label]) + $link;
+                } elseif ($field === 'map_url') {
+                    $footerMapLink = $link;
+                } else {
+                    $footerContactLinks[] = $link + ['icon' => 'website'];
                 }
             }
         }
@@ -287,7 +298,8 @@ class HomeController extends Controller
         $locale = app()->getLocale();
         $brandLogo = $settings->brandLogo($locale);
         $footerLogo = $settings->footer_company_visible ? $settings->brandLogo($locale, dark: true) : null;
-        $hasContact = $settings->footer_contact_visible && (bool) ($address || $contactLinks || $settings->localized('business_hours'));
+        $footerSocialLinks = array_filter($socialLinks, fn (array $link) => isset($link['href']));
+        $hasContact = $settings->footer_contact_visible && (bool) ($address || $footerMapLink || $footerContactLinks || $settings->localized('business_hours'));
         $navigation = $publicNavigation->header($locale, $hasContact);
         $footerMenu = $settings->footer_quick_visible ? $publicNavigation->footer($locale, $hasContact) : [];
         $footerBusiness = [];
@@ -299,7 +311,7 @@ class HomeController extends Controller
             );
         }
 
-        return compact('settings', 'companyName', 'theme', 'brandLogo', 'footerLogo', 'address', 'contactLinks', 'topbarLinks', 'socialLinks', 'navigation', 'hasContact', 'footerMenu', 'footerBusiness');
+        return compact('settings', 'companyName', 'theme', 'brandLogo', 'footerLogo', 'address', 'contactLinks', 'topbarLinks', 'socialLinks', 'navigation', 'hasContact', 'footerMenu', 'footerBusiness', 'footerContactLinks', 'footerMapLink', 'footerSocialLinks');
     }
 
     private function footerDestinations(Builder $query, string $route, string $locale): array

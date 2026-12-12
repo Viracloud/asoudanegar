@@ -1,8 +1,10 @@
 @if ($hasContact && ! request()->routeIs('frontend.contact'))
     <aside class="site-footer-cta" aria-labelledby="site-footer-cta-title">
-        <x-site::container class="site-footer-cta__inner">
-            <h2 id="site-footer-cta-title">{{ __('footer.cta_title') }}</h2>
-            <x-site::button :href="route('frontend.contact', ['locale' => app()->getLocale()])">{{ __('footer.cta_link') }}</x-site::button>
+        <x-site::container>
+            <div class="site-footer-cta__inner">
+                <h2 id="site-footer-cta-title">{{ __('footer.cta_title') }}</h2>
+                <x-site::button :href="route('frontend.contact', ['locale' => app()->getLocale()])">{{ __('footer.cta_link') }}</x-site::button>
+            </div>
         </x-site::container>
     </aside>
 @endif
@@ -11,12 +13,23 @@
         @if ($settings->footer_company_visible || $footerMenu || $footerBusiness || $hasContact)
             <div class="site-footer__grid">
                 @if ($settings->footer_company_visible)
-                    <div>
+                    <div class="site-footer__company">
                         <a @class(['site-footer__brand', 'site-footer__brand--light' => ! $footerLogo['dark']]) aria-label="{{ $companyName }}" href="{{ route('frontend.home', ['locale' => app()->getLocale()]) }}">
                             <x-site::responsive-image :src="$footerLogo['src']" :width="$footerLogo['width']" :height="$footerLogo['height']" :alt="$footerLogo['alt'] ?: $companyName" />
                         </a>
                         @if ($intro = $settings->localized('description'))
-                            <p>{{ $intro }}</p>
+                            <p class="site-footer__intro">{{ $intro }}</p>
+                        @endif
+                        @if ($footerSocialLinks)
+                            <ul class="site-footer__social" aria-label="{{ __('cms.tabs.social') }}" role="list">
+                                @foreach ($footerSocialLinks as $network => $link)
+                                    <li>
+                                        <a href="{{ $link['href'] }}" aria-label="{{ $link['label'] }}">
+                                            <x-site::social-icon :network="$network" />
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
                         @endif
                     </div>
                 @endif
@@ -33,16 +46,7 @@
                     </nav>
                 @endif
                 @if ($hasContact)
-                    <div>
-                        <h2>{{ $settings->localized('footer_contact_heading') ?? __('frontend.contact') }}</h2>
-                        <address>
-                            @if ($address)<p>{{ $address }}</p>@endif
-                            @if ($hours = $settings->localized('business_hours'))<p>{{ $hours }}</p>@endif
-                            @if ($contactLinks)
-                                @include('frontend.partials.footer.links', ['links' => $contactLinks])
-                            @endif
-                        </address>
-                    </div>
+                    @include('frontend.partials.footer.contact')
                 @endif
             </div>
         @endif
