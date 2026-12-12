@@ -49,6 +49,10 @@
         @endif
         <div class="site-footer__bottom">
             <p>© {{ now()->year }} · {{ $settings->localized('footer_copyright') ?? __('footer.rights') }}</p>
+            <a class="site-footer__back-to-top" href="#page-top" aria-label="{{ __('frontend.back_to_top') }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 14 6-6 6 6M12 8v12" /></svg>
+                <span>{{ __('frontend.back_to_top') }}</span>
+            </a>
             @guest
                 <a href="{{ route('login') }}">{{ __('auth.login') }}</a>
             @endguest

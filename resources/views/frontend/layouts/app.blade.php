@@ -9,7 +9,7 @@
             @vite('resources/js/frontend/hero.js')
         @endif
     </head>
-    <body data-theme="{{ $theme }}">
+    <body id="page-top" data-theme="{{ $theme }}">
         <a class="skip-link" href="#main-content">{{ __('frontend.skip_to_content') }}</a>
         @include('frontend.partials.header.index')
         <main id="main-content" tabindex="-1">

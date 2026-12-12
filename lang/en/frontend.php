@@ -3,6 +3,7 @@
 return [
     'home' => 'Home',
     'skip_to_content' => 'Skip to main content',
+    'back_to_top' => 'Back to top',
     'sector' => 'Pharmaceuticals and international trade',
     'activities' => 'Business activities',
     'contact' => 'Contact',
