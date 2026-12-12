@@ -179,17 +179,23 @@ class HomeController extends Controller
         $theme = in_array($settings->brand_preset, Setting::BRAND_PRESETS, true)
             ? $settings->brand_preset
             : 'navy-gold';
-        $contactLinks = [];
+        $directContactLinks = [];
 
         foreach (['phone_primary', 'phone_secondary'] as $field) {
             if ($phone = $settings->$field) {
-                $contactLinks[] = ['label' => $phone, 'href' => 'tel:'.preg_replace('/[^0-9+]/', '', $phone), 'dir' => 'ltr'];
+                $directContactLinks[$field] = ['label' => $phone, 'href' => 'tel:'.preg_replace('/[^0-9+]/', '', $phone), 'dir' => 'ltr'];
             }
         }
 
         if ($settings->email) {
-            $contactLinks[] = ['label' => $settings->email, 'href' => 'mailto:'.$settings->email, 'dir' => 'ltr'];
+            $directContactLinks['email'] = ['label' => $settings->email, 'href' => 'mailto:'.$settings->email, 'dir' => 'ltr'];
         }
+
+        $topbarLinks = array_filter([
+            'phone' => $directContactLinks['phone_primary'] ?? $directContactLinks['phone_secondary'] ?? null,
+            'email' => $directContactLinks['email'] ?? null,
+        ]);
+        $contactLinks = array_values($directContactLinks);
 
         if ($settings->whatsapp) {
             $contactLinks[] = [
@@ -227,7 +233,7 @@ class HomeController extends Controller
             );
         }
 
-        return compact('settings', 'companyName', 'theme', 'brandLogo', 'footerLogo', 'address', 'contactLinks', 'navigation', 'hasContact', 'footerMenu', 'footerBusiness');
+        return compact('settings', 'companyName', 'theme', 'brandLogo', 'footerLogo', 'address', 'contactLinks', 'topbarLinks', 'navigation', 'hasContact', 'footerMenu', 'footerBusiness');
     }
 
     private function footerDestinations(Builder $query, string $route, string $locale): array

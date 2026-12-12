@@ -86,7 +86,7 @@ The additive Phase 05 migrations are `2026_12_03_000000_create_media_table` and 
 |---|---|---|---|
 | Navigation menus | `backend.menus.*`, `Backend/MenuController`, `Backend/SaveMenuRequest` | `Menu`, `menus`, unique identifier and header placement, `MenuPolicy` and verified administrator group | `backend/menus/{index,edit}`, `lang/{fa,ps,en}/navigation.php`, `NavigationTest` |
 | Menu items | `backend.menus.items.*`, `Backend/MenuItemController`, `Backend/SaveMenuItemRequest` | `MenuItem`, `menu_items`, scoped binding, restrictive same-menu parent constraint, transactional `MenuEditor` | `backend/menus/item`, localized fields, parent selector for submenus, aligned status/CTA columns, view/edit/delete actions, responsive RTL/LTR rows and safe deletion in `NavigationTest` |
-| Public header | `frontend.home`, `Frontend/HomeController`, `PublicNavigation` | Resolved, ordered active items and localized fallback, settings-backed branding and contact | `frontend/partials/header`, `resources/js/frontend/navigation.js`, `resources/css/frontend/site.css`, `NavigationTest`, loopback Chrome |
+| Public header | Shared public layout, `Frontend/HomeController`, `PublicNavigation` | A compact navy top bar displays direct phone and email links from General Settings, opposite the language selector. It omits empty contact fields. The main row contains the logo, ordered navigation links and any featured link from the CMS. Both rows follow locale direction. | `frontend/partials/header`, `frontend/components/language-selector`, `resources/js/frontend/navigation.js`, `resources/css/frontend/site.css`, `NavigationTest`, browser verification |
 
 Additive migrations: `2026_12_03_000002_create_menus_table` and `2026_12_03_000003_create_menu_items_table`.
 

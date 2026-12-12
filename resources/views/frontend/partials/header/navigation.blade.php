@@ -1,11 +1,8 @@
 <button type="button" class="site-nav-toggle" data-nav-toggle aria-controls="site-navigation" aria-expanded="false" hidden>
+    <span class="site-nav-toggle__icon" aria-hidden="true"></span>
     {{ __('navigation.toggle') }}
-    <span class="site-nav-chevron" aria-hidden="true"></span>
 </button>
 <nav id="site-navigation" class="site-navigation" aria-label="{{ __('navigation.primary') }}">
-    <div class="site-nav-brand" aria-hidden="true">
-        <x-site::responsive-image :src="$brandLogo['src']" :width="$brandLogo['width']" :height="$brandLogo['height']" alt="" />
-    </div>
     <ul class="site-nav-list">
         @foreach ($navigation as $link)
             <li class="site-nav-item">

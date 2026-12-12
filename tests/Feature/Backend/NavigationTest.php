@@ -171,8 +171,11 @@ test('fallback appears only for an unconfigured header and links to the localize
         ->assertSee('aria-current="page" data-current-page', false)
         ->assertSee('/en#activities')->assertSee('/en/contact')->assertDontSee('/en#site-footer');
 
-    Setting::current()->update(['email' => 'contact@example.test']);
-    $this->get('/ps')->assertSee('/ps/contact')->assertSee('site-nav-link--featured');
+    Setting::current()->update(['phone_primary' => '+93 700 000 000', 'email' => 'contact@example.test']);
+    $this->get('/ps')->assertSee('/ps/contact')->assertSeeInOrder([
+        'site-topbar__contacts', 'tel:+93700000000', 'mailto:contact@example.test',
+        'language-selector', 'site-navbar', 'site-nav-link--featured',
+    ], false);
 
     $menu = navigationMenu();
     $this->get('/en')->assertDontSee('id="site-navigation"', false);
@@ -188,5 +191,7 @@ test('a featured link must be the only featured top-level leaf', function () {
     $featured = $menu->items()->sole();
     $this->post($path, navigationItemData(['parent_id' => $featured->id]))->assertSessionHasErrors('parent_id');
     $this->post($path, navigationItemData(['is_cta' => true]))->assertSessionHasErrors('is_cta');
-    $this->get('/en')->assertSee('site-nav-link--featured');
+    $this->get('/en')->assertSeeInOrder([
+        'language-selector', 'site-navbar', 'id="site-navigation"', 'site-nav-link--featured',
+    ], false);
 });
