@@ -418,3 +418,7 @@ Edge checked all three locales at 360, 768, 1024 and 1440 px, including the long
 ### Footer business link limit
 
 The footer's business and services column displays up to four published links total, ordered by the existing CMS ordering. Drafts and entries without a localized destination remain excluded. The guarded footer suite passed five tests with 150 assertions, including a case with six published destinations.
+
+### Remove footer contact card
+
+The public footer no longer displays its contact card. The company and navigation columns, separate pre-footer email form, header contact links and standalone Contact page remain. Footer regression checks passed in all three locales with 18 Contact and Footer tests and 294 assertions.
