@@ -1068,6 +1068,17 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
     }
     .activities-slider__caption { padding-block: .65rem; }
 }
+
+@media (min-width: 64rem) and (max-width: 90rem) {
+    .site-navbar { gap: .5rem 1rem; }
+    .site-brand { max-inline-size: 9rem; }
+    .site-navigation { flex: 1 1 0; }
+    .site-nav-list { gap: .2rem; }
+    .site-nav-link { padding-inline: .55rem; font-size: .875rem; }
+    .site-brochure { gap: .35rem; padding-inline: .55rem; font-size: .75rem; }
+    .hero__content { padding-inline: clamp(1rem, 3vw, 2.5rem); }
+    .hero__copy { max-inline-size: min(100%, 44rem); }
+}
 @media (min-width: 80rem) {
     .activities-slider__caption { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
 }
