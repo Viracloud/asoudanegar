@@ -169,7 +169,7 @@ Catalog products/categories, slides, business areas, services, quality items, me
 
 | Surface | Existing entry point | Data and checks |
 | --- | --- | --- |
-| Footer headings, visibility and copyright | `backend.settings.edit`, `backend.settings.update` | General Settings → Footer. Company introduction, logo, address, contact and social values come from the existing settings tabs. |
+| Footer headings, visibility and copyright | `backend.settings.edit`, `backend.settings.update` | General Settings → Footer. The email form heading is editable independently in Dari, Pashto and English, with a localized default for blank fields. Company introduction, logo, address, contact and social values come from the existing settings tabs. |
 | Quick links | `backend.menus.*`, `backend.menus.items.*` | Choose the Footer location. The existing hierarchy, sort order, active flags and destination validation apply. Legal links can be entered as verified external URLs. |
 | Public footer | `frontend/partials/footer`, `Frontend/HomeController`, `PublicNavigation`, `resources/css/frontend/site.css` | Responsive brand, navigation and contact columns. Social icons appear under the company introduction and link only to configured destinations. Phone, email, address and verified map links use the shared contact settings. Published business areas and services stay in CMS order. The bottom row centers the copyright and guest login. Regression coverage is in `FooterTest`. |
 

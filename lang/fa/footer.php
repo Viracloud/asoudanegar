@@ -14,6 +14,7 @@ return [
     'follow_up_subject' => 'درخواست پیگیری از وب‌سایت',
     'follow_up_message' => 'بازدیدکننده ایمیل خود را برای پیگیری از طریق فرم بالای پابرگ ثبت کرده است.',
     'fields' => [
+        'footer_follow_up_heading' => 'عنوان فرم ثبت ایمیل',
         'footer_quick_heading' => 'عنوان دسترسی سریع',
         'footer_business_heading' => 'عنوان فعالیت‌ها و خدمات',
         'footer_contact_heading' => 'عنوان تماس',

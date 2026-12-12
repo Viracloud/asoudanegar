@@ -14,6 +14,7 @@ return [
     'follow_up_subject' => 'Website follow-up request',
     'follow_up_message' => 'The visitor left their email address for follow-up using the form above the footer.',
     'fields' => [
+        'footer_follow_up_heading' => 'Email follow-up form heading',
         'footer_quick_heading' => 'Quick links heading',
         'footer_business_heading' => 'Activities and services heading',
         'footer_contact_heading' => 'Contact heading',

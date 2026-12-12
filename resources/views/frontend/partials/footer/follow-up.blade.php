@@ -4,7 +4,7 @@
             <div class="site-footer-cta__intro">
                 <span class="site-footer-cta__icon"><x-site::contact-icon type="email" /></span>
                 <div>
-                    <h2 id="site-footer-cta-title">{{ __('footer.cta_title') }}</h2>
+                    <h2 id="site-footer-cta-title">{{ $settings->localized('footer_follow_up_heading') ?? __('footer.cta_title') }}</h2>
                     <p id="footer-contact-hint">{{ __('footer.cta_hint') }}</p>
                 </div>
             </div>

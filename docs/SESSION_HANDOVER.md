@@ -396,3 +396,9 @@ Vite built successfully. Edge verified the image orientation on all three previe
 The pre-footer form lets guests request follow-up with a single email address. Submissions use the existing verified-administrator inquiry inbox and optional company notification. The request is stored unread with a localized follow-up subject. The form uses the same throttling and validation protections as the contact page. No schema changes were required.
 
 Edge checked the form in Dari, Pashto and English at 360, 768, 1024 and 1440 px, including keyboard access and server-side validation feedback. A request without a valid origin or token returned HTTP 419. The guarded MariaDB suite passed 192 tests with 3,088 assertions. Vite and PHP syntax checks passed. Browser captures are under `storage/framework/testing/footer-contact/`.
+
+### Editable pre-footer form heading
+
+General Settings → Footer now includes the email form heading in the Dari, Pashto and English tabs. Each language can be saved or reset independently. An empty field renders the current translation from the site.
+
+The scoped migration added three nullable `TEXT` columns on verified local MariaDB and preserved the original settings row. Its encrypted database backup was round-trip verified under `storage/app/private/`. The unrelated pending hero migration remained pending. The guarded MariaDB suite passed 193 tests with 3,106 assertions, including the admin form, length validation, save, locale fallback and escaping. Edge verified default and long headings at 360, 768, 1024 and 1440 px in all three public locales. Vite and PHP syntax checks passed.

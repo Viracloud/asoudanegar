@@ -14,6 +14,7 @@ return [
     'follow_up_subject' => 'له وېب‌پاڼې د تعقیب غوښتنه',
     'follow_up_message' => 'لیدونکي خپل برېښنالیک د تعقیب لپاره د پاورقي له پاسه فورمه کې ثبت کړی دی.',
     'fields' => [
+        'footer_follow_up_heading' => 'د برېښنالیک د ثبت فورمې سرلیک',
         'footer_quick_heading' => 'د چټک لاسرسي سرلیک',
         'footer_business_heading' => 'د فعالیتونو او خدمتونو سرلیک',
         'footer_contact_heading' => 'د اړیکې سرلیک',

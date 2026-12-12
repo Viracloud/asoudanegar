@@ -48,6 +48,28 @@ test('administrators manage footer settings and the footer menu through existing
         ->assertDontSee('href="'.route('dashboard').'"', false);
 });
 
+test('the email form heading can be edited or reset independently in each language', function () {
+    $settings = route('backend.settings.update');
+    $headingKey = 'footer_follow_up_heading_fa';
+    $heading = 'Follow-up <sample>';
+
+    $this->actingAs(User::factory()->create(['is_admin' => true]));
+    $this->get(route('backend.settings.edit'))->assertOk()->assertSee('name="'.$headingKey.'"', false);
+    $this->put($settings, ['brand_preset' => 'navy-gold', $headingKey => str_repeat('A', 161)])
+        ->assertSessionHasErrors($headingKey);
+    $this->put($settings, ['brand_preset' => 'navy-gold', $headingKey => $heading, 'footer_follow_up_heading_ps' => 'Follow-up in Pashto'])
+        ->assertRedirect(route('backend.settings.edit'))->assertSessionHasNoErrors();
+
+    $this->get('/fa')->assertSee($heading)->assertDontSee($heading, false);
+    $this->get('/ps')->assertSee('Follow-up in Pashto')->assertDontSee($heading);
+    $this->get('/en')->assertSee(__('footer.cta_title', [], 'en'))->assertDontSee($heading);
+
+    $this->put($settings, ['brand_preset' => 'navy-gold', $headingKey => ''])
+        ->assertRedirect(route('backend.settings.edit'))->assertSessionHasNoErrors();
+    $this->get('/fa')->assertSee(__('footer.cta_title', [], 'fa'));
+    $this->get('/ps')->assertSee('Follow-up in Pashto');
+});
+
 test('the footer localizes settings and filters unpublished content and unusable links', function (string $locale) {
     Setting::current()->update([
         "footer_quick_heading_$locale" => 'Quick <sample>',

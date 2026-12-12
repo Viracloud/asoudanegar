@@ -20,6 +20,7 @@ class Setting extends Model
     ];
 
     public const FOOTER_FIELDS = [
+        'footer_follow_up_heading' => 160,
         'footer_quick_heading' => 160,
         'footer_business_heading' => 160,
         'footer_contact_heading' => 160,
@@ -67,6 +68,7 @@ class Setting extends Model
         'contact_intro_fa', 'contact_intro_ps', 'contact_intro_en',
         'business_hours_fa', 'business_hours_ps', 'business_hours_en',
         'contact_map_verified', 'inquiry_notifications',
+        'footer_follow_up_heading_fa', 'footer_follow_up_heading_ps', 'footer_follow_up_heading_en',
         'footer_quick_heading_fa', 'footer_quick_heading_ps', 'footer_quick_heading_en',
         'footer_business_heading_fa', 'footer_business_heading_ps', 'footer_business_heading_en',
         'footer_contact_heading_fa', 'footer_contact_heading_ps', 'footer_contact_heading_en',

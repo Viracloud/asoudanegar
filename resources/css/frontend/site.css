@@ -1194,7 +1194,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 }
 
 .site-footer-cta__icon svg { inline-size: 55%; }
-.site-footer-cta h2 { font-size: clamp(1.25rem, 2.4vw, 1.85rem); }
+.site-footer-cta h2 { font-size: clamp(1.25rem, 2.4vw, 1.85rem); overflow-wrap: anywhere; }
 .site-footer-cta__intro p { margin-block-start: .35rem; color: var(--muted); }
 
 .site-footer-cta__form {
