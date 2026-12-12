@@ -414,3 +414,7 @@ The scoped migration added six nullable `TEXT` fields to local MariaDB after an 
 The public card uses a compact two-column desktop layout with a small envelope icon, balanced headline wrapping, a pale branded surface and a divider between the copy and form. The input and button share a frame on wider screens and stack on phones. Focus, error and confirmation states have distinct visual treatments.
 
 Edge checked all three locales at 360, 768, 1024 and 1440 px, including the longest permitted copy, keyboard focus and server-side validation feedback. The focused MariaDB suite passed 18 tests with 315 assertions. Vite and Git whitespace checks passed. Screenshots are under `storage/framework/testing/footer-polished-form/`.
+
+### Footer business link limit
+
+The footer's business and services column displays up to four published links total, ordered by the existing CMS ordering. Drafts and entries without a localized destination remain excluded. The guarded footer suite passed five tests with 150 assertions, including a case with six published destinations.

@@ -125,6 +125,14 @@ test('the footer localizes settings and filters unpublished content and unusable
             $model::create($record);
         }
     }
+    foreach ([BusinessArea::class => 'area-extra', Service::class => 'service-extra'] as $model => $name) {
+        $record = ['is_published' => true, 'show_on_homepage' => false, 'display_order' => 1];
+        foreach (['fa', 'ps', 'en'] as $language) {
+            $record += ["title_$language" => "$name $language", "slug_$language" => "$name-$language",
+                "summary_$language" => 'Summary', "description_$language" => '<p>Description</p>'];
+        }
+        $model::create($record);
+    }
 
     $response = $this->get("/$locale/contact")->assertOk();
     $html = str($response->getContent())->after('<footer class="site-footer"')->before('</footer>')->toString();
@@ -132,7 +140,9 @@ test('the footer localizes settings and filters unpublished content and unusable
         'Company address', 'tel:+12025550142', 'mailto:company@example.test', 'https://www.google.com/maps?q=sample',
         'https://example.test/legal', $item["label_$locale"], 'rel="noopener noreferrer"',
         "/$locale/business-areas/area-$locale", "/$locale/services/service-$locale")
-        ->not->toContain('draft-area', 'draft-service', 'example.test/disabled', 'javascript:', "/$locale/products");
+        ->not->toContain('draft-area', 'draft-service', 'area-extra', 'service-extra', 'example.test/disabled', 'javascript:', "/$locale/products");
+    $businessLinks = str($html)->after('<nav aria-labelledby="footer-business-heading">')->before('</nav>')->toString();
+    expect(substr_count($businessLinks, '<li>'))->toBe(4);
 
     $company = str($html)->after('site-footer__company')->before('<nav')->toString();
     expect($company)->toContain('site-footer__social', 'href="https://example.test/company" aria-label="LinkedIn"',

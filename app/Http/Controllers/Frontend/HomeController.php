@@ -308,6 +308,7 @@ class HomeController extends Controller
                 $this->footerDestinations(BusinessArea::query(), 'frontend.business-areas.show', $locale),
                 $this->footerDestinations(Service::query(), 'frontend.services.show', $locale),
             );
+            $footerBusiness = array_slice($footerBusiness, 0, 4);
         }
 
         return compact('settings', 'companyName', 'theme', 'brandLogo', 'footerLogo', 'address', 'contactLinks', 'topbarLinks', 'socialLinks', 'navigation', 'hasContact', 'footerMenu', 'footerBusiness', 'footerContactLinks', 'footerMapLink');
