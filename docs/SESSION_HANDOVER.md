@@ -279,3 +279,9 @@ Local HTTP verified the email and menu placement in all three languages. Headles
 The language selector is followed by a decorative `|` and the Facebook, Instagram, TikTok and X icons. Icons without destinations are non-interactive. The existing General Settings fields provide destinations for Facebook, Instagram, WhatsApp, LinkedIn and YouTube. TikTok and X are display-only in this refinement. No social URLs were entered. The owner-supplied phone number is configured in local General Settings and appeared beside the email during verification.
 
 Headless Chrome verified icon order and fit at 360, 768, 1024 and 1440 px in Dari, Pashto and English. Vite, PHP syntax and Git whitespace checks passed. The guarded NavigationTest suite passed 18 tests and 129 assertions.
+
+### Compact header that collapses on scroll
+
+The top bar scrolls out of view while the main navigation stays at the top of the viewport. The page content keeps its position, and the top bar reappears when scrolling back. Keyboard focus reveals the top bar while it contains the focused control. The mobile menu opens beneath the visible navigation, and anchor offsets use the main navigation height.
+
+Chrome verified the behavior at 360, 768, 1024 and 1440 px in Dari, Pashto and English. The top bar measured 63 px in the two-row mobile layout and 33 px in the single-row layout. The navigation measured 58 px below 1024 px and 66 px from 1024 px. Vite, JavaScript syntax and Git whitespace checks passed. The guarded NavigationTest suite passed 18 tests and 129 assertions.
