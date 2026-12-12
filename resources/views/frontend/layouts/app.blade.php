@@ -16,8 +16,13 @@
             @yield('content')
         </main>
         @include('frontend.partials.footer.index')
-        <a class="back-to-top" href="#page-top" aria-label="{{ __('frontend.back_to_top') }}" aria-hidden="true" tabindex="-1" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 14 6-6 6 6M12 8v12" /></svg>
-        </a>
+        <button class="back-to-top" type="button" data-scroll-progress data-label="{{ __('frontend.back_to_top') }}"
+            aria-label="{{ __('frontend.back_to_top') }}" aria-hidden="true" tabindex="-1" hidden>
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <circle class="back-to-top__track" cx="24" cy="24" r="20" />
+                <circle class="back-to-top__progress" cx="24" cy="24" r="20" />
+                <path class="back-to-top__arrow" d="m18 25 6-6 6 6M24 19v13" />
+            </svg>
+        </button>
     </body>
 </html>

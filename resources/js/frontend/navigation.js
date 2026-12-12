@@ -4,21 +4,32 @@ import './activities-slider.js';
 const backToTop = document.querySelector('.back-to-top');
 
 if (backToTop) {
-    const scrollThreshold = 400;
     let scrollFrame = null;
 
     function updateBackToTop() {
-        const visible = window.scrollY > scrollThreshold;
+        const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollRange > 0 ? Math.min(100, Math.max(0, window.scrollY / scrollRange * 100)) : 0;
+        const visible = window.scrollY > 0;
         backToTop.hidden = !visible;
         backToTop.setAttribute('aria-hidden', String(!visible));
         backToTop.tabIndex = visible ? 0 : -1;
         backToTop.classList.toggle('is-visible', visible);
+        backToTop.querySelector('.back-to-top__progress')?.style.setProperty('stroke-dashoffset', String(125.664 * (1 - progress / 100)));
+        backToTop.setAttribute('aria-label', `${backToTop.dataset.label}, ${Math.round(progress)}%`);
         scrollFrame = null;
     }
 
     window.addEventListener('scroll', () => {
         if (scrollFrame === null) scrollFrame = window.requestAnimationFrame(updateBackToTop);
     }, { passive: true });
+
+    window.addEventListener('resize', () => {
+        if (scrollFrame === null) scrollFrame = window.requestAnimationFrame(updateBackToTop);
+    }, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
 
     updateBackToTop();
 }
