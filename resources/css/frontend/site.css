@@ -138,6 +138,45 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .site-topbar__link:hover { color: var(--surface); text-decoration: underline; }
 .site-topbar__link:focus-visible { outline-color: #f2ca78; outline-offset: 2px; }
 
+.site-topbar__actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: .35rem;
+    max-inline-size: 100%;
+}
+
+.site-topbar__divider { color: #f2ca78; font-family: var(--font-latin); }
+
+.site-topbar__social {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: end;
+    gap: .125rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-topbar__social-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: var(--radius);
+    color: var(--surface);
+}
+
+.site-topbar__social a:hover { color: #f2ca78; background: rgb(255 255 255 / .1); }
+.site-topbar__social a:focus-visible { outline-color: #f2ca78; outline-offset: -1px; }
+.site-topbar__social svg { inline-size: 1.125rem; block-size: 1.125rem; }
+
+@media (width < 40rem) {
+    .site-topbar__inner { grid-template-columns: minmax(0, 1fr); gap: .125rem; }
+}
+
 .site-navbar {
     display: flex;
     flex-wrap: wrap;

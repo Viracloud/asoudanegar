@@ -15,6 +15,24 @@
                 </a>
             @endforeach
         </div>
-        <x-site::language-selector :page-route="$pageRoute ?? 'frontend.home'" :published-parameters="$publishedParameters ?? []" />
+        <div class="site-topbar__actions">
+            <x-site::language-selector :page-route="$pageRoute ?? 'frontend.home'" :published-parameters="$publishedParameters ?? []" />
+            <span class="site-topbar__divider" aria-hidden="true">|</span>
+            <ul class="site-topbar__social" aria-label="{{ __('cms.tabs.social') }}" role="list">
+                @foreach ($socialLinks as $network => $link)
+                    <li>
+                        @isset($link['href'])
+                            <a class="site-topbar__social-icon" href="{{ $link['href'] }}" aria-label="{{ $link['label'] }}">
+                                @include('frontend.partials.header.social-icon', ['network' => $network])
+                            </a>
+                        @else
+                            <span class="site-topbar__social-icon" role="img" aria-label="{{ $link['label'] }}">
+                                @include('frontend.partials.header.social-icon', ['network' => $network])
+                            </span>
+                        @endisset
+                    </li>
+                @endforeach
+            </ul>
+        </div>
     </x-site::container>
 </div>

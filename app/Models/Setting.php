@@ -41,7 +41,9 @@ class Setting extends Model
         'business_hours' => 320,
     ];
 
-    public const URL_FIELDS = ['website_url', 'map_url', 'facebook_url', 'instagram_url', 'linkedin_url', 'youtube_url'];
+    public const SOCIAL_URL_FIELDS = ['facebook_url', 'instagram_url', 'linkedin_url', 'youtube_url'];
+
+    public const URL_FIELDS = ['website_url', 'map_url', ...self::SOCIAL_URL_FIELDS];
 
     public const BRAND_PRESETS = ['navy-gold', 'navy'];
 

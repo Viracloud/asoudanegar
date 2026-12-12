@@ -196,12 +196,19 @@ class HomeController extends Controller
             'email' => $directContactLinks['email'] ?? null,
         ]);
         $contactLinks = array_values($directContactLinks);
+        $socialLinks = [
+            'facebook' => ['label' => 'Facebook'],
+            'instagram' => ['label' => 'Instagram'],
+            'tiktok' => ['label' => 'TikTok'],
+            'x' => ['label' => 'X'],
+        ];
 
         if ($settings->whatsapp) {
-            $contactLinks[] = [
+            $socialLinks['whatsapp'] = [
                 'label' => __('cms.attributes.whatsapp'),
                 'href' => 'https://wa.me/'.preg_replace('/[^0-9]/', '', $settings->whatsapp),
             ];
+            $contactLinks[] = $socialLinks['whatsapp'];
         }
 
         foreach (Setting::URL_FIELDS as $field) {
@@ -212,7 +219,13 @@ class HomeController extends Controller
             }
 
             if (Str::isUrl($url, ['http', 'https'])) {
-                $contactLinks[] = ['label' => $field === 'map_url' ? __('contact.map') : __('cms.attributes.'.$field), 'href' => $url];
+                $link = ['label' => $field === 'map_url' ? __('contact.map') : __('cms.attributes.'.$field), 'href' => $url];
+                $contactLinks[] = $link;
+
+                if (in_array($field, Setting::SOCIAL_URL_FIELDS, true)) {
+                    $network = Str::beforeLast($field, '_url');
+                    $socialLinks[$network] = ($socialLinks[$network] ?? []) + $link;
+                }
             }
         }
 
@@ -233,7 +246,7 @@ class HomeController extends Controller
             );
         }
 
-        return compact('settings', 'companyName', 'theme', 'brandLogo', 'footerLogo', 'address', 'contactLinks', 'topbarLinks', 'navigation', 'hasContact', 'footerMenu', 'footerBusiness');
+        return compact('settings', 'companyName', 'theme', 'brandLogo', 'footerLogo', 'address', 'contactLinks', 'topbarLinks', 'socialLinks', 'navigation', 'hasContact', 'footerMenu', 'footerBusiness');
     }
 
     private function footerDestinations(Builder $query, string $route, string $locale): array

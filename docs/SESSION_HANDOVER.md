@@ -273,3 +273,9 @@ The About section now uses a centered white card on a light gray background. At 
 The navy top bar shows direct contact links opposite the language selector and omits unset contact fields. The white main row holds the logo, centered desktop navigation with a gold active indicator, and the mobile disclosure. The Contact link remains part of the regular menu. The email supplied in the project reference was saved in the previously empty email field of local General Settings. No official phone number was available.
 
 Local HTTP verified the email and menu placement in all three languages. Headless Chrome checked layout, contact placement, the language dropdown and mobile menu keyboard operation at 360, 768, 1024 and 1440 px in Dari, Pashto and English. The browser used an in-memory sample phone number for layout verification. Vite, PHP and JavaScript syntax, and Git whitespace checks passed. The guarded NavigationTest suite passed all 17 tests and 126 assertions.
+
+### Social icons in the public top bar
+
+The language selector is followed by a decorative `|` and the Facebook, Instagram, TikTok and X icons. Icons without destinations are non-interactive. The existing General Settings fields provide destinations for Facebook, Instagram, WhatsApp, LinkedIn and YouTube. TikTok and X are display-only in this refinement. No social URLs were entered. The owner-supplied phone number is configured in local General Settings and appeared beside the email during verification.
+
+Headless Chrome verified icon order and fit at 360, 768, 1024 and 1440 px in Dari, Pashto and English. Vite, PHP syntax and Git whitespace checks passed. The guarded NavigationTest suite passed 18 tests and 129 assertions.

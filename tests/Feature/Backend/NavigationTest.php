@@ -195,3 +195,16 @@ test('a featured link must be the only featured top-level leaf', function () {
         'language-selector', 'site-navbar', 'id="site-navigation"', 'site-nav-link--featured',
     ], false);
 });
+
+test('the top bar renders social icons and links only configured destinations', function () {
+    Setting::current()->update([
+        'facebook_url' => 'https://www.facebook.com/company-example',
+        'instagram_url' => 'javascript:alert(1)',
+    ]);
+
+    $this->get('/en')->assertOk()->assertSeeInOrder([
+        'language-selector', 'aria-hidden="true">|</span>', 'site-topbar__social',
+        'href="https://www.facebook.com/company-example" aria-label="Facebook"',
+        'role="img" aria-label="Instagram"', 'role="img" aria-label="TikTok"', 'role="img" aria-label="X"',
+    ], false)->assertDontSee('javascript:alert(1)', false);
+});
