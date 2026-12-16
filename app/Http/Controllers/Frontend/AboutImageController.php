@@ -12,7 +12,8 @@ class AboutImageController extends Controller
 {
     public function __invoke(string $locale, Media $media, MediaService $service): StreamedResponse
     {
-        abort_unless(AboutCompany::query()->published()->referencesImage($media->id)->exists(), 404);
+        $about = AboutCompany::query()->published()->first();
+        abort_unless($about?->publishesImage($media->id, $locale), 404);
 
         return $service->image($media, public: true);
     }

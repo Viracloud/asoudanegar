@@ -86,3 +86,8 @@
 [data-rich-text] + .tox.tox-tinymce.is-invalid {
     border-color: #dc3545;
 }
+/* About editor section tabs and repeatable content */
+.about-editor-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+.about-editor-tabs[hidden] { display: none; }
+.about-repeater__item { min-width: 0; }
+.about-repeater__item legend { float: none; width: auto; }

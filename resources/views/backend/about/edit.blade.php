@@ -12,57 +12,37 @@
         @method('PUT')
         @include('backend.components.form-heading', ['title' => __('cms.form.edit', ['item' => __('about.title')])])
         <div class="card-body">
-            @php
-                $destinations = ['' => __('hero.no_destination'), 'frontend.about' => __('about.title'), 'frontend.contact' => __('contact.title')];
-                $aboutFieldGroups = [
-                    __('cms.main_details') => ['eyebrow', 'heading'],
-                    __('about.tab_content') => ['about_tab_label', 'introduction', 'vision_tab_label', 'vision', 'contact_tab_label', 'contact_tab_description'],
-                    __('about.statistic_checklist') => ['statistic_label', 'checklist_item_one', 'checklist_item_two', 'checklist_item_three'],
-                    __('about.primary_cta') => ['cta_label'],
-                    __('about.image_overlay') => ['overlay_heading', 'overlay_link_label'],
-                    __('about.full_profile') => ['description', 'mission', 'values'],
-                ];
-            @endphp
-            <section class="card-custom-p mb-4">
-                <h2 class="section-title">{{ __('cms.main_details') }}</h2>
-                <p>{{ __('about.publish_hint') }}</p>
-                <div class="row g-3">
-                @foreach ([
-                    'is_published' => [0 => __('hero.draft'), 1 => __('hero.published')],
-                    'is_visible' => [0 => __('about.hidden'), 1 => __('about.visible')],
-                    'statistic_visible' => [0 => __('about.hidden'), 1 => __('about.visible')],
-                    'cta_destination' => $destinations,
-                    'overlay_destination' => $destinations,
-                ] as $field => $options)
-                    @php($selected = old($field, is_bool($about->$field) ? (int) $about->$field : $about->$field))
-                    <div class="col-12 col-md-6">
-                        <label for="{{ $field }}" class="label-custom">{{ __('about.fields.'.$field) }}</label>
-                        <select id="{{ $field }}" name="{{ $field }}" @class(['form-control-custom', 'is-invalid' => $errors->has($field)])>
-                            @foreach ($options as $value => $label)
-                                <option value="{{ $value }}" @selected((is_scalar($selected) || $selected === null) && (string) $selected === (string) $value)>{{ $label }}</option>
-                            @endforeach
-                        </select>
-                        @error($field)<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    </div>
-                @endforeach
-                @include('backend.components.cms-field', [
-                    'field' => 'statistic_value', 'label' => __('about.fields.statistic_value'),
-                    'value' => $about->statistic_value, 'type' => 'text', 'limit' => 20, 'dir' => 'ltr',
-                    'lang' => config('locales.supported')[app()->getLocale()]['lang'],
-                ])
-                @foreach (\App\Models\AboutCompany::IMAGES as $field)
-                    @include('backend.components.image-upload', ['field' => $field, 'label' => __('about.fields.'.$field), 'value' => $about->$field])
-                @endforeach
+            <div data-about-tabs>
+                <div class="about-editor-tabs mb-4" data-about-tab-list aria-label="{{ __('about.title') }}" hidden>
+                    @foreach (['banner', 'introduction', 'principles', 'why', 'statistics', 'collaboration', 'seo'] as $tab)
+                        <button class="cms-tab" type="button" id="about-tab-{{ $tab }}" aria-controls="about-panel-{{ $tab }}">
+                            {{ __('about.sections.'.$tab) }}
+                        </button>
+                    @endforeach
                 </div>
-            </section>
 
-            @include('backend.components.localized-content-fields', [
-                'prefix' => 'about',
-                'record' => $about,
-                'fields' => \App\Models\AboutCompany::FIELDS,
-                'catalog' => 'about.fields',
-                'fieldGroups' => $aboutFieldGroups,
-            ])
+                <section id="about-panel-banner" data-about-panel>
+                    @include('backend.about.sections.banner')
+                </section>
+                <section id="about-panel-introduction" data-about-panel>
+                    @include('backend.about.sections.introduction')
+                </section>
+                <section id="about-panel-principles" data-about-panel>
+                    @include('backend.about.sections.mission-vision-values')
+                </section>
+                <section id="about-panel-why" data-about-panel>
+                    @include('backend.about.sections.why')
+                </section>
+                <section id="about-panel-statistics" data-about-panel>
+                    @include('backend.about.sections.statistics')
+                </section>
+                <section id="about-panel-collaboration" data-about-panel>
+                    @include('backend.about.sections.collaboration')
+                </section>
+                <section id="about-panel-seo" data-about-panel>
+                    @include('backend.about.sections.seo')
+                </section>
+            </div>
         </div>
         <div class="card-footer"><button class="btn-admin-primary">{{ __('cms.save') }}</button></div>
     </form>

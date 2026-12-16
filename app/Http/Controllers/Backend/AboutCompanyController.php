@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Backend\UpdateAboutCompanyRequest;
 use App\Models\AboutCompany;
 use App\Models\Media;
+use App\Models\Setting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -20,14 +21,32 @@ class AboutCompanyController extends Controller
     {
         Gate::authorize('update', AboutCompany::class);
 
+        $pageCover = Setting::current()->pageCover;
+        if ($pageCover && ($pageCover->deletion_started_at || ! Storage::disk('media')->exists($pageCover->path))) {
+            $pageCover = null;
+        }
+
         return view('backend.about.edit', [
             'about' => AboutCompany::query()->findOrFail(AboutCompany::ID),
+            'pageCover' => $pageCover,
         ]);
     }
 
     public function update(UpdateAboutCompanyRequest $request): RedirectResponse
     {
         $request->saveWithImages(function (array $attributes) {
+            unset($attributes['why_items_present'], $attributes['about_statistics_present']);
+
+            foreach (['why_items', 'about_statistics'] as $field) {
+                if (array_key_exists($field, $attributes)) {
+                    $ignoredFields = $field === 'about_statistics' ? ['visible', 'icon'] : ['visible'];
+                    $attributes[$field] = array_values(array_filter(
+                        $attributes[$field] ?? [],
+                        fn (array $item): bool => collect($item)->except($ignoredFields)->contains(fn ($value) => filled($value))
+                    ));
+                }
+            }
+
             $ids = array_filter(array_intersect_key($attributes, array_flip(AboutCompany::IMAGES)));
 
             DB::transaction(function () use ($attributes, $ids) {
@@ -40,6 +59,18 @@ class AboutCompanyController extends Controller
                 }
 
                 $about = AboutCompany::query()->lockForUpdate()->findOrFail(AboutCompany::ID);
+                foreach ([
+                    'why_items', 'about_statistics', 'mission_icon', 'vision_icon', 'values_icon',
+                    'banner_subtitle_visible', 'introduction_visible', 'introduction_cta_visible',
+                    'principles_visible', 'mission_visible', 'vision_visible', 'values_visible',
+                    'why_visible', 'about_statistics_visible', 'collaboration_visible',
+                    'collaboration_primary_visible', 'collaboration_secondary_visible',
+                ] as $field) {
+                    if (! array_key_exists($field, $attributes)) {
+                        $attributes[$field] = $about->getAttribute($field);
+                    }
+                }
+
                 $about->update($attributes + ['statistic_visible' => false] + array_fill_keys($about->getFillable(), null));
             }, 3);
         });
@@ -52,7 +83,9 @@ class AboutCompanyController extends Controller
         Gate::authorize('update', AboutCompany::class);
 
         return response()->view('backend.about.preview', [
-            'about' => AboutCompany::query()->with(['primaryImage', 'secondaryImage'])->findOrFail(AboutCompany::ID),
+            'about' => AboutCompany::query()->with([
+                'primaryImage', 'secondaryImage', 'bannerImage', 'collaborationImage',
+            ])->findOrFail(AboutCompany::ID),
         ])->header('Cache-Control', 'private, no-store');
     }
 }

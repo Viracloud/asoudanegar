@@ -97,12 +97,91 @@ class HomeController extends Controller
 
     public function about(PublicNavigation $publicNavigation): View
     {
-        $about = AboutCompany::query()->published()->with(['primaryImage', 'secondaryImage'])->firstOrFail();
+        $about = AboutCompany::query()->published()->with([
+            'primaryImage', 'secondaryImage', 'bannerImage', 'collaborationImage',
+        ])->firstOrFail();
+
+        foreach (['primaryImage', 'secondaryImage', 'bannerImage', 'collaborationImage'] as $relation) {
+            $image = $about->getRelation($relation);
+            if ($image && ($image->deletion_started_at || ! Storage::disk('media')->exists($image->path))) {
+                $about->setRelation($relation, null);
+            }
+        }
+
+        $locale = app()->getLocale();
+        $whyItems = collect($about->why_items ?? [])->filter(
+            fn ($item): bool => is_array($item) && ! empty($item['visible']) && filled($item['label_'.$locale] ?? null)
+        )->values();
+        $statistics = collect($about->about_statistics ?? [])->filter(
+            fn ($item): bool => is_array($item) && ! empty($item['visible'])
+                && filled($item['value'] ?? null)
+                && filled($item['label_'.$locale] ?? null)
+        )->map(function (array $item): array {
+            $item['icon'] = in_array($item['icon'] ?? null, AboutCompany::ICONS, true) ? $item['icon'] : 'globe';
+
+            return $item;
+        })->values();
+        $principles = collect(['mission', 'vision', 'values'])->filter(
+            fn (string $field): bool => $about->principles_visible
+                && $about->{$field.'_visible'}
+                && filled($about->localized($field))
+        )->map(fn (string $field): array => [
+            'field' => $field,
+            'title' => $about->localized($field.'_title') ?: __('about.fields.'.$field),
+            'description' => $about->localized($field),
+            'icon' => in_array($about->{$field.'_icon'}, AboutCompany::ICONS, true)
+                ? $about->{$field.'_icon'}
+                : 'diamond',
+        ])->values();
+
+        $bannerTitle = $about->localized('banner_title') ?: __('about.title');
+        $pageBanner = [
+            'title' => $bannerTitle,
+            'subtitle' => $about->banner_subtitle_visible ? $about->localized('banner_subtitle') : null,
+        ];
+        $collaborationImage = $about->collaborationImage ?? $about->secondaryImage;
+        $collaborationButtons = [];
+        foreach (['primary', 'secondary'] as $button) {
+            $label = $about->localized('collaboration_'.$button.'_label');
+            $destination = $about->{'collaboration_'.$button.'_destination'};
+            if ($about->{'collaboration_'.$button.'_visible'} && filled($label)
+                && in_array($destination, AboutCompany::COLLABORATION_LINK_DESTINATIONS, true)) {
+                $collaborationButtons[] = [
+                    'label' => $label,
+                    'destination' => route($destination, ['locale' => $locale]),
+                    'style' => $button,
+                ];
+            }
+        }
+        $introCta = $about->introduction_cta_visible
+            && $about->cta_destination === 'frontend.contact'
+            && filled($about->localized('cta_label'))
+                ? route('frontend.contact', ['locale' => $locale])
+                : null;
 
         return view('frontend.about.index', $this->siteContext($publicNavigation) + [
             'about' => $about,
             'pageRoute' => AboutCompany::PAGE_ROUTE,
-            'pageTitle' => $about->localized('heading'),
+            'pageTitle' => $bannerTitle,
+            'pageBanner' => $pageBanner,
+            'pageBannerImage' => $about->bannerImage,
+            'aboutSections' => [
+                'introduction' => $about->introduction_visible,
+                'principles' => $principles->isNotEmpty(),
+                'why' => $about->why_visible && $about->secondaryImage && filled($about->localized('why_heading')) && $whyItems->isNotEmpty(),
+                'statistics' => $about->about_statistics_visible && $statistics->isNotEmpty(),
+                'collaboration' => $about->collaboration_visible && $collaborationImage
+                    && filled($about->localized('collaboration_heading'))
+                    && filled($about->localized('collaboration_description')),
+            ],
+            'principles' => $principles,
+            'whyItems' => $whyItems,
+            'statistics' => $statistics,
+            'collaborationImage' => $collaborationImage,
+            'collaborationButtons' => $collaborationButtons,
+            'introCta' => $introCta,
+            'seoTitle' => $about->localized('seo_title'),
+            'seoDescription' => $about->localized('seo_description'),
             'publishedParameters' => array_fill_keys(array_keys(config('locales.supported')), []),
         ]);
     }
