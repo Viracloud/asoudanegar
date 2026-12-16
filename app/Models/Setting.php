@@ -59,6 +59,37 @@ class Setting extends Model
         'contact_intro_visible',
     ];
 
+    public const BUSINESS_AREAS_LIST_FIELDS = [
+        'activities_list_eyebrow' => 120,
+        'activities_list_heading' => 160,
+        'activities_list_intro' => 1000,
+    ];
+
+    public const BUSINESS_AREAS_INTRO_FIELDS = [
+        'business_areas_intro_eyebrow' => 120,
+        'business_areas_intro_heading' => 160,
+        'business_areas_intro_description' => 2000,
+        'business_areas_intro_additional_description' => 2000,
+    ];
+
+    public const BUSINESS_AREAS_COLLABORATION_FIELDS = [
+        'business_areas_collaboration_heading' => 160,
+        'business_areas_collaboration_description' => 2000,
+        'business_areas_collaboration_primary_label' => 100,
+        'business_areas_collaboration_secondary_label' => 100,
+    ];
+
+    public const BUSINESS_AREAS_PAGE_FIELDS = [
+        ...self::BUSINESS_AREAS_LIST_FIELDS,
+        ...self::BUSINESS_AREAS_INTRO_FIELDS,
+        ...self::BUSINESS_AREAS_COLLABORATION_FIELDS,
+    ];
+
+    public const BUSINESS_AREAS_MEDIA_FIELDS = [
+        'business_areas_intro_image_id',
+        'business_areas_collaboration_image_id',
+    ];
+
     public const SOCIAL_URL_FIELDS = ['facebook_url', 'instagram_url', 'linkedin_url', 'youtube_url'];
 
     public const URL_FIELDS = ['website_url', 'map_url', ...self::SOCIAL_URL_FIELDS];
@@ -93,6 +124,20 @@ class Setting extends Model
         'quality_intro_fa', 'quality_intro_ps', 'quality_intro_en',
         'contact_heading_fa', 'contact_heading_ps', 'contact_heading_en',
         'contact_intro_fa', 'contact_intro_ps', 'contact_intro_en',
+        'activities_list_eyebrow_fa', 'activities_list_eyebrow_ps', 'activities_list_eyebrow_en',
+        'activities_list_heading_fa', 'activities_list_heading_ps', 'activities_list_heading_en',
+        'activities_list_intro_fa', 'activities_list_intro_ps', 'activities_list_intro_en',
+        'business_areas_intro_eyebrow_fa', 'business_areas_intro_eyebrow_ps', 'business_areas_intro_eyebrow_en',
+        'business_areas_intro_heading_fa', 'business_areas_intro_heading_ps', 'business_areas_intro_heading_en',
+        'business_areas_intro_description_fa', 'business_areas_intro_description_ps', 'business_areas_intro_description_en',
+        'business_areas_intro_additional_description_fa', 'business_areas_intro_additional_description_ps', 'business_areas_intro_additional_description_en',
+        'business_areas_collaboration_heading_fa', 'business_areas_collaboration_heading_ps', 'business_areas_collaboration_heading_en',
+        'business_areas_collaboration_description_fa', 'business_areas_collaboration_description_ps', 'business_areas_collaboration_description_en',
+        'business_areas_collaboration_primary_label_fa', 'business_areas_collaboration_primary_label_ps', 'business_areas_collaboration_primary_label_en',
+        'business_areas_collaboration_secondary_label_fa', 'business_areas_collaboration_secondary_label_ps', 'business_areas_collaboration_secondary_label_en',
+        ...self::BUSINESS_AREAS_MEDIA_FIELDS,
+        'business_areas_collaboration_primary_destination', 'business_areas_collaboration_secondary_destination',
+        'business_areas_introduction_visible', 'business_areas_collaboration_visible',
         'products_heading_fa', 'products_heading_ps', 'products_heading_en',
         'products_intro_fa', 'products_intro_ps', 'products_intro_en',
         'business_hours_fa', 'business_hours_ps', 'business_hours_en',
@@ -114,7 +159,11 @@ class Setting extends Model
         return [
             'hero_autoplay' => 'boolean', 'hero_interval' => 'integer', 'quality_visible' => 'boolean',
             'contact_map_verified' => 'boolean', 'inquiry_notifications' => 'boolean',
-            ...array_fill_keys([...self::FOOTER_VISIBILITY, ...self::COVER_VISIBILITY_FIELDS], 'boolean'),
+            ...array_fill_keys([
+                ...self::FOOTER_VISIBILITY,
+                ...self::COVER_VISIBILITY_FIELDS,
+                'business_areas_introduction_visible', 'business_areas_collaboration_visible',
+            ], 'boolean'),
         ];
     }
 
@@ -129,9 +178,71 @@ class Setting extends Model
         return static::query()->with(['logo', 'logoEn', 'logoRtl', 'logoDarkEn', 'logoDarkRtl', 'favicon'])->findOrFail(self::ID);
     }
 
-    public function localized(string $field): ?string
+    public function localized(string $field, ?string $locale = null): ?string
     {
-        return $this->getAttribute($field.'_'.app()->getLocale());
+        return $this->getAttribute($field.'_'.($locale ?? app()->getLocale()));
+    }
+
+    public function businessAreasIntroductionReady(?string $locale = null): bool
+    {
+        $locale ??= app()->getLocale();
+
+        return $this->business_areas_introduction_visible
+            && filled($this->localized('business_areas_intro_eyebrow', $locale))
+            && filled($this->localized('business_areas_intro_heading', $locale))
+            && filled($this->localized('business_areas_intro_description', $locale))
+            && $this->isAvailableMedia($this->businessAreasIntroImage);
+    }
+
+    public function businessAreasCollaborationReady(?string $locale = null): bool
+    {
+        $locale ??= app()->getLocale();
+
+        return $this->business_areas_collaboration_visible
+            && filled($this->localized('business_areas_collaboration_heading', $locale))
+            && filled($this->localized('business_areas_collaboration_description', $locale))
+            && filled($this->localized('business_areas_collaboration_primary_label', $locale))
+            && in_array(
+                $this->business_areas_collaboration_primary_destination,
+                AboutCompany::COLLABORATION_LINK_DESTINATIONS,
+                true,
+            );
+    }
+
+    public function businessAreasCollaborationSecondaryDestination(?string $locale = null): ?string
+    {
+        $locale ??= app()->getLocale();
+        $destination = $this->business_areas_collaboration_secondary_destination;
+
+        return in_array($destination, AboutCompany::COLLABORATION_LINK_DESTINATIONS, true)
+            && filled($this->localized('business_areas_collaboration_secondary_label', $locale))
+            ? $destination
+            : null;
+    }
+
+    public function publishesBusinessAreasImage(int $mediaId, string $locale): bool
+    {
+        if ((int) $this->business_areas_intro_image_id === $mediaId
+            && $this->businessAreasIntroductionReady($locale)) {
+            return true;
+        }
+
+        return (int) $this->business_areas_collaboration_image_id === $mediaId
+            && $this->businessAreasCollaborationReady($locale)
+            && $this->isAvailableMedia($this->businessAreasCollaborationImage);
+    }
+
+    public function availableBusinessAreasCollaborationImage(): ?Media
+    {
+        $image = $this->businessAreasCollaborationImage;
+
+        return $this->isAvailableMedia($image) ? $image : null;
+    }
+
+    private function isAvailableMedia(?Media $media): bool
+    {
+        return $media !== null && ! $media->deletion_started_at
+            && Storage::disk('media')->exists($media->path);
     }
 
     public function logo(): BelongsTo
@@ -217,6 +328,16 @@ class Setting extends Model
     public function businessAreasCover(): BelongsTo
     {
         return $this->belongsTo(Media::class, 'business_areas_cover_id');
+    }
+
+    public function businessAreasIntroImage(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'business_areas_intro_image_id');
+    }
+
+    public function businessAreasCollaborationImage(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'business_areas_collaboration_image_id');
     }
 
     public function servicesCover(): BelongsTo

@@ -207,6 +207,7 @@ class HomeController extends Controller
     {
         $context = $this->siteContext($navigation);
         $areas = BusinessArea::query()->published()->with('primaryImage')->ordered()->paginate(12);
+        $settings = $context['settings']->load(['businessAreasIntroImage', 'businessAreasCollaborationImage']);
         $pageTitle = $context['settings']->localized('activities_heading') ?: __('business-areas.title');
         $pageSubtitle = $context['settings']->activities_intro_visible
             ? $context['settings']->localized('activities_intro')
@@ -214,6 +215,9 @@ class HomeController extends Controller
 
         return view('frontend.pages.business-areas.index', $context + [
             'areas' => $areas,
+            'businessAreasIntroductionReady' => $settings->businessAreasIntroductionReady(),
+            'businessAreasCollaborationReady' => $settings->businessAreasCollaborationReady(),
+            'businessAreasCollaborationImage' => $settings->availableBusinessAreasCollaborationImage(),
             'pageRoute' => BusinessArea::PAGE_ROUTE,
             'pageTitle' => $pageTitle,
             'pageCover' => $this->pageCover($context['settings'], 'business-areas', $pageTitle, $pageSubtitle),

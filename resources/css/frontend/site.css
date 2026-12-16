@@ -2537,3 +2537,204 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
     .about-statistics__item:not(:last-child) { border-inline-end: 1px solid rgb(255 255 255 / .36); }
     .about-statistics__item:last-child { border-inline-end: 0; }
 }
+
+.business-areas-eyebrow {
+    margin-block-end: .65rem;
+    color: var(--brand-gold);
+    font-size: .875rem;
+    font-weight: 700;
+    letter-spacing: .025em;
+}
+
+.business-areas-introduction {
+    padding-block: clamp(3.5rem, 6vw, 5rem);
+    background: var(--surface);
+}
+
+.business-areas-introduction__layout {
+    display: grid;
+    align-items: center;
+    gap: clamp(2rem, 4vw, 3.75rem);
+}
+
+.business-areas-introduction__copy { min-inline-size: 0; }
+.business-areas-introduction__copy h2 {
+    margin-block-end: 1rem;
+    color: var(--brand-navy);
+    font-size: clamp(2rem, 2.5vw, 2.5rem);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.business-areas-introduction__copy > p:not(.business-areas-eyebrow) {
+    max-inline-size: 66ch;
+    margin-block-start: .85rem;
+    color: var(--ink);
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
+    line-height: 1.85;
+}
+.business-areas-introduction__image,
+.business-areas-collaboration__image {
+    min-inline-size: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: .375rem;
+    background: var(--surface-tint);
+}
+.business-areas-introduction__image { aspect-ratio: 4 / 3; }
+.business-areas-introduction__image img,
+.business-areas-collaboration__image img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.business-areas-listing {
+    padding-block: clamp(3.5rem, 6vw, 5rem);
+    background: var(--surface-tint);
+}
+
+.business-areas-listing__heading {
+    max-inline-size: 62rem;
+    margin: 0 auto clamp(1.75rem, 3.5vw, 2.5rem);
+    text-align: center;
+}
+.business-areas-listing__heading h2 {
+    color: var(--brand-navy);
+    font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.business-areas-listing__heading > p:last-child:not(.business-areas-eyebrow) {
+    max-inline-size: 68ch;
+    margin: .65rem auto 0;
+    color: var(--muted);
+    line-height: 1.75;
+}
+.business-areas-listing__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: clamp(1.25rem, 2vw, 1.75rem);
+}
+.business-area-card {
+    display: flex;
+    min-inline-size: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: .375rem;
+    background: var(--surface);
+    transition: box-shadow 220ms ease;
+}
+.business-area-card__image {
+    aspect-ratio: 5 / 4;
+    margin: 0;
+    overflow: hidden;
+    background: #e8edf1;
+}
+.business-area-card__image img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: transform 320ms ease;
+}
+.business-area-card__body {
+    display: flex;
+    flex: 1;
+    min-inline-size: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: clamp(1.35rem, 2vw, 1.75rem);
+}
+.business-area-card__body h3 {
+    color: var(--brand-navy);
+    font-size: clamp(1.2rem, 1.5vw, 1.45rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.business-area-card__body p {
+    color: var(--muted);
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+.business-area-card__details {
+    min-block-size: 3rem;
+    margin-block-start: auto;
+    border-radius: .25rem;
+    padding-inline: 1.25rem;
+    text-align: start;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .business-area-card:hover,
+    .business-area-card:focus-within { box-shadow: 0 .55rem 1.5rem rgb(4 27 52 / .1); }
+    .business-area-card:hover .business-area-card__image img,
+    .business-area-card:focus-within .business-area-card__image img { transform: scale(1.035); }
+}
+.business-areas-listing__empty { color: var(--muted); text-align: center; }
+
+.business-areas-collaboration { padding-block: clamp(3.5rem, 6vw, 5rem); }
+.business-areas-collaboration__card {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-block-end: 3px solid var(--brand-gold);
+    border-radius: .375rem;
+    background: var(--surface);
+}
+.business-areas-collaboration__copy {
+    display: flex;
+    min-inline-size: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(1.5rem, 3.3vw, 3rem);
+}
+.business-areas-collaboration__copy h2 {
+    margin-block-end: .75rem;
+    color: var(--brand-navy);
+    font-size: clamp(1.75rem, 2.3vw, 2.3rem);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.business-areas-collaboration__copy > p:not(.business-areas-eyebrow) {
+    max-inline-size: 62ch;
+    color: var(--muted);
+    line-height: 1.8;
+}
+.business-areas-collaboration__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-block-start: 1.25rem;
+}
+.business-areas-collaboration__actions .button {
+    min-block-size: 3rem;
+    border-radius: .25rem;
+    padding-inline: 1.25rem;
+}
+.business-areas-collaboration__actions .button--secondary {
+    border-color: var(--brand-gold);
+    color: var(--brand-navy);
+}
+.business-areas-collaboration__image { min-block-size: 13rem; aspect-ratio: 4 / 3; border: 0; border-radius: 0; }
+
+@media (min-width: 40rem) {
+    .business-areas-listing__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 56rem) {
+    .business-areas-introduction__layout { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); }
+    .business-areas-collaboration__card { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); }
+    .business-areas-collaboration__image { block-size: 100%; }
+}
+
+@media (min-width: 64rem) {
+    .business-areas-listing__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .business-area-card,
+    .business-area-card__image img { transition: none; }
+}

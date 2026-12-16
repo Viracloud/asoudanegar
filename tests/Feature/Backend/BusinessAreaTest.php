@@ -107,3 +107,58 @@ test('administrator can manage localized section copy and use the listing in men
     expect($navigation->resolve('route', BusinessArea::PAGE_ROUTE, 'en'))->toBeNull()
         ->and($navigation->resolve('route', BusinessArea::PAGE_ROUTE, 'en', validateOnly: true))->toBe(url('/en/business-areas'));
 });
+
+test('business areas page sections use direct uploads and render only configured localized content', function () {
+    Storage::fake('media');
+    $areaImage = aboutImage('published-area.png');
+    $introUpload = Illuminate\Http\UploadedFile::fake()->image('business-areas-intro.png');
+    $area = BusinessArea::query()->create(businessAreaContent($areaImage->id, [
+        'show_on_homepage' => false,
+        'display_order' => 20,
+    ]));
+
+    $payload = [
+        'activities_intro_visible' => 1,
+        'business_areas_introduction_visible' => 1,
+        'business_areas_collaboration_visible' => 1,
+        'business_areas_collaboration_primary_destination' => 'frontend.contact',
+        'business_areas_collaboration_secondary_destination' => null,
+        'business_areas_intro_image_id_upload' => $introUpload,
+    ];
+    foreach (array_keys(config('locales.supported')) as $locale) {
+        foreach (App\Http\Requests\Backend\UpdateBusinessAreaSectionRequest::FIELDS as $field => $limit) {
+            $payload[$field.'_'.$locale] = null;
+        }
+        $payload['activities_heading_'.$locale] = 'Cover title '.$locale;
+        $payload['activities_intro_'.$locale] = 'Cover subtitle '.$locale;
+        $payload['activities_list_eyebrow_'.$locale] = 'List eyebrow '.$locale;
+        $payload['activities_list_heading_'.$locale] = 'List heading '.$locale;
+        $payload['activities_list_intro_'.$locale] = 'List introduction '.$locale;
+        $payload['business_areas_intro_eyebrow_'.$locale] = 'Introduction eyebrow '.$locale;
+        $payload['business_areas_intro_heading_'.$locale] = 'Introduction heading '.$locale;
+        $payload['business_areas_intro_description_'.$locale] = 'Introduction description '.$locale;
+        $payload['business_areas_collaboration_heading_'.$locale] = 'Collaboration heading '.$locale;
+        $payload['business_areas_collaboration_description_'.$locale] = 'Collaboration description '.$locale;
+        $payload['business_areas_collaboration_primary_label_'.$locale] = 'Contact '.$locale;
+    }
+
+    $this->actingAs(aboutAdmin())->put('/admin/business-areas/section', $payload)->assertSessionHasNoErrors();
+    $settings = App\Models\Setting::query()->findOrFail(App\Models\Setting::ID);
+    expect($settings->business_areas_intro_image_id)->not->toBeNull();
+
+    $response = $this->get('/en/business-areas')->assertOk()
+        ->assertSee('Cover title en')
+        ->assertSee('Introduction heading en')
+        ->assertSee('List heading en')
+        ->assertSee('List introduction en')
+        ->assertSee('Collaboration heading en')
+        ->assertSee('Contact en')
+        ->assertSee(route('frontend.business-areas.show', ['locale' => 'en', 'slug' => $area->slug_en]));
+
+    expect(preg_match_all('/<h1\b/', $response->getContent()))->toBe(1);
+    $this->get(route('frontend.business-areas.image', ['locale' => 'en', 'media' => $settings->business_areas_intro_image_id]))
+        ->assertOk();
+    $this->get('/fa/business-areas')->assertOk()->assertSee('Introduction heading fa');
+    $this->delete('/admin/media/'.$settings->business_areas_intro_image_id)->assertSessionHasErrors('media');
+    $this->get('/en')->assertDontSee('Introduction heading en')->assertDontSee('Collaboration heading en');
+});
