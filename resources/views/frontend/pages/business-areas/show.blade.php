@@ -1,11 +1,10 @@
 @extends('frontend.layouts.app')
 
 @section('content')
-    <article class="about-company about-company--page" aria-labelledby="area-title">
+    <article class="about-company about-company--page" aria-labelledby="page-heading">
         <x-site::container>
             <div class="about-company__split">
                 <div class="about-company__copy">
-                    <h1 id="area-title" class="public-page-title">{{ $pageTitle }}</h1>
                     <p class="about-company__lead">{{ $area->localized('summary') }}</p>
                 </div>
                 @include('frontend.pages.business-areas.image', ['image' => $area->primaryImage, 'eager' => true])

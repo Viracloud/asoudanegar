@@ -22,6 +22,7 @@ return [
     'section' => 'Section content',
     'services_heading' => 'Section heading',
     'services_intro' => 'Section introduction',
+    'services_intro_visible' => 'Show cover subtitle',
     'publish_hint' => 'Publication requires all translations, a unique slug per language and an image.',
     'delete_hint' => 'Permanently delete this service? Its image stays in the media library.',
     'saved' => 'Service changes saved.',

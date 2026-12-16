@@ -1,12 +1,11 @@
 @extends('frontend.layouts.app')
 
 @section('content')
-    <article class="catalog-section" aria-labelledby="product-title">
+    <article class="catalog-section" aria-labelledby="page-heading">
         <x-site::container>
             <header class="catalog-heading">
                 <div>
                     <a href="{{ route('frontend.products.index', ['locale' => app()->getLocale(), 'category' => $product->category->localized('slug')]) }}">{{ $product->category->localized('name') }}</a>
-                    <h1 id="product-title" class="public-page-title">{{ $pageTitle }}</h1>
                     <p class="catalog-copy">{{ $product->localized('summary') }}</p>
                 </div>
             </header>

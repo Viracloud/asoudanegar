@@ -23,6 +23,7 @@ class UpdateServiceSectionRequest extends FormRequest
                 $rules[$field.'_'.$locale] = ['present', 'nullable', 'string', 'max:'.$limit];
             }
         }
+        $rules['services_intro_visible'] = ['required', 'boolean'];
 
         return $rules;
     }

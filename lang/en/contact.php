@@ -42,6 +42,7 @@ return [
         'website' => 'Website',
         'contact_heading' => 'Contact heading',
         'contact_intro' => 'Contact introduction',
+        'contact_intro_visible' => 'Show cover subtitle',
         'business_hours' => 'Business hours',
         'attachment' => 'Attachment',
         'attachments' => 'Attachments',

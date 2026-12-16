@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\AboutCompany;
 use App\Models\BusinessArea;
+use App\Models\Media;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\QualityCommitment;
@@ -135,10 +136,7 @@ class HomeController extends Controller
         ])->values();
 
         $bannerTitle = $about->localized('banner_title') ?: __('about.title');
-        $pageBanner = [
-            'title' => $bannerTitle,
-            'subtitle' => $about->banner_subtitle_visible ? $about->localized('banner_subtitle') : null,
-        ];
+        $pageSubtitle = $about->banner_subtitle_visible ? $about->localized('banner_subtitle') : null;
         $collaborationImage = $about->collaborationImage ?? $about->secondaryImage;
         $collaborationButtons = [];
         foreach (['primary', 'secondary'] as $button) {
@@ -158,13 +156,16 @@ class HomeController extends Controller
             && filled($about->localized('cta_label'))
                 ? route('frontend.contact', ['locale' => $locale])
                 : null;
+        $context = $this->siteContext($publicNavigation);
 
-        return view('frontend.about.index', $this->siteContext($publicNavigation) + [
+        return view('frontend.about.index', $context + [
             'about' => $about,
             'pageRoute' => AboutCompany::PAGE_ROUTE,
             'pageTitle' => $bannerTitle,
-            'pageBanner' => $pageBanner,
-            'pageBannerImage' => $about->bannerImage,
+            'pageCover' => $this->pageCover(
+                $context['settings'], 'about', $bannerTitle, $pageSubtitle, [],
+                $about->bannerImage, 'frontend.about.image'
+            ),
             'aboutSections' => [
                 'introduction' => $about->introduction_visible,
                 'principles' => $principles->isNotEmpty(),
@@ -189,10 +190,15 @@ class HomeController extends Controller
     public function contact(PublicNavigation $navigation): View
     {
         $context = $this->siteContext($navigation);
+        $pageTitle = $context['settings']->localized('contact_heading') ?: __('contact.title');
+        $pageSubtitle = $context['settings']->contact_intro_visible
+            ? $context['settings']->localized('contact_intro')
+            : null;
 
         return view('frontend.pages.contact.index', $context + [
             'pageRoute' => 'frontend.contact',
-            'pageTitle' => $context['settings']->localized('contact_heading') ?? __('contact.title'),
+            'pageTitle' => $pageTitle,
+            'pageCover' => $this->pageCover($context['settings'], 'contact', $pageTitle, $pageSubtitle),
             'publishedParameters' => array_fill_keys(array_keys(config('locales.supported')), []),
         ]);
     }
@@ -201,11 +207,16 @@ class HomeController extends Controller
     {
         $context = $this->siteContext($navigation);
         $areas = BusinessArea::query()->published()->with('primaryImage')->ordered()->paginate(12);
+        $pageTitle = $context['settings']->localized('activities_heading') ?: __('business-areas.title');
+        $pageSubtitle = $context['settings']->activities_intro_visible
+            ? $context['settings']->localized('activities_intro')
+            : null;
 
         return view('frontend.pages.business-areas.index', $context + [
             'areas' => $areas,
             'pageRoute' => BusinessArea::PAGE_ROUTE,
-            'pageTitle' => $context['settings']->localized('activities_heading') ?? __('business-areas.title'),
+            'pageTitle' => $pageTitle,
+            'pageCover' => $this->pageCover($context['settings'], 'business-areas', $pageTitle, $pageSubtitle),
             'publishedParameters' => array_fill_keys(array_keys(config('locales.supported')), []),
         ]);
     }
@@ -215,15 +226,22 @@ class HomeController extends Controller
         $area = BusinessArea::query()->published()->where('slug_'.app()->getLocale(), $slug)
             ->with(['primaryImage', 'secondaryImage'])->firstOrFail();
         abort_unless($area->localized('slug') === $slug, 404);
+        $context = $this->siteContext($navigation);
+        $pageTitle = $area->localized('title') ?: __('business-areas.title');
+        $sectionTitle = $context['settings']->localized('activities_heading') ?: __('business-areas.title');
         $parameters = [];
         foreach (array_keys(config('locales.supported')) as $code) {
             $parameters[$code] = ['slug' => $area->localized('slug', $code)];
         }
 
-        return view('frontend.pages.business-areas.show', $this->siteContext($navigation) + [
+        return view('frontend.pages.business-areas.show', $context + [
             'area' => $area,
             'pageRoute' => 'frontend.business-areas.show',
-            'pageTitle' => $area->localized('title'),
+            'pageTitle' => $pageTitle,
+            'pageCover' => $this->pageCover($context['settings'], 'business-areas', $pageTitle, null, [[
+                'label' => $sectionTitle,
+                'url' => route('frontend.business-areas.index', ['locale' => $locale]),
+            ]]),
             'publishedParameters' => $parameters,
         ]);
     }
@@ -231,11 +249,16 @@ class HomeController extends Controller
     public function services(PublicNavigation $navigation): View
     {
         $context = $this->siteContext($navigation);
+        $pageTitle = $context['settings']->localized('services_heading') ?: __('services.title');
+        $pageSubtitle = $context['settings']->services_intro_visible
+            ? $context['settings']->localized('services_intro')
+            : null;
 
         return view('frontend.pages.services.index', $context + [
             'services' => Service::query()->published()->with('image')->ordered()->paginate(12),
             'pageRoute' => Service::PAGE_ROUTE,
-            'pageTitle' => $context['settings']->localized('services_heading') ?? __('services.title'),
+            'pageTitle' => $pageTitle,
+            'pageCover' => $this->pageCover($context['settings'], 'services', $pageTitle, $pageSubtitle),
             'publishedParameters' => array_fill_keys(array_keys(config('locales.supported')), []),
         ]);
     }
@@ -253,10 +276,18 @@ class HomeController extends Controller
             }
         }
 
-        return view('frontend.pages.services.show', $this->siteContext($navigation) + [
+        $context = $this->siteContext($navigation);
+        $pageTitle = $service->localized('title', $locale) ?: __('services.title');
+        $sectionTitle = $context['settings']->localized('services_heading') ?: __('services.title');
+
+        return view('frontend.pages.services.show', $context + [
             'service' => $service,
             'pageRoute' => 'frontend.services.show',
-            'pageTitle' => $service->localized('title'),
+            'pageTitle' => $pageTitle,
+            'pageCover' => $this->pageCover($context['settings'], 'services', $pageTitle, null, [[
+                'label' => $sectionTitle,
+                'url' => route('frontend.services.index', ['locale' => $locale]),
+            ]]),
             'publishedParameters' => $parameters,
         ]);
     }
@@ -277,10 +308,22 @@ class HomeController extends Controller
             $parameters[$code] = $category ? ['category' => $category->localized('slug', $code)] : [];
         }
 
-        return view('frontend.pages.products.index', $this->siteContext($navigation)
+        $context = $this->siteContext($navigation);
+        $listingTitle = $context['settings']->localized('products_heading') ?: __('catalog.products');
+        $pageTitle = $category?->localized('name', $locale) ?: $listingTitle;
+        $ancestors = $category ? [[
+            'label' => $listingTitle,
+            'url' => route('frontend.products.index', ['locale' => $locale]),
+        ]] : [];
+        $pageSubtitle = ! $category && $context['settings']->products_intro_visible
+            ? $context['settings']->localized('products_intro')
+            : null;
+
+        return view('frontend.pages.products.index', $context
             + compact('products', 'category', 'categories', 'search') + [
                 'pageRoute' => Product::PAGE_ROUTE,
-                'pageTitle' => $category?->localized('name') ?? __('catalog.products'),
+                'pageTitle' => $pageTitle,
+                'pageCover' => $this->pageCover($context['settings'], 'products', $pageTitle, $pageSubtitle, $ancestors),
                 'publishedParameters' => $parameters,
             ]);
     }
@@ -296,10 +339,29 @@ class HomeController extends Controller
             $parameters[$code] = ['slug' => $product->localized('slug', $code)];
         }
 
-        return view('frontend.pages.products.show', $this->siteContext($navigation) + [
+        $context = $this->siteContext($navigation);
+        $listingTitle = $context['settings']->localized('products_heading') ?: __('catalog.products');
+        $ancestors = [[
+            'label' => $listingTitle,
+            'url' => route('frontend.products.index', ['locale' => $locale]),
+        ]];
+        $category = $product->category;
+        if ($category?->is_published && filled($category->localized('name', $locale)) && filled($category->localized('slug', $locale))) {
+            $ancestors[] = [
+                'label' => $category->localized('name', $locale),
+                'url' => route('frontend.products.index', [
+                    'locale' => $locale,
+                    'category' => $category->localized('slug', $locale),
+                ]),
+            ];
+        }
+        $pageTitle = $product->localized('name', $locale) ?: $listingTitle;
+
+        return view('frontend.pages.products.show', $context + [
             'product' => $product,
             'pageRoute' => 'frontend.products.show',
-            'pageTitle' => $product->localized('name'),
+            'pageTitle' => $pageTitle,
+            'pageCover' => $this->pageCover($context['settings'], 'products', $pageTitle, null, $ancestors),
             'publishedParameters' => $parameters,
         ]);
     }
@@ -377,10 +439,6 @@ class HomeController extends Controller
         $locale = app()->getLocale();
         $brandLogo = $settings->brandLogo($locale);
         $footerLogo = $settings->footer_company_visible ? $settings->brandLogo($locale, dark: true) : null;
-        $pageCover = request()->routeIs('frontend.home') ? null : $settings->pageCover;
-        if ($pageCover && ($pageCover->deletion_started_at || ! Storage::disk('media')->exists($pageCover->path))) {
-            $pageCover = null;
-        }
         $hasContact = $settings->footer_contact_visible && (bool) ($address || $footerMapLink || $footerContactLinks || $settings->localized('business_hours'));
         $navigation = $publicNavigation->header($locale, $hasContact);
         $footerMenu = $settings->footer_quick_visible ? $publicNavigation->footer($locale, $hasContact) : [];
@@ -394,7 +452,87 @@ class HomeController extends Controller
             $footerBusiness = array_slice($footerBusiness, 0, 4);
         }
 
-        return compact('settings', 'companyName', 'theme', 'brandLogo', 'footerLogo', 'pageCover', 'address', 'contactLinks', 'topbarLinks', 'socialLinks', 'navigation', 'hasContact', 'footerMenu', 'footerBusiness', 'footerContactLinks', 'footerMapLink');
+        return compact('settings', 'companyName', 'theme', 'brandLogo', 'footerLogo', 'address', 'contactLinks', 'topbarLinks', 'socialLinks', 'navigation', 'hasContact', 'footerMenu', 'footerBusiness', 'footerContactLinks', 'footerMapLink');
+    }
+
+    private function pageCover(
+        Setting $settings,
+        string $module,
+        string $title,
+        ?string $subtitle,
+        array $ancestors = [],
+        ?Media $dedicatedImage = null,
+        ?string $dedicatedRoute = null,
+    ): array {
+        $candidates = [];
+        if ($dedicatedImage && $dedicatedRoute) {
+            $candidates[] = [$dedicatedImage, $dedicatedRoute, ['media' => $dedicatedImage]];
+        }
+
+        [$coverRelation, $coverKind] = match ($module) {
+            'business-areas' => ['businessAreasCover', 'business-areas-cover'],
+            'services' => ['servicesCover', 'services-cover'],
+            'products' => ['productsCover', 'products-cover'],
+            'contact' => ['contactCover', 'contact-cover'],
+            default => [null, null],
+        };
+
+        if ($coverRelation && ($moduleCover = $settings->{$coverRelation})) {
+            $candidates[] = [$moduleCover, 'frontend.branding.image', ['kind' => $coverKind]];
+        }
+        if ($settings->pageCover) {
+            $candidates[] = [$settings->pageCover, 'frontend.branding.image', ['kind' => 'page-cover']];
+        }
+
+        $breadcrumbs = [[
+            'label' => __('frontend.home'),
+            'url' => route('frontend.home', ['locale' => app()->getLocale()]),
+        ], ...$ancestors, ['label' => $title]];
+
+        return [
+            'title' => $title,
+            'subtitle' => filled($subtitle) ? $subtitle : null,
+            'image' => $this->coverImage($candidates),
+            'breadcrumbs' => $breadcrumbs,
+        ];
+    }
+
+    private function coverImage(array $candidates): ?array
+    {
+        foreach ($candidates as [$media, $routeName, $parameters]) {
+            if (! $media instanceof Media || $media->deletion_started_at
+                || ! Storage::disk('media')->exists($media->path)) {
+                continue;
+            }
+
+            return [
+                'src' => route($routeName, ['locale' => app()->getLocale()] + $parameters),
+                'width' => $media->width,
+                'height' => $media->height,
+                'focal_x' => max(0, min(100, (int) ($media->focal_x ?? 50))),
+                'focal_y' => max(0, min(100, (int) ($media->focal_y ?? 50))),
+            ];
+        }
+
+        $fallback = 'assets/frontend/images/industry-1200.jpg';
+        if (! is_file(public_path($fallback))) {
+            return null;
+        }
+
+        $srcset = '';
+        if (is_file(public_path('assets/frontend/images/industry-600.jpg'))) {
+            $srcset = asset('assets/frontend/images/industry-600.jpg').' 600w, ';
+        }
+
+        return [
+            'src' => asset($fallback),
+            'srcset' => $srcset.asset($fallback).' 1200w',
+            'width' => 1200,
+            'height' => 800,
+            'focal_x' => 50,
+            'focal_y' => 50,
+            'caption' => __('frontend.photo_caption'),
+        ];
     }
 
     private function footerDestinations(Builder $query, string $route, string $locale): array

@@ -8,7 +8,7 @@
         @include('backend.components.form-heading', ['title' => __('cms.form.edit', ['item' => __('cms.settings')])])
         <div class="card-header">
             <div data-tab-list aria-label="{{ __('cms.settings') }}" hidden>
-                @foreach (['company', 'branding', 'contact', 'social', 'footer', 'seo'] as $tab)
+                @foreach (['company', 'branding', 'contact', 'social', 'footer', 'seo', 'pages'] as $tab)
                     <button type="button" class="cms-tab" id="tab-{{ $tab }}" aria-controls="panel-{{ $tab }}">
                         {{ $tab === 'footer' ? __('footer.title') : __('cms.tabs.'.$tab) }}
                     </button>
@@ -30,7 +30,9 @@
                 <h3 class="section-title">{{ __('cms.main_details') }}</h3>
                 <div class="row g-3 mb-3">
                     @foreach (\App\Models\Setting::BRAND_MEDIA_FIELDS as $field)
-                        @include('backend.components.image-upload', ['field' => $field, 'value' => $settings->$field])
+                        @if (! in_array($field, \App\Models\Setting::PAGE_COVER_MEDIA_FIELDS, true))
+                            @include('backend.components.image-upload', ['field' => $field, 'value' => $settings->$field])
+                        @endif
                     @endforeach
                     <div class="col-12 col-md-6">
                         <label class="label-custom" for="brand_preset">{{ __('cms.attributes.brand_preset') }}</label>
@@ -43,6 +45,16 @@
                         </select>
                         @error('brand_preset')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
+                </div>
+                <h3 class="section-title">{{ __('cms.page_covers') }}</h3>
+                <div class="row g-3 mb-3">
+                    @foreach (\App\Models\Setting::PAGE_COVER_MEDIA_FIELDS as $field)
+                        @include('backend.components.image-upload', [
+                            'field' => $field,
+                            'value' => $settings->$field,
+                            'focalPointEditable' => true,
+                        ])
+                    @endforeach
                 </div>
                 <div class="mb-3">
                     <label class="label-custom" for="brochure_upload">{{ __('cms.brochure') }}</label>
@@ -69,6 +81,13 @@
                     'fields' => \App\Models\Setting::CONTACT_FIELDS,
                     'fieldLabels' => __('contact.fields'),
                 ])
+                <div class="form-check mb-3">
+                    <input type="hidden" name="contact_intro_visible" value="0">
+                    <input type="checkbox" class="form-check-input" id="contact_intro_visible" name="contact_intro_visible" value="1"
+                        @checked(old('contact_intro_visible', $settings->contact_intro_visible))>
+                    <label class="form-check-label" for="contact_intro_visible">{{ __('contact.fields.contact_intro_visible') }}</label>
+                    @error('contact_intro_visible')<div class="text-danger">{{ $message }}</div>@enderror
+                </div>
 
                 <h3 class="section-title">{{ __('cms.main_details') }}</h3>
                 <div class="row g-3 mb-3">
@@ -131,6 +150,23 @@
                 @include('backend.components.localized-fields', [
                     'record' => $settings, 'fields' => \Illuminate\Support\Arr::only(\App\Models\Setting::LOCALIZED_FIELDS, ['seo_title', 'seo_description']),
                 ])
+            </section>
+            <section id="panel-pages" class="card-custom-p mb-4">
+                <h2 class="section-title">{{ __('cms.tabs.pages') }}</h2>
+                <p class="text-muted">{{ __('cms.page_cover_text_hint') }}</p>
+                <h3 class="section-title">{{ __('catalog.products') }}</h3>
+                @include('backend.components.localized-fields', [
+                    'record' => $settings,
+                    'fields' => \App\Models\Setting::PRODUCT_PAGE_FIELDS,
+                    'fieldLabels' => __('cms.attributes'),
+                ])
+                <div class="form-check mb-3">
+                    <input type="hidden" name="products_intro_visible" value="0">
+                    <input type="checkbox" class="form-check-input" id="products_intro_visible" name="products_intro_visible" value="1"
+                        @checked(old('products_intro_visible', $settings->products_intro_visible))>
+                    <label class="form-check-label" for="products_intro_visible">{{ __('cms.attributes.products_intro_visible') }}</label>
+                    @error('products_intro_visible')<div class="text-danger">{{ $message }}</div>@enderror
+                </div>
             </section>
         </div>
         <div class="card-footer">

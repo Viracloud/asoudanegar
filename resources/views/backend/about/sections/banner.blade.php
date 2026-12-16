@@ -11,6 +11,7 @@
     <div class="row g-3 mb-4">
         @include('backend.components.image-upload', [
             'field' => 'banner_image_id', 'label' => __('about.fields.banner_image_id'), 'value' => $about->banner_image_id,
+            'focalPointEditable' => true,
         ])
     </div>
     @include('backend.components.localized-content-fields', [

@@ -47,6 +47,18 @@ class Setting extends Model
         'business_hours' => 320,
     ];
 
+    public const PRODUCT_PAGE_FIELDS = [
+        'products_heading' => 160,
+        'products_intro' => 500,
+    ];
+
+    public const COVER_VISIBILITY_FIELDS = [
+        'activities_intro_visible',
+        'services_intro_visible',
+        'products_intro_visible',
+        'contact_intro_visible',
+    ];
+
     public const SOCIAL_URL_FIELDS = ['facebook_url', 'instagram_url', 'linkedin_url', 'youtube_url'];
 
     public const URL_FIELDS = ['website_url', 'map_url', ...self::SOCIAL_URL_FIELDS];
@@ -57,7 +69,17 @@ class Setting extends Model
 
     public const LOCALIZED_LOGO_FIELDS = ['logo_en_id', 'logo_rtl_id', 'logo_dark_en_id', 'logo_dark_rtl_id'];
 
-    public const BRAND_MEDIA_FIELDS = ['logo_id', ...self::LOCALIZED_LOGO_FIELDS, 'favicon_id', 'page_cover_id'];
+    public const PAGE_COVER_MEDIA_FIELDS = [
+        'page_cover_id',
+        'business_areas_cover_id',
+        'services_cover_id',
+        'products_cover_id',
+        'contact_cover_id',
+    ];
+
+    public const BRAND_MEDIA_FIELDS = [
+        'logo_id', ...self::LOCALIZED_LOGO_FIELDS, 'favicon_id', ...self::PAGE_COVER_MEDIA_FIELDS,
+    ];
 
     protected $fillable = [
         'company_name_fa', 'company_name_ps', 'company_name_en',
@@ -71,8 +93,11 @@ class Setting extends Model
         'quality_intro_fa', 'quality_intro_ps', 'quality_intro_en',
         'contact_heading_fa', 'contact_heading_ps', 'contact_heading_en',
         'contact_intro_fa', 'contact_intro_ps', 'contact_intro_en',
+        'products_heading_fa', 'products_heading_ps', 'products_heading_en',
+        'products_intro_fa', 'products_intro_ps', 'products_intro_en',
         'business_hours_fa', 'business_hours_ps', 'business_hours_en',
         'contact_map_verified', 'inquiry_notifications',
+        ...self::COVER_VISIBILITY_FIELDS,
         'footer_follow_up_heading_fa', 'footer_follow_up_heading_ps', 'footer_follow_up_heading_en',
         'footer_follow_up_description_fa', 'footer_follow_up_description_ps', 'footer_follow_up_description_en',
         'footer_follow_up_button_label_fa', 'footer_follow_up_button_label_ps', 'footer_follow_up_button_label_en',
@@ -89,7 +114,7 @@ class Setting extends Model
         return [
             'hero_autoplay' => 'boolean', 'hero_interval' => 'integer', 'quality_visible' => 'boolean',
             'contact_map_verified' => 'boolean', 'inquiry_notifications' => 'boolean',
-            ...array_fill_keys(self::FOOTER_VISIBILITY, 'boolean'),
+            ...array_fill_keys([...self::FOOTER_VISIBILITY, ...self::COVER_VISIBILITY_FIELDS], 'boolean'),
         ];
     }
 
@@ -187,5 +212,25 @@ class Setting extends Model
     public function pageCover(): BelongsTo
     {
         return $this->belongsTo(Media::class, 'page_cover_id');
+    }
+
+    public function businessAreasCover(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'business_areas_cover_id');
+    }
+
+    public function servicesCover(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'services_cover_id');
+    }
+
+    public function productsCover(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'products_cover_id');
+    }
+
+    public function contactCover(): BelongsTo
+    {
+        return $this->belongsTo(Media::class, 'contact_cover_id');
     }
 }

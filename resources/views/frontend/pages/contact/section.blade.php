@@ -1,8 +1,7 @@
-<section id="contact" class="contact-section" aria-labelledby="contact-title">
+<section id="contact" class="contact-section" aria-labelledby="page-heading">
     <x-site::container class="contact-layout">
         <div class="contact-information">
-            <h1 id="contact-title" class="public-page-title">{{ $pageTitle }}</h1>
-            @if ($intro = $settings->localized('contact_intro'))
+            @if (! $settings->contact_intro_visible && ($intro = $settings->localized('contact_intro')))
                 <p class="contact-copy">{{ $intro }}</p>
             @endif
             @if ($address)

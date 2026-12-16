@@ -14,15 +14,7 @@
         @include('frontend.partials.header.index')
         <main id="main-content" tabindex="-1">
             @if (($pageRoute ?? 'frontend.home') !== 'frontend.home')
-                <div class="page-cover-wrap">
-                    @include('frontend.partials.page-cover')
-                    @unless (isset($pageBanner))
-                        @include('frontend.partials.page-breadcrumb')
-                    @endunless
-                </div>
-                @unless (isset($pageBanner))
-                    <h1 class="page-title-sr" id="page-heading">{{ $pageTitle ?? __('frontend.home') }}</h1>
-                @endunless
+                @include('frontend.partials.page-cover')
             @endif
             @yield('content')
         </main>

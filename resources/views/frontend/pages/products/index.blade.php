@@ -1,22 +1,18 @@
 @extends('frontend.layouts.app')
 
 @section('content')
-    <section class="catalog-section" aria-labelledby="catalog-title">
+    <section class="catalog-section" aria-labelledby="page-heading">
         <x-site::container>
-            <header class="catalog-heading public-page-heading">
-                <div>
-                    @if ($category)
-                        <a href="{{ route('frontend.products.index', app()->getLocale()) }}">{{ __('catalog.products') }}</a>
-                    @endif
-                    <h1 id="catalog-title">{{ $pageTitle }}</h1>
-                    @if ($category)
+            @if ($category && ($category->image || $category->localized('description')))
+                <header class="catalog-heading">
+                    @if ($category->localized('description'))
                         <p class="catalog-copy">{{ $category->localized('description') }}</p>
                     @endif
-                </div>
-                @if ($category?->image)
+                    @if ($category->image)
                     @include('frontend.pages.products.image', ['image' => $category->image])
-                @endif
-            </header>
+                    @endif
+                </header>
+            @endif
             <form class="catalog-filters" method="GET" action="{{ route('frontend.products.index', app()->getLocale()) }}">
                 <label for="product-search">
                     {{ __('catalog.search') }}

@@ -50,6 +50,13 @@
         @include('backend.components.form-heading', ['title' => __('cms.form.edit', ['item' => __('business-areas.section')])])
         <div class="card-body">
             @include('backend.business-areas.localized-fields', ['record' => $settings, 'fields' => \App\Http\Requests\Backend\UpdateBusinessAreaSectionRequest::FIELDS])
+            <div class="form-check mb-3">
+                <input type="hidden" name="activities_intro_visible" value="0">
+                <input type="checkbox" class="form-check-input" id="activities_intro_visible" name="activities_intro_visible" value="1"
+                    @checked(old('activities_intro_visible', $settings->activities_intro_visible))>
+                <label class="form-check-label" for="activities_intro_visible">{{ __('business-areas.activities_intro_visible') }}</label>
+                @error('activities_intro_visible')<div class="text-danger">{{ $message }}</div>@enderror
+            </div>
         </div>
         <div class="card-footer"><button class="btn-admin-primary">{{ __('cms.save') }}</button></div>
     </form>

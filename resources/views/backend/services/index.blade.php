@@ -50,6 +50,13 @@
         @include('backend.components.form-heading', ['title' => __('cms.form.edit', ['item' => __('services.section')])])
         <div class="card-body">
             @include('backend.components.localized-content-fields', ['prefix' => 'service', 'catalog' => 'services', 'titleKey' => 'service_title', 'record' => $settings, 'fields' => \App\Http\Requests\Backend\UpdateServiceSectionRequest::FIELDS])
+            <div class="form-check mb-3">
+                <input type="hidden" name="services_intro_visible" value="0">
+                <input type="checkbox" class="form-check-input" id="services_intro_visible" name="services_intro_visible" value="1"
+                    @checked(old('services_intro_visible', $settings->services_intro_visible))>
+                <label class="form-check-label" for="services_intro_visible">{{ __('services.services_intro_visible') }}</label>
+                @error('services_intro_visible')<div class="text-danger">{{ $message }}</div>@enderror
+            </div>
         </div>
         <div class="card-footer"><button class="btn-admin-primary">{{ __('cms.save') }}</button></div>
     </form>

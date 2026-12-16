@@ -45,6 +45,9 @@ Phase approval does not override sandbox controls, tool approvals or filesystem 
 ## Mandatory directory contract
 Follow the frontend/backend separation in docs/PROJECT_ARCHITECTURE.md and update docs/MODULE_MAP.md each phase. Existing Breeze files are explicit location exceptions.
 
+## Shared internal page cover
+Every existing and future public internal content page must reuse `resources/views/frontend/partials/page-cover.blade.php` through the shared frontend layout. Only localized page content, published record titles, hierarchy breadcrumbs, and supported image/focal point may vary. Keep the cover markup, typography, overlay, gold border, and responsive behavior centralized in that partial and `resources/css/frontend/site.css`.
+
 ## V3 admin template rule
 For template work, read docs/ADMIN_TEMPLATE_INTEGRATION.md. Project root C:/xampp/htdocs/asoudanegar/. Use resources/views/admin-panel/ as reference and extract required static assets to public/assets/backend/ and operational Blade views to resources/views/backend/. Preserve the original source and maintain docs/ADMIN_TEMPLATE_MAP.md during template integration.
 

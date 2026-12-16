@@ -1,11 +1,10 @@
 @extends('frontend.layouts.app')
 
 @section('content')
-    <article class="services-section" aria-labelledby="service-title">
+    <article class="services-section" aria-labelledby="page-heading">
         <x-site::container>
             <header class="service-detail__heading">
                 <x-site::button :href="route('frontend.services.index', app()->getLocale())" variant="secondary">{{ __('services.back') }}</x-site::button>
-                <h1 id="service-title" class="public-page-title">{{ $pageTitle }}</h1>
                 <p>{{ $service->localized('summary') }}</p>
             </header>
             <div class="service-detail__body">

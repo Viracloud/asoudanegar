@@ -1,6 +1,13 @@
-<nav @class(['page-breadcrumb', 'page-breadcrumb--about' => $aboutBanner ?? false]) aria-label="{{ __('frontend.breadcrumb') }}">
+<nav class="page-breadcrumb" aria-label="{{ __('frontend.breadcrumb') }}">
     <ol>
-        <li><a href="{{ route('frontend.home', ['locale' => app()->getLocale()]) }}">{{ __('frontend.home') }}</a></li>
-        <li aria-current="page">{{ $pageTitle ?? __('frontend.home') }}</li>
+        @foreach ($breadcrumbs as $breadcrumb)
+            <li>
+                @if (! $loop->last && isset($breadcrumb['url']))
+                    <a href="{{ $breadcrumb['url'] }}">{{ $breadcrumb['label'] }}</a>
+                @else
+                    <span aria-current="page">{{ $breadcrumb['label'] }}</span>
+                @endif
+            </li>
+        @endforeach
     </ol>
 </nav>

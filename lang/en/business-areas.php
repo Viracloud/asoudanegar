@@ -22,6 +22,7 @@ return [
     'section' => 'Section content',
     'activities_heading' => 'Section heading',
     'activities_intro' => 'Section introduction',
+    'activities_intro_visible' => 'Show cover subtitle',
     'publish_hint' => 'Publication requires all translations, a unique slug per language and a primary image.',
     'delete_hint' => 'Permanently delete this business area? Its images stay in the media library.',
     'saved' => 'Business area changes saved.',

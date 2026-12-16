@@ -23,6 +23,7 @@ class UpdateBusinessAreaSectionRequest extends FormRequest
                 $rules[$field.'_'.$locale] = ['present', 'nullable', 'string', 'max:'.$limit];
             }
         }
+        $rules['activities_intro_visible'] = ['required', 'boolean'];
 
         return $rules;
     }

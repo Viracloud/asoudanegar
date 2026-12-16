@@ -42,6 +42,7 @@ return [
         'website' => 'وېبپاڼه',
         'contact_heading' => 'د اړیکې برخې سرلیک',
         'contact_intro' => 'د اړیکې برخې پېژندنه',
+        'contact_intro_visible' => 'د پوښ فرعي سرلیک ښکاره کول',
         'business_hours' => 'کاري ساعتونه',
         'attachment' => 'ضمیمه',
         'attachments' => 'ضمیمې',

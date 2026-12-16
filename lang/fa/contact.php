@@ -42,6 +42,7 @@ return [
         'website' => 'وب‌سایت',
         'contact_heading' => 'عنوان بخش تماس',
         'contact_intro' => 'متن معرفی بخش تماس',
+        'contact_intro_visible' => 'نمایش زیرعنوان کاور',
         'business_hours' => 'ساعات کاری',
         'attachment' => 'پیوست',
         'attachments' => 'پیوست‌ها',

@@ -1,11 +1,10 @@
 @extends('frontend.layouts.app')
 
 @section('content')
-    <section class="home-activities" aria-labelledby="activities-title">
+    <section class="home-activities" aria-labelledby="page-heading">
         <x-site::container>
             <header class="public-page-heading">
-                <h1 id="activities-title">{{ $pageTitle }}</h1>
-                @if ($intro = $settings->localized('activities_intro'))
+                @if (! $settings->activities_intro_visible && ($intro = $settings->localized('activities_intro')))
                     <p class="business-area-intro">{{ $intro }}</p>
                 @endif
             </header>

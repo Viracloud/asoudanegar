@@ -39,6 +39,10 @@ class UpdateSettingRequest extends ContentImageRequest
             $rules[$field] = ['sometimes', 'boolean'];
         }
 
+        foreach (Setting::COVER_VISIBILITY_FIELDS as $field) {
+            $rules[$field] = ['sometimes', 'boolean'];
+        }
+
         foreach (Setting::PHONE_FIELDS as $field) {
             $rules[$field] = ['nullable', 'string', 'max:32', 'regex:/\A\+?[0-9][0-9 ()-]{4,30}[0-9]\z/'];
         }
@@ -53,7 +57,7 @@ class UpdateSettingRequest extends ContentImageRequest
         $rules['map_url'][] = 'required_if:contact_map_verified,1,true';
         $rules['email'][] = 'required_if:inquiry_notifications,1,true';
 
-        foreach (Setting::LOCALIZED_FIELDS + Setting::CONTACT_FIELDS + Setting::FOOTER_FIELDS as $field => $limit) {
+        foreach (Setting::LOCALIZED_FIELDS + Setting::CONTACT_FIELDS + Setting::PRODUCT_PAGE_FIELDS + Setting::FOOTER_FIELDS as $field => $limit) {
             $keys = array_map(fn ($locale) => "{$field}_{$locale}", array_keys(config('locales.supported')));
             foreach ($keys as $key) {
                 $others = implode(',', array_diff($keys, [$key]));
