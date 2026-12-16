@@ -1,4 +1,12 @@
 @font-face {
+    font-family: "Iranian Sans";
+    src: url("./fonts/Iranian Sans.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
     font-family: "Noto Sans";
     src: url("./fonts/noto-sans.woff2") format("woff2");
     font-style: normal;
@@ -18,7 +26,7 @@
 :root {
     color-scheme: light;
     --font-latin: "Noto Sans", Arial, sans-serif;
-    --font-arabic: "Noto Sans Arabic", "Noto Sans", Tahoma, sans-serif;
+    --font-arabic: "Iranian Sans", "Noto Sans Arabic", "Noto Sans", Tahoma, sans-serif;
     --brand-navy: #062d59;
     --brand-gold: #b88728;
     --accent-ink: #75500b;
