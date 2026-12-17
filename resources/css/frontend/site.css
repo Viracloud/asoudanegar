@@ -856,7 +856,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .page-cover {
     position: relative;
     display: flex;
-    min-block-size: 12.5rem;
+    min-block-size: 11.25rem;
     block-size: auto;
     margin: 0;
     overflow: hidden;
@@ -904,7 +904,7 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
     display: flex;
     flex: 1 1 auto;
     align-items: center;
-    padding-block: clamp(1.5rem, 3.5vw, 2.5rem);
+    padding-block: clamp(1.25rem, 3vw, 2rem);
     color: #fff;
 }
 
@@ -970,12 +970,12 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .page-breadcrumb a:focus-visible { outline: 2px solid #f0b647; outline-offset: 3px; }
 
 @media (min-width: 40rem) {
-    .page-cover { min-block-size: 15.625rem; }
+    .page-cover { min-block-size: 14rem; }
     .page-cover__copy h1 { font-size: 2.25rem; }
 }
 
 @media (min-width: 64rem) {
-    .page-cover { min-block-size: 18.75rem; }
+    .page-cover { min-block-size: 17rem; }
     .page-cover__copy h1 { font-size: clamp(2.75rem, 3.2vw, 3rem); }
 }
 

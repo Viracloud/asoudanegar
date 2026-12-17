@@ -568,3 +568,9 @@ Verified administrators now use the shared Arefin dashboard layout at `/profile`
 Edge signed in with a synthetic administrator on the guarded loopback test schema and verified the page in Dari, Pashto and English at 360, 768, 1024 and 1440 CSS pixels. The fields fit the viewport and the existing password validation appeared beside the current-password field. The test server was stopped and its synthetic account removed.
 
 The guarded account, authentication and locale suites passed 56 tests and 1,859 assertions. The locale check caught missing placeholders in the Dari and Pashto conditional-required message. Both translations now retain the rule placeholders. PHP syntax, Blade compilation, Vite and Git whitespace checks passed.
+
+## Compact internal page covers — 2026-12-17
+
+The shared cover uses minimum heights of 180 px on mobile, 224 px on tablet and 272 px on desktop. Its vertical padding is smaller, and the cover can expand to fit longer titles and subtitles. The CSS change applies to all pages that use the shared cover.
+
+Edge passed 72 checks across About, Contact, Business Areas and Products listings and representative detail pages in Dari, Pashto and English at 360, 768, 1024 and 1440 CSS pixels. The cover images loaded, the title and breadcrumb fit inside the cover, and the pages had no horizontal overflow. Vite and Git whitespace checks passed.
