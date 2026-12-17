@@ -14,11 +14,11 @@
                 @include('frontend.pages.business-areas.image', ['image' => $area->primaryImage])
                 <div class="activities-slider__caption">
                     <div class="activities-slider__copy">
-                        <h3>{{ $area->localized('title') }}</h3>
-                        <p>{{ $area->localized('summary') }}</p>
+                        <h3 class="content-preview content-preview--2">{{ $area->localized('title') }}</h3>
+                        <x-site::content-preview :summary="$area->localized('summary')" :description="$area->localized('description')" />
                     </div>
                     <x-site::button class="activities-slider__details" :href="route('frontend.business-areas.show', ['locale' => app()->getLocale(), 'slug' => $area->localized('slug')])"
-                        :aria-label="__('business-areas.details').' '.$area->localized('title')">{{ __('business-areas.details') }}</x-site::button>
+                        :aria-label="__('frontend.read_more').' '.$area->localized('title')">{{ __('frontend.read_more') }}</x-site::button>
                 </div>
             </article>
         @endforeach

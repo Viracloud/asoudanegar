@@ -7,8 +7,19 @@
         <ul class="quality-section__list">
             @foreach ($qualityItems as $item)
                 <li class="quality-section__item">
-                    <h3>{{ $item->localized('title') }}</h3>
-                    <p>{{ $item->localized('description') }}</p>
+                    <h3 id="quality-item-{{ $item->id }}">{{ $item->localized('title') }}</h3>
+                    @if ($description = $item->localized('description'))
+                        <details class="quality-section__description">
+                            <summary aria-labelledby="quality-toggle-{{ $item->id }} quality-item-{{ $item->id }}">
+                                <span class="content-preview content-preview--3 quality-section__preview">{{ $description }}</span>
+                                <span id="quality-toggle-{{ $item->id }}" class="quality-section__toggle">
+                                    <span class="quality-section__more">{{ __('frontend.read_more') }}</span>
+                                    <span class="quality-section__less">{{ __('frontend.show_less') }}</span>
+                                </span>
+                            </summary>
+                            <p>{{ $description }}</p>
+                        </details>
+                    @endif
                     @if ($image = $item->image)
                         <x-site::responsive-image
                             :src="route('frontend.quality.image', ['locale' => app()->getLocale(), 'media' => $image])"

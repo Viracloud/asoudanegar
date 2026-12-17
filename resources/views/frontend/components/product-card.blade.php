@@ -9,20 +9,20 @@
     @elseif ($product->image)
         @include('frontend.pages.products.image', ['image' => $product->image])
     @endif
-    <div class="catalog-card__body">
+    <div class="catalog-card__body preview-card__body">
         @unless (($homepage ?? false) && $product->image)
             <p class="catalog-category">{{ $product->category->localized('name') }}</p>
         @endunless
-        @if ($showDetailsButton ?? false)
-            <h2 id="catalog-product-{{ $product->id }}">{{ $product->localized('name') }}</h2>
+        @if ($homepage ?? false)
+            <h3 id="catalog-product-{{ $product->id }}">
+                <a href="{{ $productUrl }}"><span class="content-preview content-preview--2">{{ $product->localized('name') }}</span></a>
+            </h3>
         @else
-            <{{ $headingTag ?? 'h2' }}><a href="{{ $productUrl }}">{{ $product->localized('name') }}</a></{{ $headingTag ?? 'h2' }}>
+            <h2 class="content-preview content-preview--2" id="catalog-product-{{ $product->id }}">{{ $product->localized('name') }}</h2>
         @endif
-        <p>{{ $product->localized('summary') }}</p>
-        @if ($showDetailsButton ?? false)
-            <x-site::button :href="$productUrl" variant="secondary" :aria-describedby="'catalog-product-'.$product->id">
-                {{ __('catalog.details') }}
-            </x-site::button>
-        @endif
+        <x-site::content-preview :summary="$product->localized('summary')" :description="$product->localized('description')" />
+        <x-site::button class="preview-card__action" :href="$productUrl" variant="secondary" :aria-describedby="'catalog-product-'.$product->id">
+            {{ __('frontend.read_more') }}
+        </x-site::button>
     </div>
 </article>

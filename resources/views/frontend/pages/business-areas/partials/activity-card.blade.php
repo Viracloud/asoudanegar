@@ -9,15 +9,13 @@
             />
         </figure>
     @endif
-    <div class="business-area-card__body">
-        <h3>{{ $area->localized('title') }}</h3>
-        @if ($summary = $area->localized('summary'))
-            <p>{{ $summary }}</p>
-        @endif
-        <x-site::button class="business-area-card__details"
+    <div class="business-area-card__body preview-card__body">
+        <h3 class="content-preview content-preview--2">{{ $area->localized('title') }}</h3>
+        <x-site::content-preview :summary="$area->localized('summary')" :description="$area->localized('description')" :lines="4" />
+        <x-site::button class="business-area-card__details preview-card__action"
             :href="route('frontend.business-areas.show', ['locale' => app()->getLocale(), 'slug' => $area->localized('slug')])"
-            :aria-label="__('business-areas.details').' '.$area->localized('title')">
-            {{ __('business-areas.details') }}
+            :aria-label="__('frontend.read_more').' '.$area->localized('title')">
+            {{ __('frontend.read_more') }}
         </x-site::button>
     </div>
 </article>

@@ -56,10 +56,14 @@
                 @foreach ($tabs as $name => $tab)
                     <section class="about-home__panel" id="about-panel-{{ $name }}" data-about-tab-panel>
                         <h3 class="about-home__panel-heading">{{ $tab['label'] }}</h3>
-                        @if (filled($tab['text']))
+                        @if ($name === 'company')
+                            <x-site::content-preview :summary="$tab['text']" :description="$about->localized('description')" :lines="5" />
+                        @elseif (filled($tab['text']))
                             <p>{{ $tab['text'] }}</p>
                         @endif
-                        @if ($name === 'contact')
+                        @if ($name === 'company')
+                            <a href="{{ route('frontend.about', ['locale' => $locale]) }}">{{ __('frontend.read_more') }}</a>
+                        @elseif ($name === 'contact')
                             <a href="{{ route('frontend.contact', ['locale' => $locale]) }}">{{ __('contact.page_link') }}</a>
                         @elseif ($name === 'vision' && blank($tab['text']))
                             <a href="{{ route('frontend.about', ['locale' => $locale]) }}">{{ __('about.title') }}</a>

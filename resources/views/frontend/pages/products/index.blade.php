@@ -52,7 +52,7 @@
             @else
                 <div class="catalog-grid">
                     @foreach ($products as $product)
-                        @include('frontend.components.product-card', ['showDetailsButton' => true])
+                        @include('frontend.components.product-card')
                     @endforeach
                 </div>
             @endif

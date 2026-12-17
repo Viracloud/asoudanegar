@@ -5,6 +5,8 @@ return [
     'breadcrumb' => 'Breadcrumb',
     'skip_to_content' => 'رفتن به محتوای اصلی',
     'back_to_top' => 'بازگشت به بالای صفحه',
+    'read_more' => 'مشاهده بیشتر',
+    'show_less' => 'مشاهده کمتر',
     'sector' => 'تولید دوا و تجارت بین‌المللی',
     'activities' => 'فعالیت‌های شرکت',
     'contact' => 'تماس با ما',

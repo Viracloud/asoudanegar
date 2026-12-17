@@ -25,6 +25,14 @@ Use the existing native JavaScript assets for browser interactions such as tabs,
 
 Report application source counts for production PHP, test PHP, Blade, custom JavaScript and custom CSS separately. Exclude dependencies, generated output and third-party assets from these counts. Treat measured repository counts and GitHub Linguist percentages as different measures. Avoid changes made solely to alter either metric.
 
+### Public content previews
+
+Use the shared `x-site::content-preview` Blade component for localized card summaries. Prefer the saved summary (or About introduction) and fall back to escaped plain text from the localized description. Apply visual line limits through `content-preview` in `resources/css/frontend/site.css`, so text wraps naturally in each locale and short copy uses its natural height.
+
+Use up to two lines for card titles that link to full titles. Homepage product, service, Business Area and quality descriptions use up to three lines, and the About company introduction uses up to five. The catalog uses up to three description lines, and the service and Business Area listings use up to four. Reuse the existing grids, image ratios and flex card bodies with bottom-aligned actions.
+
+Use `frontend.read_more` for links to the existing localized detail routes. The homepage quality section uses a native keyboard-accessible disclosure for the complete commitment description. Detail pages retain their full headings, descriptions and media. Keep contact details, form labels, legal notices, navigation and safety information outside the preview styles.
+
 ## Target directory map (create only when needed)
 ```text
 app/

@@ -6,7 +6,7 @@
         </header>
         <div class="catalog-grid">
             @foreach ($products as $product)
-                @include('frontend.components.product-card', ['headingTag' => 'h3', 'homepage' => true])
+                @include('frontend.components.product-card', ['homepage' => true])
             @endforeach
         </div>
     </x-site::container>

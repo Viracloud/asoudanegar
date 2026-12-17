@@ -21,10 +21,10 @@
                                 <time datetime="{{ $date->toDateString() }}">{{ $date->locale(app()->getLocale())->isoFormat('LL') }}</time>
                             </p>
                         @endif
-                        <h3>{{ $update['title'] }}</h3>
+                        <h3 class="content-preview content-preview--2">{{ $update['title'] }}</h3>
                         <div class="home-updates__footer">
-                            <x-site::button :href="$update['href']" :aria-label="__('updates.read').' '.$update['title']">
-                                {{ __('updates.read') }} <span class="home-updates__arrow" aria-hidden="true">→</span>
+                            <x-site::button :href="$update['href']" :aria-label="__('frontend.read_more').' '.$update['title']">
+                                {{ __('frontend.read_more') }} <span class="home-updates__arrow" aria-hidden="true">→</span>
                             </x-site::button>
                         </div>
                     </div>
