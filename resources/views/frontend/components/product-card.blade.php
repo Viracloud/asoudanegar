@@ -21,7 +21,8 @@
             <h2 class="content-preview content-preview--2" id="catalog-product-{{ $product->id }}">{{ $product->localized('name') }}</h2>
         @endif
         <x-site::content-preview :summary="$product->localized('summary')" :description="$product->localized('description')" />
-        <x-site::button class="preview-card__action" :href="$productUrl" variant="secondary" :aria-describedby="'catalog-product-'.$product->id">
+        <x-site::button :class="($homepage ?? false) ? 'preview-card__action home-button' : 'preview-card__action'"
+            :href="$productUrl" :variant="($homepage ?? false) ? 'primary' : 'secondary'" :aria-describedby="'catalog-product-'.$product->id">
             {{ __('frontend.read_more') }}
         </x-site::button>
     </div>

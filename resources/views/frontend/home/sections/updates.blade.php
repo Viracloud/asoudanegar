@@ -1,6 +1,6 @@
 <section class="home-updates" aria-labelledby="home-updates-title">
     <x-site::container>
-        <h2 id="home-updates-title">{{ __('updates.heading') }}</h2>
+        <h2 class="home-section-title" id="home-updates-title">{{ __('updates.heading') }}</h2>
         <div class="home-updates__grid">
             @foreach ($updates as $update)
                 <article class="home-updates__card">
@@ -23,7 +23,7 @@
                         @endif
                         <h3 class="content-preview content-preview--2">{{ $update['title'] }}</h3>
                         <div class="home-updates__footer">
-                            <x-site::button :href="$update['href']" :aria-label="__('frontend.read_more').' '.$update['title']">
+                            <x-site::button class="home-button" :href="$update['href']" :aria-label="__('frontend.read_more').' '.$update['title']">
                                 {{ __('frontend.read_more') }} <span class="home-updates__arrow" aria-hidden="true">→</span>
                             </x-site::button>
                         </div>

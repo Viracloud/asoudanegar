@@ -1,8 +1,8 @@
 <section class="home-activities activities-slider" id="activities" aria-labelledby="activities-title" data-activities>
     <x-site::container class="activities-slider__heading">
         <div class="activities-slider__title-row">
-            <h2 id="activities-title">{{ $settings->localized('activities_heading') ?? __('business-areas.title') }}</h2>
-            <x-site::button :href="route('frontend.business-areas.index', app()->getLocale())">{{ __('business-areas.back') }}</x-site::button>
+            <h2 class="home-section-title" id="activities-title">{{ $settings->localized('activities_heading') ?? __('business-areas.title') }}</h2>
+            <x-site::button class="home-button" variant="secondary" :href="route('frontend.business-areas.index', app()->getLocale())">{{ __('business-areas.back') }}</x-site::button>
         </div>
         @if ($intro = $settings->localized('activities_intro'))
             <p class="business-area-intro">{{ $intro }}</p>
@@ -17,7 +17,7 @@
                         <h3 class="content-preview content-preview--2">{{ $area->localized('title') }}</h3>
                         <x-site::content-preview :summary="$area->localized('summary')" :description="$area->localized('description')" />
                     </div>
-                    <x-site::button class="activities-slider__details" :href="route('frontend.business-areas.show', ['locale' => app()->getLocale(), 'slug' => $area->localized('slug')])"
+                    <x-site::button class="home-button" variant="overlay" :href="route('frontend.business-areas.show', ['locale' => app()->getLocale(), 'slug' => $area->localized('slug')])"
                         :aria-label="__('frontend.read_more').' '.$area->localized('title')">{{ __('frontend.read_more') }}</x-site::button>
                 </div>
             </article>

@@ -1,7 +1,7 @@
 <section class="quality-section" id="quality" aria-labelledby="quality-heading">
     <x-site::container class="quality-section__inner">
         <header class="quality-section__heading">
-            <h2 id="quality-heading">{{ $settings->localized('quality_heading') }}</h2>
+            <h2 class="home-section-title" id="quality-heading">{{ $settings->localized('quality_heading') }}</h2>
             <p>{{ $settings->localized('quality_intro') }}</p>
         </header>
         <ul class="quality-section__list">
@@ -12,7 +12,7 @@
                         <details class="quality-section__description">
                             <summary aria-labelledby="quality-toggle-{{ $item->id }} quality-item-{{ $item->id }}">
                                 <span class="content-preview content-preview--3 quality-section__preview">{{ $description }}</span>
-                                <span id="quality-toggle-{{ $item->id }}" class="quality-section__toggle">
+                                <span id="quality-toggle-{{ $item->id }}" class="quality-section__toggle button button--secondary home-button">
                                     <span class="quality-section__more">{{ __('frontend.read_more') }}</span>
                                     <span class="quality-section__less">{{ __('frontend.show_less') }}</span>
                                 </span>

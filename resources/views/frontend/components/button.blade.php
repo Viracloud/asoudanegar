@@ -1,6 +1,6 @@
 @props(['href' => null, 'variant' => 'primary'])
 
-@php($classes = ['button', 'button--secondary' => $variant === 'secondary'])
+@php($classes = ['button', 'button--secondary' => $variant === 'secondary', 'button--overlay' => $variant === 'overlay'])
 
 @if ($href)
     <a href="{{ $href }}" {{ $attributes->class($classes) }}>{{ $slot }}</a>

@@ -8,6 +8,7 @@
         @endif
         <x-site::content-preview :summary="$service->localized('summary')" :description="$service->localized('description')" :lines="($homepage ?? false) ? 3 : 4" />
         <x-site::button :href="route('frontend.services.show', ['locale' => app()->getLocale(), 'slug' => $service->localized('slug')])"
-            class="service-card__button preview-card__action" :aria-label="__('frontend.read_more').' '.$service->localized('title')">{{ __('frontend.read_more') }}</x-site::button>
+            :class="($homepage ?? false) ? 'preview-card__action home-button' : 'preview-card__action service-card__button'"
+            :aria-label="__('frontend.read_more').' '.$service->localized('title')">{{ __('frontend.read_more') }}</x-site::button>
     </div>
 </article>

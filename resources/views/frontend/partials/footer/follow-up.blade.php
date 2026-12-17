@@ -1,9 +1,11 @@
-<aside class="site-footer-cta" id="footer-contact" aria-labelledby="site-footer-cta-title">
+@php($homepage = request()->routeIs('frontend.home'))
+
+<aside @class(['site-footer-cta', 'site-footer-cta--home' => $homepage]) id="footer-contact" aria-labelledby="site-footer-cta-title">
     <x-site::container>
         <div class="site-footer-cta__inner">
             <div class="site-footer-cta__intro">
                 <div>
-                    <h2 id="site-footer-cta-title">{{ $settings->localized('footer_follow_up_heading') ?? __('footer.cta_title') }}</h2>
+                    <h2 @class(['home-section-title' => $homepage]) id="site-footer-cta-title">{{ $settings->localized('footer_follow_up_heading') ?? __('footer.cta_title') }}</h2>
                     <p id="footer-contact-hint">{{ $settings->localized('footer_follow_up_description') ?? __('footer.cta_hint') }}</p>
                 </div>
             </div>
@@ -19,7 +21,7 @@
                         aria-label="{{ __('contact.fields.email') }}"
                         aria-describedby="footer-contact-hint{{ $errors->footerContact->any() ? ' footer-contact-error' : '' }}"
                         @error('email', 'footerContact') aria-invalid="true" @enderror>
-                    <x-site::button type="submit">{{ $settings->localized('footer_follow_up_button_label') ?? __('footer.cta_submit') }}</x-site::button>
+                    <x-site::button type="submit" :class="$homepage ? 'home-button' : ''">{{ $settings->localized('footer_follow_up_button_label') ?? __('footer.cta_submit') }}</x-site::button>
                 </div>
                 @if (session('footer_contact_received'))
                     <p class="site-footer-cta__feedback" role="status">{{ __('footer.cta_received') }}</p>

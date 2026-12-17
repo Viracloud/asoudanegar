@@ -14,7 +14,7 @@
             @endforeach
         </div>
         <div class="services-section__actions">
-            <x-site::button :href="route('frontend.services.index', app()->getLocale())" variant="secondary">{{ __('services.back') }}</x-site::button>
+            <x-site::button class="home-button" :href="route('frontend.services.index', app()->getLocale())" variant="secondary">{{ __('services.back') }}</x-site::button>
         </div>
     </x-site::container>
 </section>

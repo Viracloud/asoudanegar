@@ -43,7 +43,7 @@
 
         <div class="about-home__content">
             <p class="about-home__eyebrow">{{ $about->localized('eyebrow') }}</p>
-            <h2 id="about-title">{{ $about->localized('heading') }}</h2>
+            <h2 class="home-section-title" id="about-title">{{ $about->localized('heading') }}</h2>
 
             <div class="about-home__tab-list" aria-labelledby="about-title" data-about-tab-list hidden>
                 @foreach ($tabs as $name => $tab)
@@ -62,11 +62,11 @@
                             <p>{{ $tab['text'] }}</p>
                         @endif
                         @if ($name === 'company')
-                            <a href="{{ route('frontend.about', ['locale' => $locale]) }}">{{ __('frontend.read_more') }}</a>
+                            <x-site::button class="home-button" :href="route('frontend.about', ['locale' => $locale])">{{ __('frontend.read_more') }}</x-site::button>
                         @elseif ($name === 'contact')
-                            <a href="{{ route('frontend.contact', ['locale' => $locale]) }}">{{ __('contact.page_link') }}</a>
+                            <x-site::button class="home-button" variant="secondary" :href="route('frontend.contact', ['locale' => $locale])">{{ __('contact.page_link') }}</x-site::button>
                         @elseif ($name === 'vision' && blank($tab['text']))
-                            <a href="{{ route('frontend.about', ['locale' => $locale]) }}">{{ __('about.title') }}</a>
+                            <x-site::button class="home-button" variant="secondary" :href="route('frontend.about', ['locale' => $locale])">{{ __('about.title') }}</x-site::button>
                         @endif
                     </section>
                 @endforeach
@@ -91,7 +91,7 @@
             @endif
 
             @if ($aboutCta && filled($about->localized('cta_label')))
-                <x-site::button :href="$aboutCta" class="about-home__cta">{{ $about->localized('cta_label') }}</x-site::button>
+                <x-site::button :href="$aboutCta" class="about-home__cta home-button">{{ $about->localized('cta_label') }}</x-site::button>
             @endif
         </div>
     </x-site::container>
