@@ -45,21 +45,29 @@ class SaveHeroSlideRequest extends ContentImageRequest
     public function rules(): array
     {
         $publishing = $this->boolean('publish');
+        $slide = $this->route('slide');
         $secondary = $this->anyFilled(['secondary_type', 'secondary_destination', 'secondary_label_fa', 'secondary_label_ps', 'secondary_label_en']);
         $image = ['nullable', 'integer', Rule::exists('media', 'id')->whereNull('deletion_started_at')];
         $rules = [
             'publish' => ['required', 'boolean'],
             'desktop_image_id' => [Rule::requiredIf($publishing && $this->file('desktop_image_id_upload') === null), ...$image],
             'mobile_image_id' => $image,
+            'english_image_id' => $image,
             'alignment' => ['required', Rule::in(HeroSlide::ALIGNMENTS)],
             'overlay' => ['required', 'integer', 'between:60,90'],
             'sort_order' => ['required', 'integer', 'between:0,65535'],
         ];
 
+        foreach (HeroSlide::VISIBILITY_FIELDS as $visibilityField) {
+            $rules[$visibilityField] = ['sometimes', 'required', 'boolean'];
+        }
+
         foreach (HeroSlide::FIELDS as $field => $limit) {
+            $visibilityField = HeroSlide::VISIBILITY_FIELDS[$field] ?? null;
+            $visible = $visibilityField === null || $this->boolean($visibilityField, $slide?->$visibilityField ?? true);
             foreach (array_keys(config('locales.supported')) as $locale) {
                 $rules[$field.'_'.$locale] = [
-                    Rule::requiredIf($publishing && ($field !== 'secondary_label' || $secondary)),
+                    Rule::requiredIf($publishing && $visible && ($field !== 'secondary_label' || $secondary)),
                     'nullable', 'string', 'max:'.$limit,
                 ];
             }

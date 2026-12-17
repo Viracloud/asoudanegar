@@ -2,7 +2,7 @@
     style="--hero-overlay: {{ $slide['overlay'] }}%; --hero-focal: {{ $slide['desktop']['position'] }}; --hero-mobile-focal: {{ $slide['mobile']['position'] ?? $slide['desktop']['position'] }}"
     @unless ($first) hidden inert aria-hidden="true" @endunless>
     @unless ($first)<template data-hero-picture>@endunless
-    <picture class="hero__picture">
+    <picture @class(['hero__picture', 'hero__picture--mirrored' => $slide['mirror_image']])>
         @if ($mobile = $slide['mobile'])
             <source media="(max-width: 47.99rem)" srcset="{{ $mobile['src'] }}" width="{{ $mobile['width'] }}" height="{{ $mobile['height'] }}">
         @endif
@@ -12,9 +12,13 @@
     @unless ($first)</template>@endunless
     <x-site::container class="hero__content">
         <div class="hero__copy">
-            <p class="hero__subtitle">{{ $slide['subtitle'] }}</p>
+            @if (filled($slide['subtitle']))
+                <p class="hero__subtitle">{{ $slide['subtitle'] }}</p>
+            @endif
             <h2 class="hero__headline">{{ $slide['headline'] }}</h2>
-            <div class="hero__description">{!! $slide['description'] !!}</div>
+            @if ($slide['description'] !== '')
+                <div class="hero__description">{!! $slide['description'] !!}</div>
+            @endif
             @if ($slide['links'])
                 <div class="hero__actions">
                     @foreach ($slide['links'] as $link)

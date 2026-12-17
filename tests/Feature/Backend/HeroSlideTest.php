@@ -159,6 +159,64 @@ test('public slides are sorted and localized and their images require a publishe
     $this->get('/en')->assertOk()->assertSee('id="intro-title"', false)->assertDontSee('data-hero-controls');
 });
 
+test('subtitle and description can be hidden independently without deleting translations', function () {
+    Storage::fake('media');
+    $image = app(MediaService::class)->store(UploadedFile::fake()->image('desktop.png'), []);
+    $data = heroData(['publish' => 1, 'desktop_image_id' => $image->id]);
+    $this->actingAs(heroAdmin())->post('/admin/slides', [
+        'subtitle_visible' => 0, 'description_visible' => 1, 'subtitle_fa' => '',
+    ] + $data)->assertRedirect('/admin/slides');
+
+    $slide = HeroSlide::sole();
+    $path = "/admin/slides/{$slide->id}";
+    expect($slide->subtitle_visible)->toBeFalse()
+        ->and($slide->description_visible)->toBeTrue()
+        ->and($slide->subtitle_en)->toBe($data['subtitle_en']);
+    foreach (['fa', 'ps', 'en'] as $locale) {
+        $this->get("/$locale")->assertOk()->assertDontSee('class="hero__subtitle"', false)
+            ->assertSee($data['description_'.$locale]);
+    }
+    $this->get($path)->assertDontSee($data['subtitle_en'])->assertSee($data['description_en']);
+    $this->put($path, [
+        'subtitle_visible' => 1, 'description_visible' => 0, 'description_ps' => '',
+    ] + $data)->assertRedirect('/admin/slides');
+    $this->get('/en')->assertSee($data['subtitle_en'])->assertDontSee('class="hero__description"', false);
+    expect($slide->fresh()->description_en)->toBe($data['description_en']);
+});
+
+test('the optional English upload replaces both shared crops in English and falls back after removal', function () {
+    Storage::fake('media');
+    $service = app(MediaService::class);
+    $desktop = $service->store(UploadedFile::fake()->image('desktop.png'), []);
+    $mobile = $service->store(UploadedFile::fake()->image('mobile.png'), []);
+    $data = heroData(['publish' => 1, 'desktop_image_id' => $desktop->id, 'mobile_image_id' => $mobile->id]);
+
+    $this->actingAs(heroAdmin())->post('/admin/slides', [
+        'english_image_id_upload' => UploadedFile::fake()->image('english.png'),
+    ] + $data)->assertRedirect('/admin/slides');
+    $slide = HeroSlide::sole();
+    $english = $slide->englishImage;
+    $path = "/admin/slides/{$slide->id}";
+    $url = fn (string $locale, $image) => route('frontend.hero.image', ['locale' => $locale, 'media' => $image]);
+
+    $this->get('/en')->assertOk()->assertSee($url('en', $english))
+        ->assertDontSee($url('en', $desktop))->assertDontSee($url('en', $mobile))
+        ->assertDontSee('hero__picture--mirrored');
+    $this->get($url('en', $english))->assertOk();
+    foreach (['fa', 'ps'] as $locale) {
+        $this->get("/$locale")->assertOk()->assertSee($url($locale, $desktop))->assertSee($url($locale, $mobile))
+            ->assertDontSee($url($locale, $english));
+        $this->get($url($locale, $english))->assertNotFound();
+    }
+    $this->put($path, ['publish' => 0] + $data)->assertRedirect('/admin/slides');
+    $this->get($url('en', $english))->assertNotFound();
+    $this->delete(route('backend.media.destroy', $english))->assertSessionHasErrors('media');
+    $this->put($path, ['remove_english_image_id' => 1] + $data)->assertRedirect('/admin/slides');
+    expect($slide->fresh()->english_image_id)->toBeNull();
+    $this->get('/en')->assertOk()->assertSee($url('en', $desktop))->assertSee($url('en', $mobile))
+        ->assertSee('hero__picture--mirrored')->assertDontSee($url('en', $english));
+});
+
 test('desktop and mobile images stay protected while referenced by drafts', function () {
     Storage::fake('media');
     $service = app(MediaService::class);

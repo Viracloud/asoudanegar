@@ -28,7 +28,8 @@ class HeroSlideEditor
             $record = $slide ? HeroSlide::query()->lockForUpdate()->findOrFail($slide->id) : new HeroSlide;
             $slot = $publish ? ($record->publication_slot ?? $this->availableSlot()) : null;
 
-            $record->fill(array_replace(array_fill_keys($record->getFillable(), null), $attributes));
+            $resettableFields = array_diff($record->getFillable(), HeroSlide::VISIBILITY_FIELDS);
+            $record->fill(array_replace(array_fill_keys($resettableFields, null), $attributes));
             $record->forceFill(['publication_slot' => $slot])->save();
         }, 3);
     }
