@@ -552,3 +552,11 @@ The isolated hero suite passed 16 tests and 206 assertions, including optional E
 ## Public top bar typography — 2026-12-17
 
 The phone, email and language selector label use regular weight and 12 px at wider viewports. The narrow layout uses compact contact text and an 11 px language label. Edge verified live contact links and the language menu in Dari, Pashto and English at 360, 768, 1024 and 1440 CSS pixels. The text and open menu fit the viewport in all 12 checks. Vite and Git whitespace checks passed. The guarded navigation suite passed 18 tests and 129 assertions.
+
+## Afghan Dari interface terminology — 2026-12-17
+
+Standardized 223 existing Dari strings and added 62 previously missing validation and framework messages or field labels in each supported language. Three Blade references now reuse existing translations for the dashboard, media search and public contact address. The [Dari terminology standard](DARI_TERMINOLOGY.md) applies to future interface changes.
+
+The focused pass checked 872 static translation references, catalog keys and placeholders, five representative Dari validation errors, PHP syntax and Blade compilation. No missing static keys remained. A live administrator session could not be checked because browser access was unavailable. The existing TinyMCE toolbar remains in English. The task changed no frontend build inputs and used no database-backed tests.
+
+A read-only check of the local content found terminology for owner review in General Settings (company description, SEO description and contact introduction), About Company (introduction and description), Business Areas 1–3 (summaries and descriptions), Services 1–3 (summaries and descriptions), Products 1–4 (summaries and descriptions, plus names for 2–4), Product Category 1 (description), Hero Slide 1 (description) and Media 16–17 (Alt Text). The check did not read inquiries or change any database records.

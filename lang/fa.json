@@ -1,0 +1,14 @@
+{
+    "You're logged in!": "به حساب خود وارد شدید.",
+    "Unauthorized": "ورود به حساب لازم است",
+    "Forbidden": "دسترسی مجاز نیست",
+    "This action is unauthorized.": "صلاحیت انجام این کار را ندارید.",
+    "Not Found": "صفحه پیدا نشد",
+    "Page Expired": "مهلت صفحه تمام شد",
+    "Too Many Requests": "تعداد درخواست‌ها از حد مجاز گذشت",
+    "Server Error": "خطای سرور",
+    "Service Unavailable": "سرویس در دسترس نیست",
+    "The given data was invalid.": "معلومات واردشده معتبر نیست.",
+    "(and :count more error)": "(و :count خطای دیگر)",
+    "(and :count more errors)": "(و :count خطای دیگر)"
+}

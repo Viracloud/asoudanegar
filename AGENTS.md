@@ -1,5 +1,7 @@
 # Asouda Negar — permanent Codex instructions
 Read the relevant sections of docs/Asouda_Negar_PRD.md, docs/Asouda_Negar_MVP.md, docs/PROJECT_ARCHITECTURE.md and docs/SESSION_HANDOVER.md before implementation. Work within the owner-approved phase in docs/IMPLEMENTATION_PROMPTS.md.
+
+Follow [the Afghan Dari terminology standard](docs/DARI_TERMINOLOGY.md) for all new or updated Dari interface text.
 ## Existing project is authoritative
 Laravel and Breeze are installed. Inspect relevant dependencies, routes, middleware, models, migrations, views and tests. Preserve installed versions, the auth guard, login, logout, reset and session behavior. Never reinstall Laravel/Breeze or introduce Filament. Reuse the owner-supplied admin layout, sidebar and components. If required source files are missing, report their exact paths and continue independent work. Use the existing dashboard. Public visitors need no account. Verify server-side administrator authorization on protected routes and prevent registration from granting admin access. Obtain explicit approval for material authentication or authorization policy changes.
 ## Scope and architecture

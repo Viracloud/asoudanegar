@@ -3,7 +3,7 @@
         <div class="contact-card">
             <span class="contact-card__icon"><x-site::contact-icon type="location" /></span>
             <div>
-                <h2>{{ __('cms.attributes.address') }}</h2>
+                <h2>{{ __('cms.fields.address') }}</h2>
                 @if ($address)<address>{{ $address }}</address>@endif
                 @if ($footerMapLink)
                     <a href="{{ $footerMapLink['href'] }}" target="_blank" rel="noopener noreferrer">{{ $footerMapLink['label'] }}</a>
