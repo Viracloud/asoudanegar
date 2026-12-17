@@ -548,3 +548,7 @@ The slide editor has separate visibility controls for the subtitle and descripti
 The exact migration was applied to verified local MariaDB 10.11.16 after an encrypted SQL backup at `storage/app/private/asoudanegar-before-hero-presentation-20261217-092119-728ed466.sql.enc` passed a decryption round trip. Existing slide, media and settings rows matched their pre-migration values. Existing slides default to visible text and shared images, and the English image foreign key restricts deletion.
 
 The isolated hero suite passed 16 tests and 206 assertions, including optional English upload, fallback after removal, hidden translated copy, and draft media protection. The full suite passed 202 of 207 tests, with five failures outside the hero suite. Vite, PHP syntax, Blade compilation and Git whitespace checks passed. Edge checked the live homepage and a separately rendered hidden-text variant in Dari, Pashto and English at 360, 768, 1024 and 1440 CSS pixels. The English variant used one unmirrored image at all four widths.
+
+## Public top bar typography — 2026-12-17
+
+The phone, email and language selector label use regular weight and 12 px at wider viewports. The narrow layout uses compact contact text and an 11 px language label. Edge verified live contact links and the language menu in Dari, Pashto and English at 360, 768, 1024 and 1440 CSS pixels. The text and open menu fit the viewport in all 12 checks. Vite and Git whitespace checks passed. The guarded navigation suite passed 18 tests and 129 assertions.

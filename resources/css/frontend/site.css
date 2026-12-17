@@ -139,8 +139,8 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
     max-inline-size: 100%;
     padding-block: .2rem;
     color: var(--surface);
-    font-size: .8125rem;
-    font-weight: 600;
+    font-size: .75rem;
+    font-weight: 400;
     line-height: 1.4;
     text-decoration: none;
 }
@@ -267,7 +267,8 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
     border: 1px solid transparent;
     border-radius: var(--radius);
     color: var(--surface);
-    font-weight: 600;
+    font-size: .75rem;
+    font-weight: 400;
     line-height: 1.35;
     cursor: pointer;
     list-style: none;
@@ -277,6 +278,11 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .language-selector summary:hover, .language-selector[open] summary { border-color: rgb(255 255 255 / .4); }
 .language-selector summary:focus-visible { outline-color: #f2ca78; outline-offset: 1px; }
 .language-selector[open] summary .site-nav-chevron { rotate: 225deg; translate: 0 .12rem; }
+
+@media (width < 40rem) {
+    .site-topbar__link { font-size: clamp(.58rem, 2.5vw, .6875rem); }
+    .language-selector summary { font-size: .6875rem; }
+}
 
 .language-selector__options {
     position: absolute;
