@@ -1,5 +1,14 @@
 # Module map
 
+## Database ownership
+
+| Data | Owner |
+|---|---|
+| Site-wide configuration and previously stored page fields | Existing `Setting` model and `settings` singleton. New fields here must be site-wide. |
+| Page-specific content and presentation | The matching domain table and model, such as `AboutCompany` and `about_companies` for About. Add a dedicated table only when new persistence is needed and no existing domain fits. |
+
+See the [database responsibility policy](PROJECT_ARCHITECTURE.md#database-responsibility-separation) for schema and validation rules.
+
 ## Phase 04 localization
 
 | Surface | Entry point | Implementation |

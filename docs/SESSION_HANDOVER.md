@@ -1,6 +1,10 @@
 # Session handover — V4
 Static repository review completed from uploaded snapshot. No application code modified; no tests/build executed. Phase 01 local runtime baseline remains pending. Read REPOSITORY_BASELINE.md and ADMIN_TEMPLATE_MAP.md. Phase 02 authorization decisions pending owner approval. Record commands, exact results, changed files, risks, next phase and approval here.
 
+## Database responsibility policy — 2026-12-17
+
+The owner adopted the [database responsibility policy](PROJECT_ARCHITECTURE.md#database-responsibility-separation) after the settings scalability review. The Business Areas migration added 39 columns and widened three legacy address columns to `TEXT` to fit MariaDB's row-size limit. Keep the existing `settings` columns and data in place. For new page-specific fields, check the owning domain first and assess MariaDB row-size limits before any migration. This checkpoint changed documentation only.
+
 ## Public menu page visual alignment — 2026-12-12
 
 Added a shared public page title treatment with a restrained gold accent and aligned the about, activity, service, product, contact, and detail page headings. Activity, service, and product index pages now use a consistent centered heading and intro spacing while retaining their existing page-specific content and CMS behavior. Updated MODULE_MAP.md. Blade view caching and Vite build succeeded; `git diff --check` passed. Browser checks at 360, 768, 1024 and 1440 px across locales were not performed in this turn.

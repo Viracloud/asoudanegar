@@ -136,6 +136,14 @@ Administrators may update their name. The administrator email is displayed disab
 
 ## Approved database strategy for development and release
 
+### Database responsibility separation
+
+- Reserve the `settings` singleton for genuinely global website configuration. Preserve its existing columns and data, including previously stored page fields. Add no new page-specific presentation or content fields and do not migrate or restructure existing settings solely for architectural cleanup.
+- Reuse existing domain tables and Eloquent models whenever they already own the required data. When new page-specific data needs persistence and no existing domain fits, create only the necessary table and model, with explicit columns. `about_companies` is a practical example of page-owned content. Each page's needs determine whether it requires its own table or a singleton record.
+- Use `TEXT` for long multilingual descriptions where appropriate. Keep media references as explicit foreign keys and preserve existing upload validation, private storage, protected previews, deletion checks, and public delivery controls. Use JSON only for bounded, structured, repeatable content with clear validation rules in a Form Request.
+- Use conventional Laravel and Blade. Avoid generic page builders, EAV, and unnecessary repositories, DTOs, interfaces, or other architectural layers.
+- Continue using the existing local MariaDB `asoudanegar` database. Before any future migration, inspect existing fields and evaluate MariaDB row-size limits for the proposed schema.
+
 ### Local database changes and isolated tests
 
 Normal development uses the current Laravel application connection to local `asoudanegar`. Review additive migrations in scope, confirm the live MariaDB target and effective configuration, create a verified private backup, apply only the reviewed migrations, and verify the resulting structure and the original records. Do not run destructive commands, destructive seeders or database-dependent automated tests against development. When the isolated test schema is unavailable, continue authorized development and report the automated checks that could not run.

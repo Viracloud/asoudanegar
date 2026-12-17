@@ -32,6 +32,8 @@ Use the shared direct image upload field in every CMS form with images, includin
 
 ## Database workflow
 
+Apply the [database responsibility policy](docs/PROJECT_ARCHITECTURE.md#database-responsibility-separation). Reserve `settings` for site-wide configuration. Keep its current schema and data in place and add no new page-specific content or presentation fields. Reuse a domain table and model when they already own the data. Use a dedicated domain table with explicit columns when new page-specific persistence is needed and no existing table fits. Before any future migration, inspect the existing fields and evaluate MariaDB row-size limits.
+
 Use MySQL/MariaDB exclusively. Normal development uses the existing local `asoudanegar` schema through the current application connection. The dedicated `asoudanegar_testing` schema is reserved for isolated tests. Its availability is independent of normal development. Preserve the restricted test account and guards. Run database refreshes, destructive tests and database-backed synthetic fixtures only on a verified disposable test schema. Report tests that could not run. Never reset, wipe, truncate or run automated database tests against the development database.
 
 An approved phase permits reviewed, nondestructive additive migrations directly on the existing development database. Confirm the effective server and schema, check for unexpected overrides, and review the migration for data loss. Make and verify a secure local backup before applying it. Verify the resulting schema and existing records afterward. Preserve existing content and stop if the target, schema state or impact is uncertain.
