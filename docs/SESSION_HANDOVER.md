@@ -514,3 +514,13 @@ Service detail pages reuse the public header, page-cover, breadcrumb, footer and
 The Services editor continues to control the three translations, slugs, primary image through the shared upload field, publication, display order and optional contact label. The current records have no contact button label. The service schema supports one image. The database schema, CMS records and test database were untouched.
 
 PHP syntax, Blade compilation and the Vite production build passed. Chrome verified all three published service records in Dari, Pashto and English at 390 and 1440 CSS pixels. All 18 visits returned HTTP 200 with loaded cover and service images, the shared breadcrumb, the correct sidebar placement and active link, and no horizontal overflow or clipped detail text. Screenshots are in `storage/framework/testing/service-detail/` as `{fa,ps,en}-{390,1440}.png`.
+
+## Products listing refinement — 2026-12-17
+
+The listing uses the shared cover, heading scale and breadcrumb. The listing-specific styles let category titles use the available cover width and keep the title, breadcrumb and catalog aligned in both directions. Product cards keep their full summaries and original media in consistent 4:3 frames, with the detail buttons aligned within each desktop row.
+
+Array-shaped filters previously caused HTTP 500, and language links discarded the search. The GET form now handles malformed values and trims Unicode whitespace. It filters the published catalog by product names in all three translations and by the selected published category. The language links carry the search, map the category slug and restart on the first page. Canonical and alternate URLs still omit search terms. The clear action links to the unfiltered listing. Unknown scalar category slugs return the localized empty state.
+
+PHP syntax, Blade compilation and the Vite build passed. Chrome recorded 45 successful listing visits across Dari, Pashto and English, including default and combined-filter views at 390 and 1440 CSS pixels. Checks covered responsive alignment, loaded content images, no overflow or clipped detail text, retained values, empty and unmatched searches, invalid categories, clearing filters, language switching and preservation of both filters in the previous-page link. The local catalog has four published products in one category and no excluded products. A populated second page and live draft or cross-category exclusion could not be verified with these records. Pest was not run, and no database writes were made.
+
+Full-page screenshots are under `storage/framework/testing/products-listing/` as `{fa,ps,en}-{390,1440}-{default,combined}.png`.

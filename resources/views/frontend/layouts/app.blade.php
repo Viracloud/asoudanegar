@@ -11,7 +11,7 @@
     </head>
     <body id="page-top" data-theme="{{ $theme }}">
         <a class="skip-link" href="#main-content">{{ __('frontend.skip_to_content') }}</a>
-        @include('frontend.partials.header.index')
+        @include('frontend.partials.header.index', ['publishedParameters' => $languageParameters ?? $publishedParameters ?? []])
         <main id="main-content" tabindex="-1">
             @if (($pageRoute ?? 'frontend.home') !== 'frontend.home')
                 @include('frontend.partials.page-cover')

@@ -28,6 +28,8 @@ return [
     'create' => 'Add record',
     'search' => 'Search by name',
     'filter' => 'Apply filters',
+    'clear_filters' => 'Clear filters',
+    'details' => 'View details',
     'all_categories' => 'All categories',
     'untitled' => 'Untitled draft',
     'empty' => 'No products found.',

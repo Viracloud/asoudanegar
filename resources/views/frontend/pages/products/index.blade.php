@@ -1,17 +1,17 @@
 @extends('frontend.layouts.app')
 
 @section('content')
-    <section class="catalog-section" aria-labelledby="page-heading">
+    <section class="catalog-section catalog-listing" aria-labelledby="page-heading">
         <x-site::container>
             @if ($category && ($category->image || $category->localized('description')))
-                <header class="catalog-heading">
+                <div class="catalog-heading">
                     @if ($category->localized('description'))
                         <p class="catalog-copy">{{ $category->localized('description') }}</p>
                     @endif
                     @if ($category->image)
                     @include('frontend.pages.products.image', ['image' => $category->image])
                     @endif
-                </header>
+                </div>
             @endif
             <form class="catalog-filters" method="GET" action="{{ route('frontend.products.index', app()->getLocale()) }}">
                 <label for="product-search">
@@ -27,14 +27,21 @@
                         @endforeach
                     </select>
                 </label>
-                <x-site::button type="submit">{{ __('catalog.filter') }}</x-site::button>
+                <div class="catalog-filters__actions">
+                    <x-site::button type="submit">{{ __('catalog.filter') }}</x-site::button>
+                    @if ($hasFilters)
+                        <x-site::button :href="route('frontend.products.index', app()->getLocale())" variant="secondary">
+                            {{ __('catalog.clear_filters') }}
+                        </x-site::button>
+                    @endif
+                </div>
             </form>
             @if ($products->isEmpty())
                 <x-site::empty-state>{{ __('catalog.empty') }}</x-site::empty-state>
             @else
                 <div class="catalog-grid">
                     @foreach ($products as $product)
-                        @include('frontend.components.product-card')
+                        @include('frontend.components.product-card', ['showDetailsButton' => true])
                     @endforeach
                 </div>
             @endif

@@ -316,18 +316,22 @@ class HomeController extends Controller
 
     public function products(Request $request, string $locale, PublicNavigation $navigation): View
     {
-        $search = trim($request->string('search')->limit(160, '')->toString());
-        $slug = $request->string('category')->limit(160, '')->toString();
+        $search = $request->string('search', '', strict: true)->trim()->limit(160, '')->toString();
+        $slug = $request->string('category', '', strict: true)->trim()->toString();
+        $locales = array_keys(config('locales.supported'));
         $categories = ProductCategory::query()->published()->with('image')->ordered()->get();
         $category = $categories->first(fn (ProductCategory $record) => $record->localized('slug', $locale) === $slug);
-        $filters = array_filter(['search' => $search, 'category' => $slug], fn ($value) => $value !== '');
-        $products = Product::query()->published()->search($search, [$locale])
+        $searchParameters = $search === '' ? [] : ['search' => $search];
+        $filters = $searchParameters + ($slug === '' ? [] : ['category' => $slug]);
+        $products = Product::query()->published()->search($search, $locales)
             ->when($slug !== '', fn ($query) => $query->where('category_id', $category?->id))
             ->with(['image', 'category'])->ordered()->paginate(12)->appends($filters);
 
         $parameters = [];
-        foreach (array_keys(config('locales.supported')) as $code) {
+        $languageParameters = [];
+        foreach ($locales as $code) {
             $parameters[$code] = $category ? ['category' => $category->localized('slug', $code)] : [];
+            $languageParameters[$code] = $parameters[$code] + $searchParameters;
         }
 
         $context = $this->siteContext($navigation);
@@ -343,6 +347,8 @@ class HomeController extends Controller
 
         return view('frontend.pages.products.index', $context
             + compact('products', 'category', 'categories', 'search') + [
+                'hasFilters' => $filters !== [],
+                'languageParameters' => $languageParameters,
                 'pageRoute' => Product::PAGE_ROUTE,
                 'pageTitle' => $pageTitle,
                 'pageCover' => $this->pageCover($context['settings'], 'products', $pageTitle, $pageSubtitle, $ancestors),
