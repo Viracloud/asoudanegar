@@ -524,3 +524,9 @@ Array-shaped filters previously caused HTTP 500, and language links discarded th
 PHP syntax, Blade compilation and the Vite build passed. Chrome recorded 45 successful listing visits across Dari, Pashto and English, including default and combined-filter views at 390 and 1440 CSS pixels. Checks covered responsive alignment, loaded content images, no overflow or clipped detail text, retained values, empty and unmatched searches, invalid categories, clearing filters, language switching and preservation of both filters in the previous-page link. The local catalog has four published products in one category and no excluded products. A populated second page and live draft or cross-category exclusion could not be verified with these records. Pest was not run, and no database writes were made.
 
 Full-page screenshots are under `storage/framework/testing/products-listing/` as `{fa,ps,en}-{390,1440}-{default,combined}.png`.
+
+### Filtered catalog layout follow-up
+
+The listing now keeps its catalog heading and breadcrumb when a category is selected. The filter form sits directly below the cover, followed by the localized result total, the selected category name, and a compact row for the existing category description and thumbnail. The category's browser title and canonical URL still identify the filtered catalog. The query and catalog data were unchanged.
+
+PHP syntax, Blade compilation and the Vite build passed. The local catalog returned HTTP 200 on all 28 Chrome visits. Category-filtered pages were checked at 360, 390, 768, 1024 and 1440 CSS pixels in Dari, Pashto and English, with an extra Dari check at 1920 pixels. Default, combined-search and no-result states were also checked. No text clipping or horizontal overflow was detected. Full-page screenshots are under `storage/framework/testing/products-filter-ui/` as `{fa,ps,en}-{390,1440}-{category,search}.png`.

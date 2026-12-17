@@ -3,16 +3,6 @@
 @section('content')
     <section class="catalog-section catalog-listing" aria-labelledby="page-heading">
         <x-site::container>
-            @if ($category && ($category->image || $category->localized('description')))
-                <div class="catalog-heading">
-                    @if ($category->localized('description'))
-                        <p class="catalog-copy">{{ $category->localized('description') }}</p>
-                    @endif
-                    @if ($category->image)
-                    @include('frontend.pages.products.image', ['image' => $category->image])
-                    @endif
-                </div>
-            @endif
             <form class="catalog-filters" method="GET" action="{{ route('frontend.products.index', app()->getLocale()) }}">
                 <label for="product-search">
                     {{ __('catalog.search') }}
@@ -36,8 +26,29 @@
                     @endif
                 </div>
             </form>
+
+            <div class="catalog-results">
+                <p class="catalog-results__summary">
+                    @if ($category)
+                        <strong>{{ $category->localized('name') }}</strong>
+                    @endif
+                    <span>{{ trans_choice('catalog.result_count', $products->total()) }}</span>
+                </p>
+
+                @if ($category && ($category->image || $category->localized('description')))
+                    <div class="catalog-results__category">
+                        @if ($category->image)
+                            @include('frontend.pages.products.image', ['image' => $category->image])
+                        @endif
+                        @if ($description = $category->localized('description'))
+                            <p>{{ $description }}</p>
+                        @endif
+                    </div>
+                @endif
+            </div>
+
             @if ($products->isEmpty())
-                <x-site::empty-state>{{ __('catalog.empty') }}</x-site::empty-state>
+                <x-site::empty-state>{{ __($products->total() ? 'catalog.empty_page' : 'catalog.empty') }}</x-site::empty-state>
             @else
                 <div class="catalog-grid">
                     @foreach ($products as $product)

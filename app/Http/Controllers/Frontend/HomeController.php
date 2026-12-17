@@ -337,10 +337,6 @@ class HomeController extends Controller
         $context = $this->siteContext($navigation);
         $listingTitle = $context['settings']->localized('products_heading') ?: __('catalog.products');
         $pageTitle = $category?->localized('name', $locale) ?: $listingTitle;
-        $ancestors = $category ? [[
-            'label' => $listingTitle,
-            'url' => route('frontend.products.index', ['locale' => $locale]),
-        ]] : [];
         $pageSubtitle = ! $category && $context['settings']->products_intro_visible
             ? $context['settings']->localized('products_intro')
             : null;
@@ -351,7 +347,7 @@ class HomeController extends Controller
                 'languageParameters' => $languageParameters,
                 'pageRoute' => Product::PAGE_ROUTE,
                 'pageTitle' => $pageTitle,
-                'pageCover' => $this->pageCover($context['settings'], 'products', $pageTitle, $pageSubtitle, $ancestors),
+                'pageCover' => $this->pageCover($context['settings'], 'products', $listingTitle, $pageSubtitle),
                 'publishedParameters' => $parameters,
             ]);
     }
