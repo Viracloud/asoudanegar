@@ -1,18 +1,11 @@
 @extends('frontend.layouts.app')
 
 @section('content')
-    <article class="services-section" aria-labelledby="page-heading">
+    <article class="service-detail" aria-labelledby="page-heading">
         <x-site::container>
-            <header class="service-detail__heading">
-                <x-site::button :href="route('frontend.services.index', app()->getLocale())" variant="secondary">{{ __('services.back') }}</x-site::button>
-                <p>{{ $service->localized('summary') }}</p>
-            </header>
-            <div class="service-detail__body">
-                @include('frontend.pages.services.image', ['image' => $service->image, 'eager' => true])
-                <p>{{ $service->localized('description') }}</p>
-                @if (($address || $contactLinks) && ($cta = $service->localized('cta_label')))
-                    <x-site::button href="#site-footer">{{ $cta }}</x-site::button>
-                @endif
+            <div class="service-detail__layout">
+                @include('frontend.pages.services.partials.detail-main')
+                @include('frontend.pages.services.partials.detail-sidebar')
             </div>
         </x-site::container>
     </article>

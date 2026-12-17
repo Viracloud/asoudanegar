@@ -3,6 +3,7 @@
 return [
     'referenced_image' => 'This image is used by a service. Remove the reference before deleting it.',
     'title' => 'Services',
+    'overview' => 'Service overview',
     'service_title' => 'Title',
     'summary' => 'Summary',
     'description' => 'Description',

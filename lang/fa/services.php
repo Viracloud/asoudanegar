@@ -3,6 +3,7 @@
 return [
     'referenced_image' => 'این تصویر در یک خدمت استفاده شده است. پیش از حذف، آن را از خدمت جدا کنید.',
     'title' => 'خدمات',
+    'overview' => 'معرفی خدمت',
     'service_title' => 'عنوان',
     'summary' => 'خلاصه',
     'description' => 'توضیحات',

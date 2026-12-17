@@ -301,6 +301,9 @@ class HomeController extends Controller
 
         return view('frontend.pages.services.show', $context + [
             'service' => $service,
+            'publishedServices' => Service::query()->published()->ordered()->where('slug_'.$locale, '<>', '')
+                ->get(['id', 'title_'.$locale, 'slug_'.$locale]),
+            'servicesHeading' => $sectionTitle,
             'pageRoute' => 'frontend.services.show',
             'pageTitle' => $pageTitle,
             'pageCover' => $this->pageCover($context['settings'], 'services', $pageTitle, null, [[
