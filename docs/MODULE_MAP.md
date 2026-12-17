@@ -92,6 +92,8 @@ The additive Phase 05 migrations are `2026_12_03_000000_create_media_table` and 
 
 ## Phase 07 dynamic header and menus
 
+The public language dropdown centers all option labels. Each option retains its locale's text direction and destination.
+
 | Module | Routes and controllers | Data and authorization | Interface and verification |
 |---|---|---|---|
 | Navigation menus | `backend.menus.*`, `Backend/MenuController`, `Backend/SaveMenuRequest` | `Menu`, `menus`, unique identifier and header placement, `MenuPolicy` and verified administrator group | `backend/menus/{index,edit}`, `lang/{fa,ps,en}/navigation.php`, `NavigationTest` |

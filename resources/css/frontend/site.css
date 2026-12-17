@@ -293,9 +293,11 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .language-selector a {
     display: flex;
     align-items: center;
+    justify-content: center;
     min-block-size: 2.75rem;
     padding-inline: .75rem;
     border-radius: var(--radius);
+    text-align: center;
     text-decoration: none;
 }
 

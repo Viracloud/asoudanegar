@@ -1,6 +1,10 @@
 # Session handover — V4
 Static repository review completed from uploaded snapshot. No application code modified; no tests/build executed. Phase 01 local runtime baseline remains pending. Read REPOSITORY_BASELINE.md and ADMIN_TEMPLATE_MAP.md. Phase 02 authorization decisions pending owner approval. Record commands, exact results, changed files, risks, next phase and approval here.
 
+## Public language menu alignment — 2026-12-17
+
+Centered the three option labels in the shared language menu. Chrome verified matching label centers and locale destinations on the Contact page in Dari, Pashto and English at 360, 768, 1024 and 1440 CSS pixels. The Vite build passed.
+
 ## Contact page redesign — 2026-12-17
 
 The standalone Contact page reuses the public layout, header, cover, breadcrumb and footer. Localized cards display the configured contact details and social accounts from General Settings. The form uses a 40/60 desktop grid with the details at the reading start and stacks below them on mobile. Ordinary validation redirects restore bounded input once from encrypted session flash. The Contact response is private and uncached. The honeypot and attachment checks still discard inputs. Inquiry storage, optional email delivery and the administrator inbox use the existing workflow. Database schema and business records were untouched.
