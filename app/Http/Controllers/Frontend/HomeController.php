@@ -15,7 +15,9 @@ use App\Services\PublicHero;
 use App\Services\PublicNavigation;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -187,20 +189,25 @@ class HomeController extends Controller
         ]);
     }
 
-    public function contact(PublicNavigation $navigation): View
+    public function contact(PublicNavigation $navigation, Request $request): Response
     {
         $context = $this->siteContext($navigation);
         $pageTitle = $context['settings']->localized('contact_heading') ?: __('contact.title');
-        $pageSubtitle = $context['settings']->contact_intro_visible
-            ? $context['settings']->localized('contact_intro')
-            : null;
+        $intro = $context['settings']->localized('contact_intro');
+        $introOnCover = $context['settings']->contact_intro_visible;
+        $retryInput = $request->session()->pull('contact_retry_input');
 
-        return view('frontend.pages.contact.index', $context + [
+        return response()->view('frontend.pages.contact.index', $context + [
             'pageRoute' => 'frontend.contact',
             'pageTitle' => $pageTitle,
-            'pageCover' => $this->pageCover($context['settings'], 'contact', $pageTitle, $pageSubtitle),
+            'pageCover' => $this->pageCover($context['settings'], 'contact', $pageTitle, $introOnCover ? $intro : null),
+            'formIntro' => ! $introOnCover && filled($intro) ? $intro : __('contact.send_intro'),
+            'contactGroups' => collect($context['footerContactLinks'])->groupBy('icon'),
+            'contactSocials' => array_filter($context['socialLinks'], fn (array $link) => filled($link['href'] ?? null)),
+            'businessHours' => $context['settings']->localized('business_hours'),
+            'formValues' => $retryInput === null ? [] : Crypt::decrypt($retryInput),
             'publishedParameters' => array_fill_keys(array_keys(config('locales.supported')), []),
-        ]);
+        ])->header('Cache-Control', 'private, no-store');
     }
 
     public function businessAreas(PublicNavigation $navigation): View

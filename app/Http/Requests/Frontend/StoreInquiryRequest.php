@@ -4,6 +4,7 @@ namespace App\Http\Requests\Frontend;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Validation\ValidationException;
 
 class StoreInquiryRequest extends FormRequest
@@ -54,6 +55,18 @@ class StoreInquiryRequest extends FormRequest
         $response = $this->routeIs('frontend.contact.email')
             ? redirect(route('frontend.home', $locale).'#footer-contact')->withErrors($validator, 'footerContact')
             : redirect(route('frontend.contact', $locale).'#contact')->withErrors($validator);
+
+        if ($this->routeIs('frontend.contact.store') && ! $validator->errors()->hasAny(['website', 'attachment', 'attachments'])) {
+            // Keep only bounded form text, encrypted for the next render.
+            $values = array_filter(
+                $this->only(['name', 'company', 'email', 'phone', 'subject', 'message']),
+                fn ($value) => is_string($value) && strlen($value) <= 20_000,
+            );
+
+            if ($values !== []) {
+                $response->with('contact_retry_input', Crypt::encrypt($values));
+            }
+        }
 
         throw new ValidationException($validator, $response);
     }

@@ -1,6 +1,12 @@
 # Session handover — V4
 Static repository review completed from uploaded snapshot. No application code modified; no tests/build executed. Phase 01 local runtime baseline remains pending. Read REPOSITORY_BASELINE.md and ADMIN_TEMPLATE_MAP.md. Phase 02 authorization decisions pending owner approval. Record commands, exact results, changed files, risks, next phase and approval here.
 
+## Contact page redesign — 2026-12-17
+
+The standalone Contact page reuses the public layout, header, cover, breadcrumb and footer. Localized cards display the configured contact details and social accounts from General Settings. The form uses a 40/60 desktop grid with the details at the reading start and stacks below them on mobile. Ordinary validation redirects restore bounded input once from encrypted session flash. The Contact response is private and uncached. The honeypot and attachment checks still discard inputs. Inquiry storage, optional email delivery and the administrator inbox use the existing workflow. Database schema and business records were untouched.
+
+PHP lint, Blade compilation and Vite passed. All six Chrome visits returned HTTP 200 at 390 and 1440 CSS pixels in Dari, Pashto and English. The browser verified card and form placement, fonts, field labels, keyboard focus, the telephone and email schemes, and the configured social link. No horizontal overflow or clipped contact text was found. An invalid submission with only an optional value verified the error summary, field errors and one-time restoration without creating an inquiry. The current settings have no address or verified map location, so those were absent. No successful inquiry was submitted and the test database was left untouched. Captures and browser measurements are under `storage/framework/testing/contact-redesign/`.
+
 ## Database responsibility policy — 2026-12-17
 
 The owner adopted the [database responsibility policy](PROJECT_ARCHITECTURE.md#database-responsibility-separation) after the settings scalability review. The Business Areas migration added 39 columns and widened three legacy address columns to `TEXT` to fit MariaDB's row-size limit. Keep the existing `settings` columns and data in place. For new page-specific fields, check the owning domain first and assess MariaDB row-size limits before any migration. This checkpoint changed documentation only.

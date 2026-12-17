@@ -4,6 +4,7 @@ return [
     'title' => 'Contact us',
     'page_link' => 'Open the contact page',
     'send_heading' => 'Send an inquiry',
+    'send_intro' => 'Use this form to ask about our products or discuss a business partnership.',
     'send' => 'Send inquiry',
     'optional' => 'optional',
     'privacy' => 'We use your contact details to respond to your inquiry. Please leave out medical records and other sensitive information.',

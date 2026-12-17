@@ -1,6 +1,10 @@
-<form class="contact-form" method="POST" action="{{ route('frontend.contact.store', ['locale' => app()->getLocale()]) }}">
+<form id="contact" class="contact-form" aria-labelledby="contact-form-heading" method="POST"
+    action="{{ route('frontend.contact.store', ['locale' => app()->getLocale()]) }}">
     @csrf
-    <h2>{{ __('contact.send_heading') }}</h2>
+    <div class="contact-form__heading">
+        <h2 id="contact-form-heading">{{ __('contact.send_heading') }}</h2>
+        <p>{{ $formIntro }}</p>
+    </div>
     @if (session('inquiry_received'))
         <p class="contact-feedback" role="status">{{ __('contact.received') }}</p>
     @endif
@@ -27,16 +31,18 @@
                 </label>
                 @if ($type === 'textarea')
                     <textarea id="contact-{{ $field }}" name="{{ $field }}" rows="5" dir="auto" maxlength="{{ $length }}" required
-                        @error($field) aria-invalid="true" aria-describedby="contact-{{ $field }}-error" @enderror></textarea>
+                        @error($field) aria-invalid="true" aria-describedby="contact-{{ $field }}-error" @enderror>{{ $formValues[$field] ?? '' }}</textarea>
                 @else
                     <input id="contact-{{ $field }}" name="{{ $field }}" type="{{ $type }}" dir="{{ in_array($type, ['email', 'tel']) ? 'ltr' : 'auto' }}"
-                        maxlength="{{ $length }}" autocomplete="{{ $autocomplete }}" @required($required)
+                        maxlength="{{ $length }}" autocomplete="{{ $autocomplete }}" value="{{ $formValues[$field] ?? '' }}" @required($required)
                         @error($field) aria-invalid="true" aria-describedby="contact-{{ $field }}-error" @enderror>
                 @endif
                 @error($field)<p id="contact-{{ $field }}-error" class="contact-error">{{ $message }}</p>@enderror
             </div>
         @endforeach
     </div>
-    <p class="contact-privacy" id="contact-privacy">{{ __('contact.privacy') }}</p>
-    <x-site::button type="submit" aria-describedby="contact-privacy">{{ __('contact.send') }}</x-site::button>
+    <div class="contact-form__actions">
+        <p class="contact-privacy" id="contact-privacy">{{ __('contact.privacy') }}</p>
+        <x-site::button class="contact-submit" type="submit" aria-describedby="contact-privacy">{{ __('contact.send') }}</x-site::button>
+    </div>
 </form>
