@@ -9,7 +9,9 @@ test('profile page is displayed', function () {
         ->actingAs($user)
         ->get('/profile');
 
-    $response->assertOk();
+    $response->assertOk()
+        ->assertViewIs('profile.edit')
+        ->assertDontSee('assets/backend/css/bootstrap.min.css');
 });
 
 test('profile information can be updated', function () {

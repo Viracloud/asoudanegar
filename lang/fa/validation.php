@@ -27,7 +27,7 @@ return [
     'present' => 'فیلد :attribute در فرم وجود ندارد.',
     'prohibited' => 'فیلد :attribute در این فرم مجاز نیست.',
     'regex' => 'فرمت :attribute درست نیست.',
-    'required_if' => 'با این تنظیم، :attribute را نیز وارد کنید.',
+    'required_if' => 'اگر مقدار :other برابر با :value باشد، :attribute را هم وارد کنید.',
     'required_with' => 'وقتی :values را وارد می‌کنید، :attribute را هم وارد کنید.',
     'uploaded' => 'آپلود فایل :attribute انجام نشد.',
     'url' => ':attribute باید یک URL معتبر باشد.',

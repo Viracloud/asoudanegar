@@ -57,7 +57,7 @@ Read docs/REPOSITORY_BASELINE.md before work. Raw template exact path: resources
 
 | Module | Routes | Enforcement | Interface | Regression coverage |
 |---|---|---|---|---|
-| Administrator profile | profile.update, profile.destroy | ProfileUpdateRequest rejects changed administrator email. ProfileController rejects administrator deletion with 403 before password validation. | profile/edit.blade.php hides deletion; profile/partials/update-profile-information-form.blade.php disables administrator email input. | Feature/Backend/AdminAccessTest covers verified and unverified requests, forged changes, and permitted name updates. |
+| Administrator profile | profile.edit, profile.update, profile.destroy, password.update | ProfileController uses the existing administrator gate and email verification to select the admin presentation. ProfileUpdateRequest rejects changed administrator email. ProfileController rejects administrator deletion with 403 before password validation. | Verified administrators use `backend/profile/edit.blade.php` with the shared admin layout. The existing Breeze profile remains available to unverified administrators with the same account controls. | `Feature/Backend/AdminAccessTest` covers presentation, verified and unverified requests, forged changes, name updates and password feedback. |
 | Ordinary profile | profile.update, profile.destroy | Existing email validation and verification revocation, password confirmation for deletion, and cookie/session invalidation. | Existing Breeze profile controls. | Feature/ProfileTest includes replay of a remember-me cookie after deletion. |
 
 ## Phase 03 admin presentation

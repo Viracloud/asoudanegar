@@ -560,3 +560,11 @@ Standardized 223 existing Dari strings and added 62 previously missing validatio
 The focused pass checked 872 static translation references, catalog keys and placeholders, five representative Dari validation errors, PHP syntax and Blade compilation. No missing static keys remained. A live administrator session could not be checked because browser access was unavailable. The existing TinyMCE toolbar remains in English. The task changed no frontend build inputs and used no database-backed tests.
 
 A read-only check of the local content found terminology for owner review in General Settings (company description, SEO description and contact introduction), About Company (introduction and description), Business Areas 1–3 (summaries and descriptions), Services 1–3 (summaries and descriptions), Products 1–4 (summaries and descriptions, plus names for 2–4), Product Category 1 (description), Hero Slide 1 (description) and Media 16–17 (Alt Text). The check did not read inquiries or change any database records.
+
+## Administrator profile layout — 2026-12-17
+
+Verified administrators now use the shared Arefin dashboard layout at `/profile`. The profile and password forms retain the existing Breeze routes, validation and account safeguards. Ordinary users and unverified administrators continue to use the Breeze profile. The active sidebar item and localized save and validation feedback appear in the administrator view.
+
+Edge signed in with a synthetic administrator on the guarded loopback test schema and verified the page in Dari, Pashto and English at 360, 768, 1024 and 1440 CSS pixels. The fields fit the viewport and the existing password validation appeared beside the current-password field. The test server was stopped and its synthetic account removed.
+
+The guarded account, authentication and locale suites passed 56 tests and 1,859 assertions. The locale check caught missing placeholders in the Dari and Pashto conditional-required message. Both translations now retain the rule placeholders. PHP syntax, Blade compilation, Vite and Git whitespace checks passed.

@@ -27,7 +27,7 @@ return [
     'present' => 'د :attribute ډګر په فورمه کې نشته.',
     'prohibited' => 'د :attribute ډګر په دې فورمه کې اجازه نه لري.',
     'regex' => 'د :attribute بڼه سمه نه ده.',
-    'required_if' => 'له دې امستنې سره :attribute هم ولیکئ.',
+    'required_if' => 'که د :other ارزښت :value وي، :attribute هم ولیکئ.',
     'required_with' => 'کله چې :values لیکئ، :attribute هم ولیکئ.',
     'uploaded' => 'د :attribute دوتنه پورته نه شوه.',
     'url' => ':attribute باید یو سم URL وي.',

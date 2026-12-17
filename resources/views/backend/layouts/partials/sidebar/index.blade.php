@@ -36,6 +36,8 @@
             ['route' => 'backend.products.index', 'active' => 'backend.products.*', 'label' => __('catalog.products'), 'icon' => 'products'],
             ['route' => 'backend.quality.index', 'active' => 'backend.quality.*', 'label' => __('quality.title'), 'icon' => 'quality'],
             ['route' => 'backend.product-categories.index', 'active' => 'backend.product-categories.*', 'label' => __('catalog.product-categories'), 'icon' => 'categories'],
+            ['route' => 'backend.inquiries.index', 'active' => 'backend.inquiries.*', 'label' => __('contact.inbox'), 'icon' => 'inquiries'],
+            ['route' => 'profile.edit', 'active' => 'profile.edit', 'label' => __('common.profile'), 'icon' => 'profile'],
         ])
 
         @foreach ($items as $item)
@@ -47,16 +49,6 @@
                 <span class="sidebar-link-label">{{ $item['label'] }}</span>
             </a>
         @endforeach
-        <a href="{{ route('backend.inquiries.index') }}" @class(['nav-link', 'active' => request()->routeIs('backend.inquiries.*')])
-            @if (request()->routeIs('backend.inquiries.*')) aria-current="page" @endif
-            aria-label="{{ __('contact.inbox') }}" title="{{ __('contact.inbox') }}">
-            @include('backend.layouts.partials.sidebar.icon', ['name' => 'inquiries'])
-            <span class="sidebar-link-label">{{ __('contact.inbox') }}</span>
-        </a>
-        <a href="{{ route('profile.edit') }}" class="nav-link" aria-label="{{ __('common.profile') }}" title="{{ __('common.profile') }}">
-            @include('backend.layouts.partials.sidebar.icon', ['name' => 'profile'])
-            <span class="sidebar-link-label">{{ __('common.profile') }}</span>
-        </a>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="nav-link" aria-label="{{ __('common.logout') }}" title="{{ __('common.logout') }}">

@@ -16,9 +16,12 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
-        return view('profile.edit', [
-            'user' => $request->user(),
-        ]);
+        $user = $request->user();
+        $view = $user->can('access-admin') && $user->hasVerifiedEmail()
+            ? 'backend.profile.edit'
+            : 'profile.edit';
+
+        return view($view, ['user' => $user]);
     }
 
     /**
