@@ -71,4 +71,7 @@ return [
     'business_areas_collaboration_description' => 'توضیح همکاری',
     'business_areas_collaboration_primary_label' => 'عنوان دکمهٔ اصلی',
     'business_areas_collaboration_secondary_label' => 'عنوان دکمهٔ دوم (اختیاری)',
+    'activity_overview' => 'معرفی فعالیت',
+    'related_areas' => 'آشنایی با حوزه‌های فعالیت',
+    'contact_information' => 'راه‌های تماس',
 ];

@@ -227,12 +227,23 @@ class HomeController extends Controller
 
     public function businessArea(string $locale, string $slug, PublicNavigation $navigation): View
     {
-        $area = BusinessArea::query()->published()->where('slug_'.app()->getLocale(), $slug)
+        $area = BusinessArea::query()->published()->where('slug_'.$locale, $slug)
             ->with(['primaryImage', 'secondaryImage'])->firstOrFail();
-        abort_unless($area->localized('slug') === $slug, 404);
+        abort_unless($area->localized('slug', $locale) === $slug, 404);
         $context = $this->siteContext($navigation);
-        $pageTitle = $area->localized('title') ?: __('business-areas.title');
+        $pageTitle = $area->localized('title', $locale) ?: __('business-areas.title');
         $sectionTitle = $context['settings']->localized('activities_heading') ?: __('business-areas.title');
+        $publishedAreas = BusinessArea::query()->published()->ordered()->get([
+            'id', 'title_'.$locale, 'slug_'.$locale,
+        ]);
+        $settings = $context['settings']->load('businessAreasCollaborationImage');
+        $collaborationVisible = $settings->businessAreasCollaborationReady($locale);
+        $collaborationImage = $collaborationVisible ? $settings->availableBusinessAreasCollaborationImage() : null;
+        $contactLinks = array_values(array_filter(
+            $context['contactLinks'],
+            static fn (array $link): bool => str_starts_with($link['href'], 'tel:')
+                || str_starts_with($link['href'], 'mailto:'),
+        ));
         $parameters = [];
         foreach (array_keys(config('locales.supported')) as $code) {
             $parameters[$code] = ['slug' => $area->localized('slug', $code)];
@@ -240,6 +251,10 @@ class HomeController extends Controller
 
         return view('frontend.pages.business-areas.show', $context + [
             'area' => $area,
+            'publishedAreas' => $publishedAreas,
+            'businessAreaContactLinks' => $contactLinks,
+            'businessAreasCollaborationVisible' => $collaborationVisible,
+            'businessAreasCollaborationImage' => $collaborationImage,
             'pageRoute' => 'frontend.business-areas.show',
             'pageTitle' => $pageTitle,
             'pageCover' => $this->pageCover($context['settings'], 'business-areas', $pageTitle, null, [[

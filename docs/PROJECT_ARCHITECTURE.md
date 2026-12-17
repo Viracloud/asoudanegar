@@ -233,6 +233,8 @@ Business areas have explicit Dari, Pashto and English title, summary, descriptio
 
 Section headings and introductions live on the existing settings singleton. The module owns their validation and editor. Public area queries filter published records and use display order followed by ID for stable ordering. The homepage additionally filters by homepage visibility. Public details resolve the exact slug in the active locale and use the other saved slugs for language links and hreflang. The public image endpoint requires a published reference independently of homepage visibility.
 
+The detail page reuses the shared page cover and the existing localized title, summary, description, primary and secondary media references. `HomeController` provides an ordered list of published localized destinations for the current-area sidebar, and only exposes the existing settings-backed collaboration section when its locale is ready. The contact card uses existing global phone and email settings. The editor remains the existing Business Areas CRUD form; this presentation adds no schema or gallery structure. Detail markup is split between `resources/views/frontend/pages/business-areas/partials/detail-main.blade.php` and `resources/views/frontend/pages/business-areas/partials/detail-sidebar.blade.php`, with its scoped layout in `resources/css/frontend/site.css`.
+
 ### Public footer
 
 The shared public shell uses the General Settings singleton for branding, localized company introduction, contact details and social links. Footer settings add optional localized headings and copyright text, plus four column visibility flags. The year comes from the application clock. The existing menu location and item hierarchy support footer quick links and allowlisted destinations.

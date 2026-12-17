@@ -71,4 +71,7 @@ return [
     'business_areas_collaboration_description' => 'د همکارۍ تشریح',
     'business_areas_collaboration_primary_label' => 'د لومړۍ تڼۍ نوم',
     'business_areas_collaboration_secondary_label' => 'د دویمې تڼۍ نوم (اختیاري)',
+    'activity_overview' => 'د فعالیت پېژندنه',
+    'related_areas' => 'د سوداګرۍ له برخو سره بلدتیا',
+    'contact_information' => 'د اړیکې معلومات',
 ];
