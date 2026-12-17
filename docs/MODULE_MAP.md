@@ -165,7 +165,7 @@ Additive migration: 2026_12_04_000001_create_business_areas_table. No automatic 
 
 | Module | Routes and classes | Data and authorization | Views and verification |
 |---|---|---|---|
-| Quality section and items | `backend.quality.*`, `QualityController`, `QualityCommitmentPolicy`, `SaveQualityCommitmentRequest`, `UpdateQualitySectionRequest` | Verified administrators, localized settings and ordered items, optional library image, private preview, complete translations on publication | `backend/quality`, shared localized fields and direct image upload, `QualityTest` |
+| Quality section and items | `backend.quality.*`, `QualityController`, `QualityCommitmentPolicy`, `SaveQualityCommitmentRequest`, `UpdateQualitySectionRequest` | Verified administrators, localized settings and ordered items, optional library image, private preview, complete translations on publication | `backend/quality` separates homepage settings and the item list. The item form groups translations, direct upload, conditional certificate evidence and publication. `QualityTest` covers rendering and publication. |
 | Public quality section | `frontend.home#quality`, `frontend.quality.image`, `QualityImageController`, `PublicNavigation` | Visible section and published items with evidence and approval required for certificates. Evidence references remain private. Public image authorization follows current visibility. | `frontend/home/sections/quality`, `site.css`, `QualityTest` |
 | Schema and media | `2026_12_04_000004_create_quality_commitments_table`, `MediaService` | Nullable TEXT translations, settings columns, ordered publication index and restrictive media foreign key. No seeded claims or credentials. | Guarded MariaDB refresh and media protection tests |
 

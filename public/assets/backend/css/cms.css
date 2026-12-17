@@ -39,6 +39,21 @@
     box-shadow: none;
 }
 
+.quality-section-settings > summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.quality-section-settings .admin-form {
+    border: 0;
+    box-shadow: none;
+}
+
+.quality-editor__translations [data-settings-tabs] > .card-custom-p {
+    padding: 0;
+    border: 0;
+}
+
 .cms-picker-preview {
     width: 6rem;
     height: 4rem;

@@ -33,8 +33,16 @@ test('quality management and preview require verified administrators', function 
     $this->actingAs(User::factory()->create())->put('/admin/quality/section')->assertForbidden();
     $this->get('/admin/quality/'.$item->id)->assertForbidden();
     $this->actingAs(aboutAdmin(['email_verified_at' => null]))->get('/admin/quality')->assertRedirect(route('verification.notice'));
-    $this->actingAs(aboutAdmin())->get('/admin/quality')->assertOk();
-    $this->get('/admin/quality/create')->assertOk();
+    $this->actingAs(aboutAdmin())->get('/admin/quality')->assertOk()
+        ->assertSee('class="card mb-4 quality-section-settings"', false)
+        ->assertSee(__('quality.save_section'))
+        ->assertSee(__('quality.items'));
+    $this->get('/admin/quality/create')->assertOk()
+        ->assertSeeInOrder([
+            'id="is_certificate"', 'id="quality-item-tab-fa"', 'name="image_id_upload"',
+            'id="quality-certificate"', 'id="is_published"',
+        ], false)
+        ->assertSee(__('quality.save_item'));
 });
 
 test('incomplete quality drafts have a private preview and protect referenced media', function () {

@@ -27,4 +27,16 @@ class UpdateQualitySectionRequest extends FormRequest
 
         return $rules;
     }
+
+    public function attributes(): array
+    {
+        $attributes = ['quality_visible' => __('quality.quality_visible')];
+        foreach (config('locales.supported') as $locale => $language) {
+            foreach (array_keys(self::FIELDS) as $field) {
+                $attributes[$field.'_'.$locale] = __('quality.'.$field).' ('.$language['label'].')';
+            }
+        }
+
+        return $attributes;
+    }
 }

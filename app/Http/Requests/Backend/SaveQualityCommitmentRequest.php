@@ -41,4 +41,24 @@ class SaveQualityCommitmentRequest extends ContentImageRequest
 
         return $rules + $this->imageRules();
     }
+
+    public function attributes(): array
+    {
+        $attributes = [
+            'display_order' => __('services.display_order'),
+            'is_published' => __('services.is_published'),
+            'is_certificate' => __('quality.is_certificate'),
+            'image_id' => __('quality.optional_image'),
+            'image_id_upload' => __('quality.optional_image'),
+            'certificate_approved' => __('quality.certificate_approved'),
+            'certificate_evidence' => __('quality.certificate_evidence'),
+        ];
+
+        foreach (config('locales.supported') as $locale => $language) {
+            $attributes['title_'.$locale] = __('quality.item_title').' ('.$language['label'].')';
+            $attributes['description_'.$locale] = __('quality.description').' ('.$language['label'].')';
+        }
+
+        return $attributes;
+    }
 }

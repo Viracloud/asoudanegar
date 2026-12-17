@@ -79,6 +79,20 @@ document.querySelectorAll('[data-settings-tabs]').forEach(settingsTabs => {
     }, true);
 });
 
+document.querySelectorAll('[data-quality-item-form]').forEach(form => {
+    const type = form.elements.is_certificate;
+    const certificate = form.querySelector('[data-quality-certificate]');
+
+    function updateCertificateFields() {
+        const isCertificate = type.value === '1';
+        certificate.hidden = !isCertificate;
+        certificate.disabled = !isCertificate;
+    }
+
+    type.addEventListener('change', updateCertificateFields);
+    updateCertificateFields();
+});
+
 document.querySelectorAll('[data-image-upload]').forEach(upload => {
     const input = upload.querySelector('input[type="file"]');
     const previews = upload.querySelector('[data-upload-previews]');

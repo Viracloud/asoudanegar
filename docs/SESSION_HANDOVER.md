@@ -574,3 +574,9 @@ The guarded account, authentication and locale suites passed 56 tests and 1,859 
 The shared cover uses minimum heights of 180 px on mobile, 224 px on tablet and 272 px on desktop. Its vertical padding is smaller, and the cover can expand to fit longer titles and subtitles. The CSS change applies to all pages that use the shared cover.
 
 Edge passed 72 checks across About, Contact, Business Areas and Products listings and representative detail pages in Dari, Pashto and English at 360, 768, 1024 and 1440 CSS pixels. The cover images loaded, the title and breadcrumb fit inside the cover, and the pages had no horizontal overflow. Vite and Git whitespace checks passed.
+
+## Quality and commitments forms — 2026-12-17
+
+The quality dashboard separates homepage visibility and translated section text from the list of commitments and certificates. The add and edit form groups the item type, translated title and description, optional image upload, certificate evidence and approval, and publication controls. Certificate fields appear when the certificate type is selected. The request validation labels match the form in all three languages. The existing validation rules, approval safeguards, image upload and database schema were preserved.
+
+The guarded suites passed 27 tests and 1,884 assertions. Edge checked settings, create and edit in Dari, Pashto and English at 360, 768, 1024 and 1440 CSS pixels. A failed certificate publication returned to visible approval and evidence errors. The loopback server and synthetic administrator and draft were cleaned up. PHP and JavaScript syntax, Blade compilation, Vite and Git whitespace checks passed.
