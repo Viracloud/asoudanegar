@@ -243,3 +243,5 @@ Migration `2026_12_16_000300_add_business_areas_listing_presentation_to_settings
 The shared public header uses `frontend/components/language-selector.blade.php` with the existing locale-specific route parameters from `HomeController`. The public layout reads the validated WhatsApp URL from the existing site context. General Settings → Contact manages `settings.whatsapp` and `settings.whatsapp_floating_visible` through the existing protected settings form and `UpdateSettingRequest`. Migration `2026_12_21_000001_add_whatsapp_floating_visibility_to_settings_table.php` adds only the visibility flag. The public stylesheet owns responsive sizing and fixed placement.
 
 The floating WhatsApp contact is 48 px on desktop and 44 px on mobile. The shared footer social list excludes WhatsApp.
+
+At mobile widths, the public topbar uses a compact two-column grid with contact links and the three language options on one row.

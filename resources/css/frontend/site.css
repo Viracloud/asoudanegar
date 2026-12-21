@@ -270,11 +270,18 @@ img { display: block; max-inline-size: 100%; block-size: auto; }
 .language-selector a[aria-current="page"] { color: var(--brand-gold); font-weight: 700; }
 
 @media (width < 48rem) {
-    .site-topbar__inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .site-topbar__contacts { justify-content: center; flex-wrap: wrap; }
-    .site-topbar__actions { justify-self: center; }
-    .site-topbar__divider { display: none; }
-    .site-topbar__link { font-size: .6875rem; }
+    .site-topbar__inner {
+        inline-size: calc(100% - 12px);
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: .25rem;
+    }
+    .site-topbar__contacts { flex-wrap: nowrap; gap: .25rem; }
+    .site-topbar__link { gap: .15rem; font-size: .625rem; white-space: nowrap; }
+    .site-topbar__link bdi { overflow: hidden; text-overflow: ellipsis; }
+    .site-topbar__link svg { inline-size: .7rem; block-size: .7rem; }
+    .site-topbar__divider, .site-topbar__social { display: none; }
+    .language-selector { font-size: .6875rem; }
+    .language-selector a { padding-inline: .25rem; }
 }
 
 .floating-whatsapp {

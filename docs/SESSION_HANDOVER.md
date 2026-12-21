@@ -608,3 +608,7 @@ PHP syntax, Blade compilation, Vite and Git whitespace checks passed. Edge check
 ## Floating WhatsApp refinement — 2026-12-21
 
 The owner entered a valid-format number and the visibility switch was enabled. The floating button now measures 48 px on desktop and 44 px on mobile. The footer social list excludes WhatsApp while the shared floating link remains active. Edge confirmed 15 public Contact views across three locales and five widths, fixed position during scroll, correct dimensions and absence of the footer WhatsApp icon. Captures: `storage/framework/testing/language-whatsapp-compact/`. Blade compilation and Vite passed.
+
+## Mobile topbar single-line layout — 2026-12-21
+
+The mobile topbar keeps the phone, email and all three language links on one row using compact spacing and typography. In the current data all five links fit without clipping at 360 and 390 CSS pixels in Dari, Pashto and English. Edge verified 15 Contact views at 360, 390, 768, 1024 and 1440 px, including the fixed WhatsApp button. Vite and Git whitespace checks passed. Captures: `storage/framework/testing/mobile-topbar-single-row/`.
