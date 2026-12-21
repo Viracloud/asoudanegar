@@ -913,6 +913,9 @@ body:has(.floating-whatsapp) .back-to-top { left: auto; right: max(16px, env(saf
 .page-cover__group {
     display: grid;
     justify-items: start;
+.about-home__overlay:lang(en) { max-inline-size: 100%; }
+.about-home__overlay-heading:lang(en) { font-size: clamp(.75rem, 1.05vw, .9375rem); }
+
     gap: .875rem;
     max-inline-size: 52rem;
     min-inline-size: 0;

@@ -61,6 +61,7 @@ class AboutCompanyController extends Controller
                 $about = AboutCompany::query()->lockForUpdate()->findOrFail(AboutCompany::ID);
                 foreach ([
                     'why_items', 'about_statistics', 'mission_icon', 'vision_icon', 'values_icon',
+                    'statistic_value', 'statistic_visible', 'overlay_destination',
                     'banner_subtitle_visible', 'introduction_visible', 'introduction_cta_visible',
                     'principles_visible', 'mission_visible', 'vision_visible', 'values_visible',
                     'why_visible', 'about_statistics_visible', 'collaboration_visible',
@@ -71,7 +72,21 @@ class AboutCompanyController extends Controller
                     }
                 }
 
-                $about->update($attributes + ['statistic_visible' => false] + array_fill_keys($about->getFillable(), null));
+                // Preserve homepage-only fields absent from the standalone editor.
+                foreach (array_keys(config('locales.supported')) as $locale) {
+                    foreach ([
+                        'about_tab_label', 'vision_tab_label', 'contact_tab_label', 'contact_tab_description',
+                        'statistic_label', 'checklist_item_one', 'checklist_item_two', 'checklist_item_three',
+                        'overlay_heading', 'overlay_link_label',
+                    ] as $field) {
+                        $key = $field.'_'.$locale;
+                        if (! array_key_exists($key, $attributes)) {
+                            $attributes[$key] = $about->getAttribute($key);
+                        }
+                    }
+                }
+
+                $about->update($attributes + array_fill_keys($about->getFillable(), null));
             }, 3);
         });
 

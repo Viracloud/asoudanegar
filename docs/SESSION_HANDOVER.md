@@ -638,3 +638,9 @@ Blade compilation, Vite and Git whitespace checks passed. Edge verified the acti
 ## Hero focused gradient — 2026-12-21
 
 The overlay is strongest behind the copy and fades toward the unobstructed image. Start/end gradients follow document direction, centered copy uses a radial gradient, and mobile uses a vertical gradient without blanket image darkening. The CMS opacity remains effective. Edge checked the overlay, white text and absence of image brightness filters in 15 homepage views across three locales and five widths. Vite and Git whitespace checks passed. Captures: `storage/framework/testing/hero-gradient-focused/`.
+
+## Homepage About photo overlay editor — 2026-12-21
+
+The existing About → Company introduction form now displays the seven overlay inputs (heading and link label in three locales, and destination). Existing controller validation and allowlisted About/Contact routes are reused. The update preserves homepage-only values omitted from the standalone editor. The English overlay heading uses smaller responsive typography and additional available photo width. No schema or data changes were required.
+
+PHP lint, Blade compilation, Vite and Git whitespace checks passed. A read-only render confirmed all seven fields and current saved values. Edge verified 15 homepage views across three locales and five widths; the current English heading fits on one line at every checked width. Captures: `storage/framework/testing/about-overlay-editor/`. The database-backed suite was not run because the local configuration is cached and the guarded testing workflow requires uncached testing configuration. An authenticated save was not exercised.

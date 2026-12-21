@@ -52,7 +52,10 @@ test('only verified administrators can edit or preview About Company', function 
         ->assertRedirect(route('verification.notice'));
     $this->put('/admin/about')->assertRedirect(route('verification.notice'));
 
-    $this->actingAs(aboutAdmin())->get('/admin/about')->assertOk()->assertSee(route('backend.about.preview'));
+    $this->actingAs(aboutAdmin())->get('/admin/about')->assertOk()->assertSee(route('backend.about.preview'))
+        ->assertSee('name="overlay_destination"', false)
+        ->assertSee('name="overlay_heading_en"', false)
+        ->assertSee('name="overlay_link_label_en"', false);
 });
 
 test('the database enforces the seeded About Company singleton', function () {
@@ -107,13 +110,20 @@ test('published content and CTA are localized and disabling visibility withdraws
     Storage::fake('media');
     $image = aboutImage();
     $secondary = aboutImage('secondary.png');
+    AboutCompany::sole()->update(['about_tab_label_en' => 'Existing homepage tab']);
     $content = aboutContent($image, [
+        'overlay_destination' => 'frontend.contact',
+        'overlay_heading_fa' => 'Overlay fa', 'overlay_heading_ps' => 'Overlay ps', 'overlay_heading_en' => 'Overlay en',
+        'overlay_link_label_fa' => 'Contact fa', 'overlay_link_label_ps' => 'Contact ps', 'overlay_link_label_en' => 'Contact en',
         'secondary_image_id' => $secondary->id,
         'cta_destination' => AboutCompany::PAGE_ROUTE,
         'cta_label_en' => 'Read more', 'cta_label_fa' => 'بیشتر بخوانید', 'cta_label_ps' => 'نور ولولئ',
         'mission_en' => 'Company mission', 'description_en' => '<img src=x onerror=alert(1)>',
     ]);
     $this->actingAs(aboutAdmin())->put('/admin/about', $content)->assertRedirect('/admin/about')->assertSessionHasNoErrors();
+    expect(AboutCompany::sole()->about_tab_label_en)->toBe('Existing homepage tab');
+    $this->get('/en')->assertSee('Overlay en')->assertSee('Contact en')
+        ->assertSee('href="'.route('frontend.contact', ['locale' => 'en']).'"', false);
     foreach (['en' => 'Read more', 'fa' => 'بیشتر بخوانید', 'ps' => 'نور ولولئ'] as $locale => $label) {
         $url = route('frontend.about', ['locale' => $locale]);
         $this->get("/{$locale}")->assertOk()->assertSeeInOrder(['id="about"', 'href="'.$url.'"'], false)->assertSee($label);

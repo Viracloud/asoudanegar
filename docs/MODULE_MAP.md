@@ -251,3 +251,5 @@ The pre-footer email follow-up form uses compact heading and description typogra
 The public site defaults to English via `config/locales.php`. Explicit locale routes and administrator session preferences retain their existing behavior.
 
 Hero overlay opacity remains editable per slide, with direction-aware desktop gradients and a vertical mobile gradient to preserve photograph clarity away from the text.
+
+About Company → Company introduction exposes the homepage image-overlay heading and link label in all three locales, plus the existing allowlisted destination. Saving this form preserves existing homepage-only fields absent from the editor.
