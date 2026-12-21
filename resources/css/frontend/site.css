@@ -434,8 +434,6 @@ body:has(.floating-whatsapp) .back-to-top { left: auto; right: max(16px, env(saf
         rgb(0 13 29 / var(--hero-overlay));
 }
 
-.hero--without-overlay .hero__slide::before { content: none; }
-
 .hero__content { padding-block: clamp(2.25rem, 4vw, 4.5rem); }
 .hero__copy { inline-size: min(100%, 50rem); min-inline-size: 0; }
 .hero__slide--center .hero__copy { margin-inline: auto; text-align: center; }
