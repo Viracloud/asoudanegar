@@ -634,3 +634,7 @@ Rebuilt the existing Laravel configuration cache. Live Apache requests to the ro
 Removed the local-only overlay bypass at the owner’s request. The existing CMS-controlled navy overlay now applies consistently; the current published slide uses 65 percent opacity. The slide image, copy and saved settings were preserved.
 
 Blade compilation, Vite and Git whitespace checks passed. Edge verified the active hero overlay and white heading in all three locales at 360, 390, 768, 1024 and 1440 px. Representative desktop and mobile captures show readable white text against the bright image. Captures: `storage/framework/testing/hero-overlay-restored/`.
+
+## Hero focused gradient — 2026-12-21
+
+The overlay is strongest behind the copy and fades toward the unobstructed image. Start/end gradients follow document direction, centered copy uses a radial gradient, and mobile uses a vertical gradient without blanket image darkening. The CMS opacity remains effective. Edge checked the overlay, white text and absence of image brightness filters in 15 homepage views across three locales and five widths. Vite and Git whitespace checks passed. Captures: `storage/framework/testing/hero-gradient-focused/`.

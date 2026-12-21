@@ -249,3 +249,5 @@ At mobile widths, the public topbar uses a compact two-column grid with contact 
 The pre-footer email follow-up form uses compact heading and description typography in the shared public stylesheet, with a wider copy column on desktop.
 
 The public site defaults to English via `config/locales.php`. Explicit locale routes and administrator session preferences retain their existing behavior.
+
+Hero overlay opacity remains editable per slide, with direction-aware desktop gradients and a vertical mobile gradient to preserve photograph clarity away from the text.
