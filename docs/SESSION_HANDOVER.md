@@ -622,3 +622,9 @@ PHP lint, Blade compilation and Git whitespace checks passed. Edge checked 15 Co
 ## Email follow-up typography — 2026-12-21
 
 Reduced the shared pre-footer email form heading and description typography and widened the desktop copy column. Edge verified all three locales at 360, 390, 768, 1024 and 1440 px. The heading fits on one line at every checked width; the description fits on one line at 768 px and above and wraps to two readable lines at 360 and 390 px. The content remains complete and no overflow was measured. Vite and Git whitespace checks passed. Captures: `storage/framework/testing/email-form-typography/`.
+
+## English public default — 2026-12-21
+
+The public root and default alternate-language URL now use English. The existing Dari default for non-localized administrator/authentication routes and the administrator session preference remain in effect through a separate configuration value. The public redirect assertions were updated.
+
+Rebuilt the existing Laravel configuration cache. Live Apache requests to the root redirected to English; explicit Dari, Pashto and English homepages and the Dari login returned HTTP 200. The About page in every locale advertised the English x-default URL. PHP lint and Git whitespace checks passed. The database-backed tests were not run.

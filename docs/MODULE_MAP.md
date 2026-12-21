@@ -247,3 +247,5 @@ The floating WhatsApp contact is 48 px on desktop and 44 px on mobile. The share
 At mobile widths, the public topbar uses a compact two-column grid with contact links and the three language options on one row.
 
 The pre-footer email follow-up form uses compact heading and description typography in the shared public stylesheet, with a wider copy column on desktop.
+
+The public site defaults to English via `config/locales.php`. Explicit locale routes and administrator session preferences retain their existing behavior.
