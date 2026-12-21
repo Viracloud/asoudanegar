@@ -618,3 +618,7 @@ The mobile topbar keeps the phone, email and all three language links on one row
 The topbar social list excludes WhatsApp. Public contact information and footer use the existing localized company address and location icon in place of office hours. The previously saved hours and administrator fields remain available. The three address values are currently empty; enter approved address translations in General Settings to display the location. No data or schema changes were needed.
 
 PHP lint, Blade compilation and Git whitespace checks passed. Edge checked 15 Contact-page views across three locales and five widths; WhatsApp was absent from topbar and footer social lists and remained fixed while scrolling. The existing address view renders the location icon in each locale with in-memory sample data; no synthetic address was saved. The database-backed suite was not run. Captures: `storage/framework/testing/contact-address-topbar/`.
+
+## Email follow-up typography — 2026-12-21
+
+Reduced the shared pre-footer email form heading and description typography and widened the desktop copy column. Edge verified all three locales at 360, 390, 768, 1024 and 1440 px. The heading fits on one line at every checked width; the description fits on one line at 768 px and above and wraps to two readable lines at 360 and 390 px. The content remains complete and no overflow was measured. Vite and Git whitespace checks passed. Captures: `storage/framework/testing/email-form-typography/`.

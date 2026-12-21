@@ -1300,8 +1300,9 @@ body:has(.floating-whatsapp) .back-to-top { left: auto; right: max(16px, env(saf
     min-inline-size: 0;
 }
 
-.site-footer-cta h2 {
-    font-size: clamp(1.25rem, 1rem + .8vw, 1.7rem);
+.site-footer-cta .site-footer-cta__intro h2 {
+    font-size: clamp(1rem, .875rem + .5vw, 1.375rem);
+    line-height: 1.5;
     text-wrap: balance;
     overflow-wrap: anywhere;
 }
@@ -1309,7 +1310,8 @@ body:has(.floating-whatsapp) .back-to-top { left: auto; right: max(16px, env(saf
 .site-footer-cta__intro p {
     margin-block-start: .25rem;
     color: var(--muted);
-    font-size: .9375rem;
+    font-size: .8125rem;
+    line-height: 1.6;
     overflow-wrap: anywhere;
     white-space: pre-line;
 }
@@ -1366,13 +1368,15 @@ body:has(.floating-whatsapp) .back-to-top { left: auto; right: max(16px, env(saf
 .site-footer-cta__feedback--error { background: #fff1f1; color: var(--error); }
 
 @media (max-width: 35rem) {
+    .site-footer-cta .site-footer-cta__intro h2 { font-size: .84375rem; }
+    .site-footer-cta__intro p { font-size: .75rem; }
     .site-footer-cta__fields { gap: .625rem; padding: 0; border: 0; background: transparent; }
     .site-footer-cta__fields input { border-color: #869bb0; background: var(--surface); }
     .site-footer-cta__fields > * { inline-size: 100%; }
 }
 
-@media (min-width: 56rem) {
-    .site-footer-cta__inner { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+@media (min-width: 64rem) {
+    .site-footer-cta__inner { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
     .site-footer-cta__form { padding-inline-start: clamp(1rem, 2.3vw, 2rem); border-inline-start: 1px solid var(--line); }
 }
 
@@ -2396,7 +2400,7 @@ h2.home-section-title,
     line-height: 1.55;
 }
 
-:is(.about-home__panel p, .activities-slider__heading p, .services-section--home .services-heading__intro, .quality-section__heading p, .site-footer-cta--home .site-footer-cta__intro p) {
+:is(.about-home__panel p, .activities-slider__heading p, .services-section--home .services-heading__intro, .quality-section__heading p) {
     color: var(--muted);
     font-size: clamp(1rem, .975rem + .1vw, 1.0625rem);
     line-height: 1.8;
