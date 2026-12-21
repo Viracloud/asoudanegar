@@ -1,17 +1,4 @@
 <div class="contact-information">
-    @if ($address || $footerMapLink)
-        <div class="contact-card">
-            <span class="contact-card__icon"><x-site::contact-icon type="location" /></span>
-            <div>
-                <h2>{{ __('cms.fields.address') }}</h2>
-                @if ($address)<address>{{ $address }}</address>@endif
-                @if ($footerMapLink)
-                    <a href="{{ $footerMapLink['href'] }}" target="_blank" rel="noopener noreferrer">{{ $footerMapLink['label'] }}</a>
-                @endif
-            </div>
-        </div>
-    @endif
-
     @foreach ($contactGroups as $icon => $links)
         <div class="contact-card">
             <span class="contact-card__icon"><x-site::contact-icon :type="$icon" /></span>
@@ -26,12 +13,15 @@
         </div>
     @endforeach
 
-    @if ($businessHours)
+    @if ($address || $footerMapLink)
         <div class="contact-card">
-            <span class="contact-card__icon"><x-site::contact-icon type="hours" /></span>
+            <span class="contact-card__icon"><x-site::contact-icon type="location" /></span>
             <div>
-                <h2>{{ __('contact.fields.business_hours') }}</h2>
-                <p>{{ $businessHours }}</p>
+                <h2>{{ __('cms.fields.address') }}</h2>
+                @if ($address)<address>{{ $address }}</address>@endif
+                @if ($footerMapLink)
+                    <a href="{{ $footerMapLink['href'] }}" target="_blank" rel="noopener noreferrer">{{ $footerMapLink['label'] }}</a>
+                @endif
             </div>
         </div>
     @endif

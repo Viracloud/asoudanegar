@@ -19,12 +19,6 @@
                     </div>
                 </li>
             @endif
-            @if ($hours = $settings->localized('business_hours'))
-                <li>
-                    <span class="site-footer__contact-icon"><x-site::contact-icon type="hours" /></span>
-                    <p>{{ $hours }}</p>
-                </li>
-            @endif
         </ul>
     </address>
 </div>

@@ -612,3 +612,9 @@ The owner entered a valid-format number and the visibility switch was enabled. T
 ## Mobile topbar single-line layout — 2026-12-21
 
 The mobile topbar keeps the phone, email and all three language links on one row using compact spacing and typography. In the current data all five links fit without clipping at 360 and 390 CSS pixels in Dari, Pashto and English. Edge verified 15 Contact views at 360, 390, 768, 1024 and 1440 px, including the fixed WhatsApp button. Vite and Git whitespace checks passed. Captures: `storage/framework/testing/mobile-topbar-single-row/`.
+
+## Public contact address and topbar social icons — 2026-12-21
+
+The topbar social list excludes WhatsApp. Public contact information and footer use the existing localized company address and location icon in place of office hours. The previously saved hours and administrator fields remain available. The three address values are currently empty; enter approved address translations in General Settings to display the location. No data or schema changes were needed.
+
+PHP lint, Blade compilation and Git whitespace checks passed. Edge checked 15 Contact-page views across three locales and five widths; WhatsApp was absent from topbar and footer social lists and remained fixed while scrolling. The existing address view renders the location icon in each locale with in-memory sample data; no synthetic address was saved. The database-backed suite was not run. Captures: `storage/framework/testing/contact-address-topbar/`.

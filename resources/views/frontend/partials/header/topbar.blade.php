@@ -13,6 +13,7 @@
             <span class="site-topbar__divider" aria-hidden="true">|</span>
             <ul class="site-topbar__social" aria-label="{{ __('cms.tabs.social') }}" role="list">
                 @foreach ($socialLinks as $network => $link)
+                    @continue($network === 'whatsapp')
                     <li>
                         @isset($link['href'])
                             <a class="site-topbar__social-icon" href="{{ $link['href'] }}" aria-label="{{ $link['label'] }}">

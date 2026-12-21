@@ -48,7 +48,7 @@ test('localized contact pages keep the form while the homepage links to contact'
         ->assertDontSee('class="contact-form"', false)->assertDontSee('Introduction '.$locale);
 
     $this->get('/'.$locale.'/contact')->assertOk()->assertSee('dir="'.$dir.'"', false)
-        ->assertSee('Heading '.$locale)->assertSee('Introduction '.$locale)->assertSee('Hours '.$locale)
+        ->assertSee('Heading '.$locale)->assertSee('Introduction '.$locale)->assertDontSee('Hours '.$locale)
         ->assertSee('Shared address')->assertSee('tel:+12025550101')->assertSee('mailto:company@example.test')
         ->assertSee('https://wa.me/12025550102')->assertSee('https://www.openstreetmap.org/node/123')
         ->assertSee('name="_token"', false)->assertSee('/ps/contact')->assertSee('/en/contact')->assertSee('/fa/contact')

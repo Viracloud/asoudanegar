@@ -204,7 +204,6 @@ class HomeController extends Controller
             'formIntro' => ! $introOnCover && filled($intro) ? $intro : __('contact.send_intro'),
             'contactGroups' => collect($context['footerContactLinks'])->groupBy('icon'),
             'contactSocials' => array_filter($context['socialLinks'], fn (array $link) => filled($link['href'] ?? null)),
-            'businessHours' => $context['settings']->localized('business_hours'),
             'formValues' => $retryInput === null ? [] : Crypt::decrypt($retryInput),
             'publishedParameters' => array_fill_keys(array_keys(config('locales.supported')), []),
         ])->header('Cache-Control', 'private, no-store');
@@ -471,7 +470,7 @@ class HomeController extends Controller
         $locale = app()->getLocale();
         $brandLogo = $settings->brandLogo($locale);
         $footerLogo = $settings->footer_company_visible ? $settings->brandLogo($locale, dark: true) : null;
-        $hasContact = $settings->footer_contact_visible && (bool) ($address || $footerMapLink || $footerContactLinks || $settings->localized('business_hours'));
+        $hasContact = $settings->footer_contact_visible && (bool) ($address || $footerMapLink || $footerContactLinks);
         $navigation = $publicNavigation->header($locale, $hasContact);
         $footerMenu = $settings->footer_quick_visible ? $publicNavigation->footer($locale, $hasContact) : [];
         $footerBusiness = [];
