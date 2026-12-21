@@ -19,6 +19,12 @@
             @yield('content')
         </main>
         @include('frontend.partials.footer.index')
+        @if ($settings->whatsapp_floating_visible && isset($socialLinks['whatsapp']['href']))
+            <a class="floating-whatsapp" href="{{ $socialLinks['whatsapp']['href'] }}" target="_blank" rel="noopener noreferrer"
+                aria-label="{{ __('contact.whatsapp_chat') }}">
+                <x-site::social-icon network="whatsapp" />
+            </a>
+        @endif
         <button class="back-to-top" type="button" data-scroll-progress data-label="{{ __('frontend.back_to_top') }}"
             aria-label="{{ __('frontend.back_to_top') }}" aria-hidden="true" tabindex="-1" hidden>
             <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">

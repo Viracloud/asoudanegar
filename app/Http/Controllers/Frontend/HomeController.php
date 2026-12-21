@@ -430,10 +430,11 @@ class HomeController extends Controller
             'x' => ['label' => 'X'],
         ];
 
-        if ($settings->whatsapp) {
+        $whatsappUrl = Setting::whatsappUrl($settings->whatsapp);
+        if ($whatsappUrl) {
             $socialLinks['whatsapp'] = [
                 'label' => __('cms.attributes.whatsapp'),
-                'href' => 'https://wa.me/'.preg_replace('/[^0-9]/', '', $settings->whatsapp),
+                'href' => $whatsappUrl,
             ];
             $contactLinks[] = $socialLinks['whatsapp'];
         }

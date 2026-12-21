@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'whatsapp_floating_visible' => 'Show floating WhatsApp button',
+    'whatsapp_chat' => 'Contact via WhatsApp',
     'title' => 'Contact us',
     'page_link' => 'Open the contact page',
     'send_heading' => 'Send an inquiry',

@@ -596,3 +596,11 @@ Chrome passed six homepage checks in Dari, Pashto and English at 390 and 1440 px
 ## Homepage Activities captions — 2026-12-17
 
 The photo captions use the full card width and stack the title, three-line summary, and gold action. A navy backdrop grows with the caption, and desktop cards use a common height and action baseline. The carousel retains its photos, navigation and localized links. Chrome verified the section in Dari, Pashto, and English at 360, 390, 768, 1024, and 1440 px. Section screenshots are in `storage/app/activities-caption/screenshots/`. Vite passed.
+
+## Public language selector and floating WhatsApp contact — 2026-12-21
+
+All three native language labels are visible in the public header. The existing localized page/record parameters remain in use. The shared public layout renders a bottom-left WhatsApp link only for an enabled, valid-format number. General Settings → Contact provides the existing number and new visibility checkbox. Save the owner-approved international number there and enable the checkbox; replace any temporary number with the official active number before deployment. The existing number is empty, so the floating button remains hidden pending the owner-provided number.
+
+The single additive boolean migration ran against verified local MariaDB 10.11.16, schema `asoudanegar`. Encrypted backup `storage/app/private/asoudanegar-before-whatsapp-20261221-161641.sql.enc` passed a decryption/hash comparison. Existing settings matched their pre-migration hash. The testing database was untouched.
+
+PHP syntax, Blade compilation, Vite and Git whitespace checks passed. Edge checked the Contact page in all three locales at 360, 390, 768, 1024 and 1440 px (15 HTTP 200 responses, all three links visible, one active link, no document horizontal overflow). Thirty localized Business Area, Service and Product detail links returned HTTP 200. Missing and malformed WhatsApp numbers were rejected by the URL method. The button was hidden in the current configuration; enabled-state, number update and authenticated settings save need the owner number. Screenshots and measurements: `storage/framework/testing/language-whatsapp/`.

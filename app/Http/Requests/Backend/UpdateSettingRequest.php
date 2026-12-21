@@ -28,6 +28,7 @@ class UpdateSettingRequest extends ContentImageRequest
             'brochure_upload' => ['nullable', 'file', 'extensions:pdf', 'mimes:pdf', 'mimetypes:application/pdf', 'max:10240'],
             'remove_brochure' => ['sometimes', 'boolean'],
             'contact_map_verified' => ['sometimes', 'boolean'],
+            'whatsapp_floating_visible' => ['sometimes', 'boolean'],
             'inquiry_notifications' => ['sometimes', 'boolean'],
         ];
 
@@ -46,6 +47,11 @@ class UpdateSettingRequest extends ContentImageRequest
         foreach (Setting::PHONE_FIELDS as $field) {
             $rules[$field] = ['nullable', 'string', 'max:32', 'regex:/\A\+?[0-9][0-9 ()-]{4,30}[0-9]\z/'];
         }
+        $rules['whatsapp'] = ['nullable', 'string', 'max:32', function ($attribute, $value, $fail): void {
+            if (! is_string($value) || Setting::whatsappUrl($value) === null) {
+                $fail(__('validation.regex', ['attribute' => __('cms.attributes.whatsapp')]));
+            }
+        }];
         foreach (Setting::URL_FIELDS as $field) {
             $rules[$field] = ['nullable', 'string', 'max:2048', 'url:http,https'];
         }

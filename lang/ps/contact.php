@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'whatsapp_floating_visible' => 'د واټس‌اپ نښان ښودل',
+    'whatsapp_chat' => 'د واټس‌اپ له لارې اړیکه',
     'title' => 'له موږ سره اړیکه',
     'page_link' => 'د اړیکې پاڼه پرانیستل',
     'send_heading' => 'پیغام واستوئ',

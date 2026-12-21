@@ -36,7 +36,6 @@ if (backToTop) {
 
 const header = document.querySelector('.site-header');
 const nav = header?.querySelector('.site-navigation');
-const languageSelector = header?.querySelector('details.language-selector');
 
 if (header) {
     const topbar = header.querySelector('.site-topbar');
@@ -75,28 +74,6 @@ if (header) {
     headerObserver.observe(header);
     headerObserver.observe(topbar);
 
-    if (languageSelector) {
-        new IntersectionObserver(([entry]) => {
-            if (entry.intersectionRatio < .01 && !languageSelector.matches(':has(:focus-visible)')) {
-                languageSelector.open = false;
-            }
-        }, { threshold: .01 }).observe(topbar);
-    }
-}
-
-if (languageSelector) {
-    document.addEventListener('click', event => {
-        if (!languageSelector.contains(event.target)) languageSelector.open = false;
-    });
-
-    languageSelector.addEventListener('keydown', event => {
-        if (event.key !== 'Escape' || !languageSelector.open) return;
-
-        languageSelector.open = false;
-        languageSelector.querySelector('summary').focus();
-        event.preventDefault();
-        event.stopPropagation();
-    });
 }
 
 if (nav) {

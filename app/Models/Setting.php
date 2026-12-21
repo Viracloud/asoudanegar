@@ -151,6 +151,7 @@ class Setting extends Model
         'footer_contact_heading_fa', 'footer_contact_heading_ps', 'footer_contact_heading_en',
         'footer_copyright_fa', 'footer_copyright_ps', 'footer_copyright_en',
         ...self::FOOTER_VISIBILITY,
+        'whatsapp_floating_visible',
         ...self::PHONE_FIELDS, ...self::URL_FIELDS,
     ];
 
@@ -158,6 +159,7 @@ class Setting extends Model
     {
         return [
             'hero_autoplay' => 'boolean', 'hero_interval' => 'integer', 'quality_visible' => 'boolean',
+            'whatsapp_floating_visible' => 'boolean',
             'contact_map_verified' => 'boolean', 'inquiry_notifications' => 'boolean',
             ...array_fill_keys([
                 ...self::FOOTER_VISIBILITY,
@@ -165,6 +167,17 @@ class Setting extends Model
                 'business_areas_introduction_visible', 'business_areas_collaboration_visible',
             ], 'boolean'),
         ];
+    }
+
+    public static function whatsappUrl(?string $number): ?string
+    {
+        if ($number === null || ! preg_match('/\A\+?[0-9 ()-]+\z/', $number)) {
+            return null;
+        }
+
+        $digits = str_replace([' ', '+', '(', ')', '-'], '', $number);
+
+        return preg_match('/\A[1-9][0-9]{5,14}\z/', $digits) ? 'https://wa.me/'.$digits : null;
     }
 
     public static function isMapUrl(?string $url): bool

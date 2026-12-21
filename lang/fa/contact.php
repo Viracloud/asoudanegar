@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'whatsapp_floating_visible' => 'نمایش آیکن واتس‌اپ',
+    'whatsapp_chat' => 'تماس از طریق واتس‌اپ',
     'title' => 'تماس با ما',
     'page_link' => 'رفتن به صفحهٔ تماس',
     'send_heading' => 'ارسال پیام',

@@ -99,6 +99,13 @@
                         @include('backend.components.cms-field', ['field' => $field, 'value' => $settings->$field, 'type' => 'url', 'limit' => 2048])
                     @endforeach
                 </div>
+                <div class="form-check mb-3">
+                    <input type="hidden" name="whatsapp_floating_visible" value="0">
+                    <input type="checkbox" class="form-check-input" id="whatsapp_floating_visible" name="whatsapp_floating_visible" value="1"
+                        @checked(old('whatsapp_floating_visible', $settings->whatsapp_floating_visible))>
+                    <label class="form-check-label" for="whatsapp_floating_visible">{{ __('contact.whatsapp_floating_visible') }}</label>
+                    @error('whatsapp_floating_visible')<div class="text-danger">{{ $message }}</div>@enderror
+                </div>
                 <h3 class="section-title">{{ __('contact.inquiry_notifications') }}</h3>
                 @foreach (['contact_map_verified', 'inquiry_notifications'] as $option)
                     <div class="form-check mb-3">
