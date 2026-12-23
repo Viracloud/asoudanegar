@@ -50,9 +50,6 @@
         @endif
         <div class="site-footer__bottom">
             <p>© {{ now()->year }} · {{ $settings->localized('footer_copyright') ?? __('footer.rights') }}</p>
-            @guest
-                <a href="{{ route('login') }}">{{ __('auth.login') }}</a>
-            @endguest
         </div>
     </x-site::container>
 </footer>

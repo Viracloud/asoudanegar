@@ -9,10 +9,6 @@
                 </button>
             @endforeach
         </div>
-        @if ($settings->hero_autoplay)
-            <button type="button" class="hero__playback" data-hero-playback
-                data-pause="{{ __('hero.pause') }}" data-play="{{ __('hero.play') }}">{{ __('hero.pause') }}</button>
-        @endif
         <span class="hero-sr" aria-live="polite" data-hero-announcement></span>
     </x-site::container>
     @if ($settings->hero_autoplay)
