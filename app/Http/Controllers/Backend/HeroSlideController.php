@@ -52,7 +52,7 @@ class HeroSlideController extends Controller
         Gate::authorize('viewAny', HeroSlide::class);
 
         return response()->view('backend.slides.preview', [
-            'slide' => $slide->load(['desktopImage', 'mobileImage']),
+            'slide' => $slide->load(['desktopImage', 'mobileImage', 'englishImage']),
         ])->header('Cache-Control', 'private, no-store');
     }
 

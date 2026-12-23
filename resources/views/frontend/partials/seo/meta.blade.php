@@ -1,5 +1,5 @@
-<title>{{ isset($pageTitle) ? $pageTitle.' · '.$companyName : ($settings->localized('seo_title') ?? $companyName) }}</title>
-@if ($metaDescription = $settings->localized('seo_description') ?? $settings->localized('description'))
+<title>{{ filled($seoTitle ?? null) ? $seoTitle.' · '.$companyName : (isset($pageTitle) ? $pageTitle.' · '.$companyName : ($settings->localized('seo_title') ?? $companyName)) }}</title>
+@if ($metaDescription = ($seoDescription ?? null) ?: ($settings->localized('seo_description') ?? $settings->localized('description')))
     <meta name="description" content="{{ $metaDescription }}">
 @endif
 <link rel="icon" href="{{ $settings->favicon ? route('frontend.branding.image', ['locale' => app()->getLocale(), 'kind' => 'favicon']) : asset('assets/frontend/images/favicon.png') }}">

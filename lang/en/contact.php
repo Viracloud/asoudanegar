@@ -1,9 +1,12 @@
 <?php
 
 return [
+    'whatsapp_floating_visible' => 'Show floating WhatsApp button',
+    'whatsapp_chat' => 'Contact via WhatsApp',
     'title' => 'Contact us',
     'page_link' => 'Open the contact page',
     'send_heading' => 'Send an inquiry',
+    'send_intro' => 'Use this form to ask about our products or discuss a business partnership.',
     'send' => 'Send inquiry',
     'optional' => 'optional',
     'privacy' => 'We use your contact details to respond to your inquiry. Please leave out medical records and other sensitive information.',
@@ -42,6 +45,7 @@ return [
         'website' => 'Website',
         'contact_heading' => 'Contact heading',
         'contact_intro' => 'Contact introduction',
+        'contact_intro_visible' => 'Show cover subtitle',
         'business_hours' => 'Business hours',
         'attachment' => 'Attachment',
         'attachments' => 'Attachments',

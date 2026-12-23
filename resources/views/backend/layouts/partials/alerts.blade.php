@@ -1,5 +1,8 @@
 @if (is_string(session('status')))
-    <div class="alert alert-success" role="status">{{ session('status') }}</div>
+    <div class="alert alert-success" role="status">{{ match (session('status')) {
+        'profile-updated', 'password-updated' => __('common.saved'),
+        default => session('status'),
+    } }}</div>
 @endif
 
 @if ($errors->any())

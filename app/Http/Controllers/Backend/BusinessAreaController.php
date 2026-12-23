@@ -36,11 +36,27 @@ class BusinessAreaController extends Controller
 
     public function updateSection(UpdateBusinessAreaSectionRequest $request): RedirectResponse
     {
-        $settings = Setting::current();
-        foreach ($request->validated() as $field => $value) {
-            $settings->setAttribute($field, $value);
-        }
-        $settings->save();
+        $request->saveWithImages(function (array $attributes): void {
+            DB::transaction(function () use ($attributes): void {
+                $ids = array_filter(array_intersect_key($attributes, array_flip(Setting::BUSINESS_AREAS_MEDIA_FIELDS)));
+                $images = Media::query()->available()->whereKey(array_values($ids))->orderBy('id')
+                    ->lockForUpdate()->get()->keyBy('id');
+
+                foreach ($ids as $field => $id) {
+                    $image = $images->get($id);
+                    $mustExist = ($field === 'business_areas_intro_image_id'
+                        && $attributes['business_areas_introduction_visible'])
+                        || ($field === 'business_areas_collaboration_image_id'
+                            && $attributes['business_areas_collaboration_visible']);
+
+                    if (! $image || ($mustExist && ! Storage::disk('media')->exists($image->path))) {
+                        throw ValidationException::withMessages([$field => __('cms.unavailable_image')]);
+                    }
+                }
+
+                Setting::query()->lockForUpdate()->findOrFail(Setting::ID)->update($attributes);
+            }, 3);
+        });
 
         return to_route('backend.business-areas.index')->with('status', __('business-areas.saved'));
     }

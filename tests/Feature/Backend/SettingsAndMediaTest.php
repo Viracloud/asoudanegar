@@ -211,6 +211,74 @@ test('alternative text is editable and shown in the requested admin language', f
     expect($media->fresh()->mime_type)->toBe('image/png');
 });
 
+test('the shared page cover can be uploaded once and removed to restore the stock photo', function () {
+    Storage::fake('media');
+    $stock = 'assets/frontend/images/industry-1200.jpg';
+    $cover = '/en/branding/page-cover';
+
+    $this->get('/en/contact')->assertOk()->assertSee('class="page-cover"', false)->assertSee($stock);
+    $this->get($cover)->assertNotFound();
+
+    $this->actingAs(phaseFiveAdministrator());
+    $this->get(route('backend.settings.edit'))->assertOk()->assertSee('name="page_cover_id_upload"', false);
+    $this->put(route('backend.settings.update'), [
+        'brand_preset' => 'navy-gold',
+        'page_cover_id_upload' => UploadedFile::fake()->image('cover.jpg', 960, 320),
+    ])->assertRedirect(route('backend.settings.edit'))->assertSessionHasNoErrors();
+
+    $media = Setting::current()->pageCover;
+    expect($media)->toBeInstanceOf(Media::class);
+    Storage::disk('media')->assertExists($media->path);
+
+    $this->get('/en')->assertOk()->assertDontSee('class="page-cover"', false);
+    foreach (['fa', 'ps', 'en'] as $locale) {
+        foreach (['contact', 'business-areas', 'services', 'products'] as $page) {
+            $this->get("/{$locale}/{$page}")->assertOk()
+                ->assertSee("/{$locale}/branding/page-cover")->assertDontSee($stock);
+        }
+        $this->get("/{$locale}/branding/page-cover")->assertOk()->assertHeader('Content-Type', 'image/jpeg');
+    }
+
+    $this->put(route('backend.settings.update'), [
+        'brand_preset' => 'navy-gold',
+        'remove_page_cover_id' => true,
+    ])->assertRedirect(route('backend.settings.edit'))->assertSessionHasNoErrors();
+
+    expect(Setting::current()->page_cover_id)->toBeNull();
+    Storage::disk('media')->assertExists($media->path);
+    $this->get($cover)->assertNotFound();
+    $this->get('/en/contact')->assertOk()->assertSee($stock);
+});
+
+test('a module cover uploads directly and is served only through its public cover route', function () {
+    Storage::fake('media');
+    $this->actingAs(phaseFiveAdministrator());
+    $this->get(route('backend.settings.edit'))
+        ->assertSee('name="business_areas_cover_id_upload"', false);
+
+    $this->put(route('backend.settings.update'), [
+        'brand_preset' => 'navy-gold',
+        'business_areas_cover_id_upload' => UploadedFile::fake()->image('business-areas-cover.jpg', 960, 320),
+    ])->assertRedirect(route('backend.settings.edit'))->assertSessionHasNoErrors();
+
+    $media = Setting::current()->businessAreasCover;
+    expect($media)->toBeInstanceOf(Media::class);
+    $this->get(route('backend.settings.edit'))
+        ->assertSee(route('backend.media.edit', $media));
+
+    $this->get('/fa/business-areas')->assertOk()
+        ->assertSee('/fa/branding/business-areas-cover')
+        ->assertDontSee('assets/frontend/images/industry-1200.jpg');
+    $this->get('/fa/branding/business-areas-cover')->assertOk()
+        ->assertHeader('Content-Type', 'image/jpeg')
+        ->assertStreamedContent(Storage::disk('media')->get($media->path));
+    $this->get('/fa/branding/services-cover')->assertNotFound();
+
+    $this->from(route('backend.media.edit', $media))->delete(route('backend.media.destroy', $media))
+        ->assertRedirect(route('backend.media.edit', $media))->assertSessionHasErrors('media');
+    Storage::disk('media')->assertExists($media->path);
+});
+
 test('a referenced image cannot be deleted through either the controller or the database', function (string $field) {
     Storage::fake('media');
     $media = phaseFiveImage();
@@ -222,7 +290,10 @@ test('a referenced image cannot be deleted through either the controller or the 
     expect(fn () => $media->delete())->toThrow(QueryException::class);
     Storage::disk('media')->assertExists($media->path);
     $this->assertDatabaseHas('media', ['id' => $media->id, 'deletion_started_at' => null]);
-})->with(['logo_id', 'favicon_id']);
+})->with([
+    'logo_id', 'favicon_id', 'page_cover_id',
+    'business_areas_cover_id', 'services_cover_id', 'products_cover_id', 'contact_cover_id',
+]);
 
 test('a failed insert removes the staged file', function () {
     Storage::fake('media');

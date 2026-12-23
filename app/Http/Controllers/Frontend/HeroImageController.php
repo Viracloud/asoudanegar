@@ -12,7 +12,7 @@ class HeroImageController extends Controller
 {
     public function __invoke(string $locale, Media $media, MediaService $service): StreamedResponse
     {
-        abort_unless(HeroSlide::query()->published()->referencesImage($media->id)->exists(), 404);
+        abort_unless(HeroSlide::query()->published()->referencesImage($media->id, $locale)->exists(), 404);
 
         return $service->image($media, public: true);
     }

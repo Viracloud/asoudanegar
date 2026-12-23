@@ -12,54 +12,36 @@
         @method('PUT')
         @include('backend.components.form-heading', ['title' => __('cms.form.edit', ['item' => __('about.title')])])
         <div class="card-body">
-            <section class="card-custom-p mb-4">
-                <h2 class="section-title">{{ __('cms.main_details') }}</h2>
-                <p>{{ __('about.publish_hint') }}</p>
-                <div class="row g-3">
-                @foreach ([
-                    'is_published' => [0 => __('hero.draft'), 1 => __('hero.published')],
-                    'is_visible' => [0 => __('about.hidden'), 1 => __('about.visible')],
-                    'cta_destination' => ['' => __('hero.no_destination'), \App\Models\AboutCompany::PAGE_ROUTE => __('about.title')],
-                ] as $field => $options)
-                    @php($selected = old($field, $field === 'cta_destination' ? $about->$field : (int) $about->$field))
-                    <div class="col-12 col-md-6">
-                        <label for="{{ $field }}" class="label-custom">{{ __('about.fields.'.$field) }}</label>
-                        <select id="{{ $field }}" name="{{ $field }}" @class(['form-control-custom', 'is-invalid' => $errors->has($field)])>
-                            @foreach ($options as $value => $label)
-                                <option value="{{ $value }}" @selected((is_scalar($selected) || $selected === null) && (string) $selected === (string) $value)>{{ $label }}</option>
-                            @endforeach
-                        </select>
-                        @error($field)<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    </div>
-                @endforeach
-                @foreach (\App\Models\AboutCompany::IMAGES as $field)
-                    @include('backend.components.image-upload', ['field' => $field, 'label' => __('about.fields.'.$field), 'value' => $about->$field])
-                @endforeach
-                </div>
-            </section>
-
-            <div data-settings-tabs>
-                <div class="mb-3" data-tab-list aria-label="{{ __('about.languages') }}" hidden>
-                    @foreach (config('locales.supported') as $code => $language)
-                        <button class="cms-tab" type="button" id="about-tab-{{ $code }}" aria-controls="about-panel-{{ $code }}"
-                            lang="{{ $language['lang'] }}" dir="{{ $language['dir'] }}">{{ $language['label'] }}</button>
+            <div data-about-tabs>
+                <div class="about-editor-tabs mb-4" data-about-tab-list aria-label="{{ __('about.title') }}" hidden>
+                    @foreach (['banner', 'introduction', 'principles', 'why', 'statistics', 'collaboration', 'seo'] as $tab)
+                        <button class="cms-tab" type="button" id="about-tab-{{ $tab }}" aria-controls="about-panel-{{ $tab }}">
+                            {{ __('about.sections.'.$tab) }}
+                        </button>
                     @endforeach
                 </div>
-                @foreach (config('locales.supported') as $code => $language)
-                    <section id="about-panel-{{ $code }}" class="card-custom-p mb-3">
-                        <h2 class="section-title" lang="{{ $language['lang'] }}" dir="{{ $language['dir'] }}">{{ $language['label'] }}</h2>
-                        <div class="row g-3">
-                            @foreach (\App\Models\AboutCompany::FIELDS as $key => $limit)
-                                @include('backend.components.cms-field', [
-                                    'field' => $key.'_'.$code, 'label' => __('about.fields.'.$key), 'value' => $about->getAttribute($key.'_'.$code),
-                                    'type' => $limit > 255 ? 'textarea' : 'text', 'limit' => $limit,
-                                    'column' => $limit > 255 ? 'col-12' : 'col-12 col-md-6',
-                                    'lang' => $language['lang'], 'dir' => $language['dir'],
-                                ])
-                            @endforeach
-                        </div>
-                    </section>
-                @endforeach
+
+                <section id="about-panel-banner" data-about-panel>
+                    @include('backend.about.sections.banner')
+                </section>
+                <section id="about-panel-introduction" data-about-panel>
+                    @include('backend.about.sections.introduction')
+                </section>
+                <section id="about-panel-principles" data-about-panel>
+                    @include('backend.about.sections.mission-vision-values')
+                </section>
+                <section id="about-panel-why" data-about-panel>
+                    @include('backend.about.sections.why')
+                </section>
+                <section id="about-panel-statistics" data-about-panel>
+                    @include('backend.about.sections.statistics')
+                </section>
+                <section id="about-panel-collaboration" data-about-panel>
+                    @include('backend.about.sections.collaboration')
+                </section>
+                <section id="about-panel-seo" data-about-panel>
+                    @include('backend.about.sections.seo')
+                </section>
             </div>
         </div>
         <div class="card-footer"><button class="btn-admin-primary">{{ __('cms.save') }}</button></div>

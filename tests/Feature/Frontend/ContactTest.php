@@ -1,7 +1,9 @@
 <?php
 
 use App\Mail\InquiryReceived;
+use App\Models\BusinessArea;
 use App\Models\Inquiry;
+use App\Models\Service;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
@@ -28,7 +30,7 @@ function contactAdministrator(array $attributes = []): User
     return $user;
 }
 
-test('localized contact pages and homepage share managed contact copy and links', function ($locale, $dir) {
+test('localized contact pages keep the form while the homepage links to contact', function ($locale, $dir) {
     Setting::current()->update([
         'contact_heading_'.$locale => 'Heading '.$locale,
         'contact_intro_'.$locale => 'Introduction '.$locale,
@@ -41,15 +43,40 @@ test('localized contact pages and homepage share managed contact copy and links'
         'contact_map_verified' => true,
     ]);
 
-    foreach (['/'.$locale, '/'.$locale.'/contact'] as $path) {
-        $this->get($path)->assertOk()->assertSee('dir="'.$dir.'"', false)
-            ->assertSee('Heading '.$locale)->assertSee('Introduction '.$locale)->assertSee('Hours '.$locale)
-            ->assertSee('Shared address')->assertSee('tel:+12025550101')->assertSee('mailto:company@example.test')
-            ->assertSee('https://wa.me/12025550102')->assertSee('https://www.openstreetmap.org/node/123')
-            ->assertSee('/'.$locale.'/contact')->assertSee('name="_token"', false);
-    }
-    $this->get('/'.$locale.'/contact')->assertSee('/ps/contact')->assertSee('/en/contact')->assertSee('/fa/contact');
+    $this->get('/'.$locale)->assertOk()->assertSee('/'.$locale.'/contact')
+        ->assertSee('action="'.route('frontend.contact.email', ['locale' => $locale]).'"', false)
+        ->assertDontSee('class="contact-form"', false)->assertDontSee('Introduction '.$locale);
+
+    $this->get('/'.$locale.'/contact')->assertOk()->assertSee('dir="'.$dir.'"', false)
+        ->assertSee('Heading '.$locale)->assertSee('Introduction '.$locale)->assertDontSee('Hours '.$locale)
+        ->assertSee('Shared address')->assertSee('tel:+12025550101')->assertSee('mailto:company@example.test')
+        ->assertSee('https://wa.me/12025550102')->assertSee('https://www.openstreetmap.org/node/123')
+        ->assertSee('name="_token"', false)->assertSee('/ps/contact')->assertSee('/en/contact')->assertSee('/fa/contact')
+        ->assertDontSee('id="footer-contact"', false);
 })->with([['fa', 'rtl'], ['ps', 'rtl'], ['en', 'ltr']]);
+
+test('homepage updates use recent published homepage records and link to their details', function () {
+    BusinessArea::query()->create([
+        'title_en' => 'Existing business area', 'slug_en' => 'existing-business-area',
+        'show_on_homepage' => true, 'is_published' => true,
+    ])->forceFill(['updated_at' => now()->subDay()])->save();
+    Service::query()->create([
+        'title_en' => 'Newest company service', 'slug_en' => 'newest-company-service',
+        'show_on_homepage' => true, 'is_published' => true,
+    ]);
+    Service::query()->create([
+        'title_en' => 'Draft company service', 'slug_en' => 'draft-company-service', 'show_on_homepage' => true,
+    ]);
+    BusinessArea::query()->create([
+        'title_en' => 'Off-home business area', 'slug_en' => 'off-home-business-area', 'is_published' => true,
+    ]);
+
+    $this->get('/en')->assertOk()->assertSee('News and updates')->assertSee('class="home-updates__card"', false)
+        ->assertViewHas('updates', fn (array $updates) => array_column($updates, 'href') === [
+            route('frontend.services.show', ['locale' => 'en', 'slug' => 'newest-company-service']),
+            route('frontend.business-areas.show', ['locale' => 'en', 'slug' => 'existing-business-area']),
+        ]);
+});
 
 test('only administrator-confirmed map links from supported providers are displayed', function () {
     $settings = Setting::current();
@@ -79,7 +106,7 @@ test('a guest can submit an inquiry privately without email delivery enabled', f
     Mail::fake();
 
     $this->post('/ps/contact', contactSubmission(['return_to' => 'home', 'read_at' => now(), 'locale' => 'en']))
-        ->assertRedirect(route('frontend.home', ['locale' => 'ps']).'#contact')->assertSessionHas('inquiry_received');
+        ->assertRedirect(route('frontend.contact', ['locale' => 'ps']).'#contact')->assertSessionHas('inquiry_received');
 
     $inquiry = Inquiry::sole();
     expect($inquiry->locale)->toBe('ps')->and($inquiry->read_at)->toBeNull();
@@ -92,6 +119,7 @@ test('a guest can submit an inquiry privately without email delivery enabled', f
 test('invalid inputs honeypot and any attached files are rejected without flashing private data', function () {
     Mail::fake();
     $this->post('/en/contact', contactSubmission([
+        'return_to' => 'home',
         'email' => "user@example.test\r\nBcc: other@example.test",
         'phone' => 'invalid',
         'subject' => str_repeat('a', 161),
@@ -106,12 +134,51 @@ test('invalid inputs honeypot and any attached files are rejected without flashi
     Mail::assertNothingSent();
 });
 
+test('the footer accepts an email alone and saves an unread follow-up in the private inbox', function () {
+    Mail::fake();
+
+    $this->post('/fa/contact/email', ['email' => 'follow-up@example.test'])
+        ->assertRedirect(route('frontend.home', ['locale' => 'fa']).'#footer-contact')
+        ->assertSessionHas('footer_contact_received');
+
+    $inquiry = Inquiry::sole();
+    expect($inquiry->email)->toBe('follow-up@example.test')
+        ->and($inquiry->locale)->toBe('fa')
+        ->and($inquiry->name)->toBe('')
+        ->and($inquiry->subject)->toBe(__('footer.follow_up_subject', [], 'fa'))
+        ->and($inquiry->read_at)->toBeNull();
+    Mail::assertNothingSent();
+
+    $this->get('/fa')->assertSee(__('footer.cta_received', [], 'fa'))->assertDontSee($inquiry->email);
+    $this->get(route('backend.inquiries.show', $inquiry))->assertRedirect(route('login'));
+    Inquiry::create(contactSubmission() + ['locale' => 'en']);
+    $this->actingAs(contactAdministrator());
+    $this->get(route('backend.email-form.edit'))->assertOk()->assertHeader('Cache-Control', 'no-store, private')
+        ->assertSee($inquiry->email)->assertSee(route('backend.inquiries.show', $inquiry))
+        ->assertDontSee('visitor@example.test');
+    $this->get(route('backend.inquiries.show', $inquiry))->assertOk()->assertSee($inquiry->email);
+});
+
+test('the footer request rejects invalid email and spam in its own error bag', function () {
+    $this->post('/ps/contact/email', [
+        'email' => 'invalid-email',
+        'website' => 'bot',
+        'file' => UploadedFile::fake()->create('unexpected.txt'),
+    ])->assertRedirect(route('frontend.home', ['locale' => 'ps']).'#footer-contact')
+        ->assertSessionHasErrors(['email', 'website', 'attachments'], errorBag: 'footerContact')
+        ->assertSessionMissing('_old_input');
+
+    $this->assertDatabaseCount('inquiries', 0);
+});
+
 test('inquiry submissions are rate limited across locale URLs', function () {
     Mail::fake();
-    foreach (['en', 'ps', 'fa', 'en', 'fa'] as $locale) {
+    foreach (['en', 'ps', 'fa', 'en'] as $locale) {
         $this->post('/'.$locale.'/contact', contactSubmission())->assertRedirect();
     }
+    $this->post('/fa/contact/email', ['email' => 'follow-up@example.test'])->assertRedirect();
     $this->post('/ps/contact', contactSubmission())->assertTooManyRequests();
+    $this->post('/ps/contact/email', ['email' => 'follow-up@example.test'])->assertTooManyRequests();
     $this->assertDatabaseCount('inquiries', 5);
 });
 

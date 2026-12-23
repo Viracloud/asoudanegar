@@ -44,7 +44,51 @@ test('administrators manage footer settings and the footer menu through existing
         ->assertSessionHasErrors('destination');
     $this->post(route('backend.menus.items.store', $menu), $item)->assertRedirect()->assertSessionHasNoErrors();
     $this->post($menus, ['identifier' => 'duplicate'] + $payload)->assertSessionHasErrors('location');
-    $this->get('/en')->assertSee('Footer home')->assertSee(now()->year.' · Example rights');
+    $this->get('/en')->assertSee('Footer home')->assertSee(now()->year.' · Example rights')
+        ->assertDontSee('href="'.route('dashboard').'"', false);
+});
+
+test('the email form copy can be edited or reset independently in each language', function () {
+    $settings = route('backend.email-form.update');
+    $editor = route('backend.email-form.edit');
+    $headingKey = 'footer_follow_up_heading_fa';
+    $descriptionKey = 'footer_follow_up_description_fa';
+    $buttonKey = 'footer_follow_up_button_label_fa';
+    $heading = 'Follow-up <sample>';
+    $description = 'Description <sample>';
+    $button = 'Send <sample>';
+
+    $this->get($editor)->assertRedirect(route('login'));
+    $this->put($settings)->assertRedirect(route('login'));
+    $this->actingAs(User::factory()->create())->get($editor)->assertForbidden();
+    $this->put($settings)->assertForbidden();
+    $this->actingAs(User::factory()->create(['is_admin' => true]));
+    $this->get($editor)->assertOk()->assertHeader('Cache-Control', 'no-store, private')
+        ->assertSee('name="'.$headingKey.'"', false)->assertSee('name="'.$descriptionKey.'"', false)
+        ->assertSee('name="'.$buttonKey.'"', false);
+    $this->put($settings, [
+        $headingKey => str_repeat('A', 161),
+        $descriptionKey => str_repeat('A', 361),
+        $buttonKey => str_repeat('A', 49),
+    ])->assertSessionHasErrors([$headingKey, $descriptionKey, $buttonKey]);
+    $this->put($settings, [
+        $headingKey => $heading, $descriptionKey => $description, $buttonKey => $button,
+        'footer_follow_up_heading_ps' => 'Follow-up in Pashto', 'brand_preset' => 'navy',
+    ])->assertRedirect($editor)->assertSessionHasNoErrors();
+    expect(Setting::current()->brand_preset)->toBe('navy-gold');
+
+    $this->get('/fa')->assertSee($heading)->assertDontSee($heading, false)
+        ->assertSee($description)->assertDontSee($description, false)
+        ->assertSee($button)->assertDontSee($button, false);
+    $this->get('/ps')->assertSee('Follow-up in Pashto')->assertDontSee($heading);
+    $this->get('/en')->assertSee(__('footer.cta_title', [], 'en'))->assertDontSee($heading)
+        ->assertSee(__('footer.cta_hint', [], 'en'))->assertSee(__('footer.cta_submit', [], 'en'));
+
+    $this->put($settings, [$headingKey => '', $descriptionKey => '', $buttonKey => ''])
+        ->assertRedirect($editor)->assertSessionHasNoErrors();
+    $this->get('/fa')->assertSee(__('footer.cta_title', [], 'fa'))
+        ->assertSee(__('footer.cta_hint', [], 'fa'))->assertSee(__('footer.cta_submit', [], 'fa'));
+    $this->get('/ps')->assertSee('Follow-up in Pashto');
 });
 
 test('the footer localizes settings and filters unpublished content and unusable links', function (string $locale) {
@@ -54,7 +98,10 @@ test('the footer localizes settings and filters unpublished content and unusable
         "footer_contact_heading_$locale" => 'Contact sample',
         "description_$locale" => 'Company introduction',
         "address_$locale" => 'Company address',
+        'phone_primary' => '+1 202 555 0142',
         'email' => 'company@example.test',
+        'map_url' => 'https://www.google.com/maps?q=sample',
+        'contact_map_verified' => true,
         'linkedin_url' => 'https://example.test/company',
         'facebook_url' => 'javascript:alert(1)',
     ]);
@@ -78,17 +125,37 @@ test('the footer localizes settings and filters unpublished content and unusable
             $model::create($record);
         }
     }
+    foreach ([BusinessArea::class => 'area-extra', Service::class => 'service-extra'] as $model => $name) {
+        $record = ['is_published' => true, 'show_on_homepage' => false, 'display_order' => 1];
+        foreach (['fa', 'ps', 'en'] as $language) {
+            $record += ["title_$language" => "$name $language", "slug_$language" => "$name-$language",
+                "summary_$language" => 'Summary', "description_$language" => '<p>Description</p>'];
+        }
+        $model::create($record);
+    }
 
     $response = $this->get("/$locale/contact")->assertOk();
     $html = str($response->getContent())->after('<footer class="site-footer"')->before('</footer>')->toString();
     expect($html)->toContain('Quick &lt;sample&gt;', 'Business sample', 'Contact sample', 'Company introduction',
-        'Company address', 'mailto:company@example.test', 'https://example.test/company',
+        'Company address', 'tel:+12025550142', 'mailto:company@example.test', 'https://www.google.com/maps?q=sample',
         'https://example.test/legal', $item["label_$locale"], 'rel="noopener noreferrer"',
         "/$locale/business-areas/area-$locale", "/$locale/services/service-$locale")
-        ->not->toContain('draft-area', 'draft-service', 'example.test/disabled', 'javascript:', "/$locale/products");
+        ->not->toContain('draft-area', 'draft-service', 'area-extra', 'service-extra', 'example.test/disabled',
+            'javascript:', "/$locale/products");
+    $businessLinks = str($html)->after('<nav aria-labelledby="footer-business-heading">')->before('</nav>')->toString();
+    expect(substr_count($businessLinks, '<li>'))->toBe(4);
+
+    $company = str($html)->after('site-footer__company')->before('<nav')->toString();
+    expect($company)->toContain('site-footer__social', 'href="https://example.test/company" aria-label="LinkedIn"',
+        'role="img" aria-label="Facebook"', 'role="img" aria-label="Instagram"', 'role="img" aria-label="TikTok"', 'role="img" aria-label="X"');
+
+    $contact = str($html)->after('class="site-footer__contact"')->toString();
+    expect($contact)->toContain('site-footer__contact-icon', '<bdi dir="ltr">+1 202 555 0142</bdi>')
+        ->not->toContain('https://example.test/company');
 
     $menu->update(['is_active' => false]);
-    $this->get("/$locale/contact")->assertDontSee('footer-quick-heading', false);
+    $this->get("/$locale/contact")->assertDontSee('footer-quick-heading', false)
+        ->assertDontSee('id="footer-contact"', false);
     Setting::current()->update(array_fill_keys(Setting::FOOTER_VISIBILITY, false));
     $this->get("/$locale/contact")->assertDontSee('site-footer__grid', false)->assertSee(now()->year.' ·');
 })->with(['fa', 'ps', 'en']);

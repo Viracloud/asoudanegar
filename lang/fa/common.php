@@ -3,7 +3,7 @@
 return [
     'brand' => 'شرکت تجارتی آسوده نگار',
     'language' => 'زبان',
-    'apply' => 'اعمال',
+    'apply' => 'تغییر زبان',
     'email' => 'ایمیل',
     'password' => 'رمز عبور',
     'confirm_password' => 'تأیید رمز عبور',

@@ -1,0 +1,14 @@
+{
+    "You're logged in!": "You're logged in!",
+    "Unauthorized": "Unauthorized",
+    "Forbidden": "Forbidden",
+    "This action is unauthorized.": "This action is unauthorized.",
+    "Not Found": "Not Found",
+    "Page Expired": "Page Expired",
+    "Too Many Requests": "Too Many Requests",
+    "Server Error": "Server Error",
+    "Service Unavailable": "Service Unavailable",
+    "The given data was invalid.": "The given data was invalid.",
+    "(and :count more error)": "(and :count more error)",
+    "(and :count more errors)": "(and :count more errors)"
+}

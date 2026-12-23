@@ -52,7 +52,10 @@ test('only verified administrators can edit or preview About Company', function 
         ->assertRedirect(route('verification.notice'));
     $this->put('/admin/about')->assertRedirect(route('verification.notice'));
 
-    $this->actingAs(aboutAdmin())->get('/admin/about')->assertOk()->assertSee(route('backend.about.preview'));
+    $this->actingAs(aboutAdmin())->get('/admin/about')->assertOk()->assertSee(route('backend.about.preview'))
+        ->assertSee('name="overlay_destination"', false)
+        ->assertSee('name="overlay_heading_en"', false)
+        ->assertSee('name="overlay_link_label_en"', false);
 });
 
 test('the database enforces the seeded About Company singleton', function () {
@@ -107,13 +110,20 @@ test('published content and CTA are localized and disabling visibility withdraws
     Storage::fake('media');
     $image = aboutImage();
     $secondary = aboutImage('secondary.png');
+    AboutCompany::sole()->update(['about_tab_label_en' => 'Existing homepage tab']);
     $content = aboutContent($image, [
+        'overlay_destination' => 'frontend.contact',
+        'overlay_heading_fa' => 'Overlay fa', 'overlay_heading_ps' => 'Overlay ps', 'overlay_heading_en' => 'Overlay en',
+        'overlay_link_label_fa' => 'Contact fa', 'overlay_link_label_ps' => 'Contact ps', 'overlay_link_label_en' => 'Contact en',
         'secondary_image_id' => $secondary->id,
         'cta_destination' => AboutCompany::PAGE_ROUTE,
         'cta_label_en' => 'Read more', 'cta_label_fa' => 'بیشتر بخوانید', 'cta_label_ps' => 'نور ولولئ',
         'mission_en' => 'Company mission', 'description_en' => '<img src=x onerror=alert(1)>',
     ]);
     $this->actingAs(aboutAdmin())->put('/admin/about', $content)->assertRedirect('/admin/about')->assertSessionHasNoErrors();
+    expect(AboutCompany::sole()->about_tab_label_en)->toBe('Existing homepage tab');
+    $this->get('/en')->assertSee('Overlay en')->assertSee('Contact en')
+        ->assertSee('href="'.route('frontend.contact', ['locale' => 'en']).'"', false);
     foreach (['en' => 'Read more', 'fa' => 'بیشتر بخوانید', 'ps' => 'نور ولولئ'] as $locale => $label) {
         $url = route('frontend.about', ['locale' => $locale]);
         $this->get("/{$locale}")->assertOk()->assertSeeInOrder(['id="about"', 'href="'.$url.'"'], false)->assertSee($label);
@@ -123,7 +133,8 @@ test('published content and CTA are localized and disabling visibility withdraws
         $this->get("/{$locale}/about/images/{$image->id}")->assertOk();
     }
     $this->get('/en/about')->assertSee('Company mission')->assertSee('<img src=x onerror=alert(1)>')
-        ->assertDontSee('<img src=x onerror=alert(1)>', false)->assertSee("/en/about/images/{$secondary->id}");
+        ->assertDontSee('<img src=x onerror=alert(1)>', false)->assertDontSee("/en/about/images/{$secondary->id}");
+    $this->get("/en/about/images/{$secondary->id}")->assertNotFound();
     $this->get('/fa/about')->assertDontSee('about-principles', false);
     $this->get('/invalid/about')->assertNotFound();
 
@@ -132,6 +143,85 @@ test('published content and CTA are localized and disabling visibility withdraws
     $this->get('/en/about')->assertNotFound();
     $this->get("/en/about/images/{$image->id}")->assertNotFound();
     $this->get("/en/about/images/{$secondary->id}")->assertNotFound();
+});
+
+test('the standalone About page renders configured localized sections and approved repeaters', function () {
+    Storage::fake('media');
+    $primary = aboutImage('introduction.png');
+    $secondary = aboutImage('why.png');
+    $banner = aboutImage('banner.png');
+    $collaboration = aboutImage('collaboration.png');
+    $content = aboutContent($primary, [
+        'secondary_image_id' => $secondary->id,
+        'banner_image_id' => $banner->id,
+        'collaboration_image_id' => $collaboration->id,
+        'why_visible' => 1,
+        'about_statistics_visible' => 1,
+        'collaboration_visible' => 1,
+        'collaboration_primary_visible' => 1,
+        'collaboration_secondary_visible' => 1,
+        'collaboration_primary_destination' => 'frontend.contact',
+        'collaboration_secondary_destination' => 'frontend.services.index',
+        'seo_title_en' => 'Company profile SEO',
+        'seo_description_en' => 'A localized profile description.',
+        'primary_image_alt_en' => 'Pharmaceutical products in a distribution warehouse',
+    ]);
+
+    foreach (['fa', 'ps', 'en'] as $locale) {
+        $content['banner_title_'.$locale] = 'Banner title '.$locale;
+        $content['banner_subtitle_'.$locale] = 'Banner subtitle '.$locale;
+        $content['mission_title_'.$locale] = 'Purpose '.$locale;
+        $content['mission_'.$locale] = 'Approved purpose '.$locale;
+        $content['why_eyebrow_'.$locale] = 'Why eyebrow '.$locale;
+        $content['why_heading_'.$locale] = 'Why heading '.$locale;
+        $content['why_introduction_'.$locale] = 'Why introduction '.$locale;
+        $content['collaboration_heading_'.$locale] = 'Collaboration heading '.$locale;
+        $content['collaboration_description_'.$locale] = 'Collaboration description '.$locale;
+        $content['collaboration_primary_label_'.$locale] = 'Contact '.$locale;
+        $content['collaboration_secondary_label_'.$locale] = 'Services '.$locale;
+    }
+    $content['why_items'] = [[
+        'label_fa' => 'Approved advantage fa', 'label_ps' => 'Approved advantage ps', 'label_en' => 'Approved advantage en',
+        'visible' => 1,
+    ], [
+        'label_fa' => 'Hidden advantage fa', 'label_ps' => 'Hidden advantage ps', 'label_en' => 'Hidden advantage en',
+        'visible' => 0,
+    ]];
+    $content['about_statistics'] = [[
+        'value' => '12', 'prefix' => '+', 'suffix' => '',
+        'label_fa' => 'Approved statistic fa', 'label_ps' => 'Approved statistic ps', 'label_en' => 'Approved statistic en',
+        'icon' => 'globe', 'visible' => 1,
+    ], [
+        'value' => '999', 'prefix' => '', 'suffix' => '',
+        'label_fa' => 'Hidden statistic fa', 'label_ps' => 'Hidden statistic ps', 'label_en' => 'Hidden statistic en',
+        'icon' => 'box', 'visible' => 0,
+    ]];
+
+    $this->actingAs(aboutAdmin())->put('/admin/about', $content)->assertRedirect('/admin/about')->assertSessionHasNoErrors();
+
+    foreach (['fa', 'ps', 'en'] as $locale) {
+        $page = $this->get("/{$locale}/about")->assertOk()
+            ->assertSeeInOrder(['class="about-introduction"', 'class="about-principles"', 'class="about-why"', 'class="about-statistics"', 'class="about-collaboration"'], false)
+            ->assertSee('Banner title '.$locale)
+            ->assertSee('Banner subtitle '.$locale)
+            ->assertSee('Why heading '.$locale)
+            ->assertSee('Approved advantage '.$locale)
+            ->assertDontSee('Hidden advantage '.$locale)
+            ->assertSee('Approved statistic '.$locale)
+            ->assertDontSee('Hidden statistic '.$locale)
+            ->assertSee('Collaboration heading '.$locale)
+            ->assertSee('Contact '.$locale)
+            ->assertSee('Services '.$locale)
+            ->assertSee(route('frontend.contact', ['locale' => $locale]), false)
+            ->assertSee(route('frontend.services.index', ['locale' => $locale]), false);
+        if ($locale === 'en') {
+            $page->assertSee('name="description" content="A localized profile description."', false)
+                ->assertSee('alt="Pharmaceutical products in a distribution warehouse"', false);
+        }
+        $this->get("/{$locale}/about/images/{$banner->id}")->assertOk();
+        $this->get("/{$locale}/about/images/{$secondary->id}")->assertOk();
+        $this->get("/{$locale}/about/images/{$collaboration->id}")->assertOk();
+    }
 });
 
 test('a configured navigation destination is available only while About Company is public', function () {

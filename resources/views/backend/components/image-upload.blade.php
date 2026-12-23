@@ -36,5 +36,8 @@
             </div>
         @endforeach
     </div>
+    @if (! $multiple && $value && ($focalPointEditable ?? false))
+        <a class="d-inline-block mt-2" href="{{ route('backend.media.edit', $value) }}">{{ __('cms.edit_focal_point') }}</a>
+    @endif
     <button type="button" class="btn btn-sm btn-outline-secondary mt-2" data-clear-upload hidden>{{ __('cms.clear_upload') }}</button>
 </div>

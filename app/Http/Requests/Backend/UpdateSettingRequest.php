@@ -25,7 +25,10 @@ class UpdateSettingRequest extends ContentImageRequest
         $rules = [
             'brand_preset' => ['required', Rule::in(Setting::BRAND_PRESETS)],
             'email' => ['nullable', 'string', 'max:254', 'email:rfc'],
+            'brochure_upload' => ['nullable', 'file', 'extensions:pdf', 'mimes:pdf', 'mimetypes:application/pdf', 'max:10240'],
+            'remove_brochure' => ['sometimes', 'boolean'],
             'contact_map_verified' => ['sometimes', 'boolean'],
+            'whatsapp_floating_visible' => ['sometimes', 'boolean'],
             'inquiry_notifications' => ['sometimes', 'boolean'],
         ];
 
@@ -37,9 +40,18 @@ class UpdateSettingRequest extends ContentImageRequest
             $rules[$field] = ['sometimes', 'boolean'];
         }
 
+        foreach (Setting::COVER_VISIBILITY_FIELDS as $field) {
+            $rules[$field] = ['sometimes', 'boolean'];
+        }
+
         foreach (Setting::PHONE_FIELDS as $field) {
             $rules[$field] = ['nullable', 'string', 'max:32', 'regex:/\A\+?[0-9][0-9 ()-]{4,30}[0-9]\z/'];
         }
+        $rules['whatsapp'] = ['nullable', 'string', 'max:32', function ($attribute, $value, $fail): void {
+            if (! is_string($value) || Setting::whatsappUrl($value) === null) {
+                $fail(__('validation.regex', ['attribute' => __('cms.attributes.whatsapp')]));
+            }
+        }];
         foreach (Setting::URL_FIELDS as $field) {
             $rules[$field] = ['nullable', 'string', 'max:2048', 'url:http,https'];
         }
@@ -51,7 +63,7 @@ class UpdateSettingRequest extends ContentImageRequest
         $rules['map_url'][] = 'required_if:contact_map_verified,1,true';
         $rules['email'][] = 'required_if:inquiry_notifications,1,true';
 
-        foreach (Setting::LOCALIZED_FIELDS + Setting::CONTACT_FIELDS + Setting::FOOTER_FIELDS as $field => $limit) {
+        foreach (Setting::LOCALIZED_FIELDS + Setting::CONTACT_FIELDS + Setting::PRODUCT_PAGE_FIELDS + Setting::FOOTER_FIELDS as $field => $limit) {
             $keys = array_map(fn ($locale) => "{$field}_{$locale}", array_keys(config('locales.supported')));
             foreach ($keys as $key) {
                 $others = implode(',', array_diff($keys, [$key]));

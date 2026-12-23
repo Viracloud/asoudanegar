@@ -8,7 +8,7 @@
     </div>
     <p>{{ __('about.preview_hint') }}</p>
     <div class="row g-3 mb-4">
-        @foreach ([$about->primaryImage, $about->secondaryImage] as $image)
+        @foreach ([$about->bannerImage, $about->primaryImage, $about->secondaryImage, $about->collaborationImage] as $image)
             @if ($image)
                 <div class="col-12 col-md-6">
                     <img class="img-fluid rounded" src="{{ route('backend.media.preview', $image) }}" alt="{{ $image->alt() }}"
@@ -28,4 +28,25 @@
     @else
         <p>{{ __('about.empty') }}</p>
     @endif
+
+    @foreach (['why_items' => __('about.fields.why_items'), 'about_statistics' => __('about.fields.about_statistics')] as $field => $label)
+        @if ($about->$field)
+            <section class="card card-body mt-3">
+                <h2 class="h5">{{ $label }}</h2>
+                <ul class="mb-0">
+                    @foreach ($about->$field as $item)
+                        <li>
+                            @if ($field === 'about_statistics')
+                                {{ ($item['prefix'] ?? '').($item['value'] ?? '').($item['suffix'] ?? '') }} —
+                                {{ $item['label_'.app()->getLocale()] ?? '' }}
+                            @else
+                                {{ $item['label_'.app()->getLocale()] ?? '' }}
+                            @endif
+                            @unless ($item['visible'] ?? true)<span>({{ __('about.hidden') }})</span>@endunless
+                        </li>
+                    @endforeach
+                </ul>
+            </section>
+        @endif
+    @endforeach
 @endsection

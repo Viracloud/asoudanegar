@@ -35,8 +35,9 @@
             </section>
             <section class="card-custom-p mb-4">
                 <h2 class="section-title">{{ __('hero.images') }}</h2>
+                <p class="text-muted">{{ __('hero.images_hint') }}</p>
                 <div class="row g-3">
-                    @foreach (['desktop_image_id' => 'cms-picker-preview--desktop', 'mobile_image_id' => 'cms-picker-preview--mobile'] as $imageField => $previewClass)
+                    @foreach (['desktop_image_id' => 'cms-picker-preview--desktop', 'mobile_image_id' => 'cms-picker-preview--mobile', 'english_image_id' => 'cms-picker-preview--desktop'] as $imageField => $previewClass)
                         @include('backend.components.image-upload', [
                             'field' => $imageField, 'label' => __('hero.fields.'.$imageField), 'value' => $slide->$imageField, 'previewClass' => $previewClass,
                         ])
@@ -47,6 +48,14 @@
             <section class="card-custom-p mb-4">
                 <h2 class="section-title">{{ __('hero.content') }}</h2>
                 <p class="text-muted">{{ __('hero.editor_hint') }}</p>
+                <div class="row g-3 mb-3">
+                    @foreach (\App\Models\HeroSlide::VISIBILITY_FIELDS as $field)
+                        @include('backend.slides.select', [
+                            'field' => $field, 'value' => (int) $slide->$field,
+                            'options' => [1 => __('hero.visible'), 0 => __('hero.hidden')],
+                        ])
+                    @endforeach
+                </div>
                 @include('backend.components.localized-content-fields', [
                     'prefix' => 'slide-content',
                     'record' => $slide,

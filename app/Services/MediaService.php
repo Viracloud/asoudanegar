@@ -176,6 +176,9 @@ class MediaService
             if (Setting::query()->whereAny(Setting::BRAND_MEDIA_FIELDS, $locked->id)->exists()) {
                 throw ValidationException::withMessages(['media' => __('cms.referenced_image')]);
             }
+            if (Setting::query()->whereAny(Setting::BUSINESS_AREAS_MEDIA_FIELDS, $locked->id)->exists()) {
+                throw ValidationException::withMessages(['media' => __('business-areas.referenced_image')]);
+            }
             if (HeroSlide::query()->referencesImage($locked->id)->exists()) {
                 throw ValidationException::withMessages(['media' => __('hero.referenced_image')]);
             }

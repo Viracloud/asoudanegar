@@ -1,12 +1,85 @@
+import './about-tabs.js';
+import './activities-slider.js';
+
+const backToTop = document.querySelector('.back-to-top');
+
+if (backToTop) {
+    let scrollFrame = null;
+
+    function updateBackToTop() {
+        const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollRange > 0 ? Math.min(100, Math.max(0, window.scrollY / scrollRange * 100)) : 0;
+        const visible = window.scrollY > 0;
+        backToTop.hidden = !visible;
+        backToTop.setAttribute('aria-hidden', String(!visible));
+        backToTop.tabIndex = visible ? 0 : -1;
+        backToTop.classList.toggle('is-visible', visible);
+        backToTop.querySelector('.back-to-top__progress')?.style.setProperty('stroke-dashoffset', String(125.664 * (1 - progress / 100)));
+        backToTop.setAttribute('aria-label', `${backToTop.dataset.label}, ${Math.round(progress)}%`);
+        scrollFrame = null;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (scrollFrame === null) scrollFrame = window.requestAnimationFrame(updateBackToTop);
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+        if (scrollFrame === null) scrollFrame = window.requestAnimationFrame(updateBackToTop);
+    }, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+
+    updateBackToTop();
+}
+
 const header = document.querySelector('.site-header');
 const nav = header?.querySelector('.site-navigation');
+
+if (header) {
+    const topbar = header.querySelector('.site-topbar');
+    const anchors = [...header.querySelectorAll('[data-nav-anchor]')];
+    const pageLinks = header.querySelectorAll('[data-current-page]');
+
+    function syncCurrentLink() {
+        const fragment = location.hash.slice(1);
+        const hasCurrentAnchor = anchors.some(link => link.dataset.navAnchor === fragment);
+
+        for (const link of anchors) {
+            if (link.dataset.navAnchor === fragment) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        }
+
+        for (const link of pageLinks) {
+            if (hasCurrentAnchor) link.removeAttribute('aria-current');
+            else link.setAttribute('aria-current', 'page');
+        }
+    }
+
+    syncCurrentLink();
+    window.addEventListener('hashchange', syncCurrentLink);
+
+    function syncHeaderHeight() {
+        const topbarHeight = topbar.getBoundingClientRect().height;
+        const headerHeight = header.getBoundingClientRect().height;
+        header.style.setProperty('--site-topbar-height', `${topbarHeight}px`);
+        document.documentElement.style.setProperty('--site-header-height', `${headerHeight - topbarHeight}px`);
+    }
+
+    syncHeaderHeight();
+    header.classList.add('site-header--interactive');
+
+    const headerObserver = new ResizeObserver(syncHeaderHeight);
+    headerObserver.observe(header);
+    headerObserver.observe(topbar);
+
+}
 
 if (nav) {
     const breakpoint = window.matchMedia('(min-width: 64rem)');
     const toggle = header.querySelector('[data-nav-toggle]');
     const disclosures = [...nav.querySelectorAll('[data-nav-disclosure]')];
-    const anchors = [...nav.querySelectorAll('[data-nav-anchor]')];
-    const pageLinks = nav.querySelectorAll('[data-current-page]');
     let openDisclosure = null;
 
     function setDisclosure(button, expanded) {
@@ -43,21 +116,6 @@ if (nav) {
         if (!expanded) closeDisclosure();
     }
 
-    function syncCurrentLink() {
-        const fragment = location.hash.slice(1);
-        const hasCurrentAnchor = anchors.some(link => link.dataset.navAnchor === fragment);
-
-        for (const link of anchors) {
-            if (link.dataset.navAnchor === fragment) link.setAttribute('aria-current', 'location');
-            else link.removeAttribute('aria-current');
-        }
-
-        for (const link of pageLinks) {
-            if (hasCurrentAnchor) link.removeAttribute('aria-current');
-            else link.setAttribute('aria-current', 'page');
-        }
-    }
-
     for (const button of disclosures) {
         setDisclosure(button, false);
         button.hidden = false;
@@ -69,10 +127,8 @@ if (nav) {
         });
     }
 
-    header.classList.add('site-header--interactive');
     toggle.hidden = false;
     setMobileMenu(false);
-    syncCurrentLink();
 
     toggle.addEventListener('click', () => {
         setMobileMenu(toggle.getAttribute('aria-expanded') !== 'true');
@@ -119,7 +175,7 @@ if (nav) {
         event.preventDefault();
     });
 
-    nav.addEventListener('click', event => {
+    header.addEventListener('click', event => {
         const link = event.target.closest('[data-nav-anchor]');
         if (!link || link.target || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
@@ -135,10 +191,5 @@ if (nav) {
         else closeDisclosure();
     });
 
-    window.addEventListener('hashchange', syncCurrentLink);
     window.addEventListener('resize', alignSubmenu);
-
-    new ResizeObserver(() => {
-        document.documentElement.style.setProperty('--site-header-height', header.offsetHeight + 'px');
-    }).observe(header);
 }

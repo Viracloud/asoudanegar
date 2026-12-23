@@ -1,0 +1,14 @@
+{
+    "You're logged in!": "تاسو خپل حساب ته ننوتلي یاست.",
+    "Unauthorized": "حساب ته ننوتل اړین دي",
+    "Forbidden": "لاسرسی اجازه نه لري",
+    "This action is unauthorized.": "تاسو د دې کار اجازه نه لرئ.",
+    "Not Found": "پاڼه ونه موندل شوه",
+    "Page Expired": "د پاڼې مهلت پای ته ورسېد",
+    "Too Many Requests": "د غوښتنو شمېر له ټاکلي حده واوښت",
+    "Server Error": "د سرور تېروتنه",
+    "Service Unavailable": "خدمت د لاسرسي وړ نه دی",
+    "The given data was invalid.": "ورکړل شوي معلومات سم نه دي.",
+    "(and :count more error)": "(او :count بله تېروتنه)",
+    "(and :count more errors)": "(او :count نورې تېروتنې)"
+}

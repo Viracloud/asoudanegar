@@ -5,6 +5,7 @@ use App\Models\User;
 test('guests must sign in before accessing the admin endpoint', function () {
     $this->get('/admin')->assertRedirect(route('login'));
     expect(session('url.intended'))->toBe(route('backend.dashboard'));
+    $this->get(route('profile.edit'))->assertRedirect(route('login'));
 });
 
 test('ordinary users cannot access the admin endpoint', function () {
@@ -54,6 +55,7 @@ test('administrators cannot delete their account through a direct profile reques
 
     $this->actingAs($admin)->get(route('profile.edit'))
         ->assertOk()
+        ->assertViewIs($verified ? 'backend.profile.edit' : 'profile.edit')
         ->assertDontSee('حذف حساب')
         ->assertDontSee('name="_method" value="DELETE"', false);
 
@@ -115,9 +117,45 @@ test('the integrated dashboard renders the authenticated identity and functional
         ->assertDontSee('Total Revenue')
         ->assertDontSee('admin_panel_html');
 
-    $this->get(route('profile.edit'))->assertOk();
+    $this->get(route('profile.edit'))->assertOk()
+        ->assertViewIs('backend.profile.edit')
+        ->assertSee(asset('assets/backend/css/bootstrap.min.css'))
+        ->assertSee(asset('assets/backend/js/admin.js'))
+        ->assertSee('aria-current="page"', false)
+        ->assertSee('action="'.route('profile.update').'"', false)
+        ->assertSee('action="'.route('password.update').'"', false)
+        ->assertSee('value="'.$admin->email.'" disabled', false);
     $this->post(route('logout'))->assertRedirect('/');
     $this->get(route('backend.dashboard'))->assertRedirect(route('login'));
+});
+
+test('administrator password feedback renders in the admin profile', function () {
+    $admin = User::factory()->create();
+    $admin->forceFill(['is_admin' => true])->save();
+    $this->actingAs($admin)->from(route('profile.edit'));
+    $sessionCookie = config('session.cookie');
+
+    $response = $this->put(route('password.update'), [
+        'current_password' => 'incorrect-password',
+        'password' => 'new-password',
+        'password_confirmation' => 'new-password',
+    ])->assertRedirect(route('profile.edit'))->assertSessionHasErrorsIn('updatePassword', 'current_password');
+
+    $this->withUnencryptedCookie($sessionCookie, $response->getCookie($sessionCookie, false)->getValue())
+        ->get(route('profile.edit'))->assertOk()
+        ->assertSee('id="current_password-error"', false)
+        ->assertDontSee('incorrect-password');
+
+    $this->put(route('password.update'), [
+        'current_password' => 'password',
+        'password' => 'new-password',
+        'password_confirmation' => 'new-password',
+    ])->assertRedirect(route('profile.edit'))->assertSessionHasNoErrors()->assertSessionHas('status', 'password-updated');
+
+    $this->get(route('profile.edit'))->assertOk()
+        ->assertSee(__('common.saved'))
+        ->assertDontSee('password-updated');
+    expect(\Illuminate\Support\Facades\Hash::check('new-password', $admin->fresh()->password))->toBeTrue();
 });
 
 test('the public login renders the company identity and no registration link', function () {

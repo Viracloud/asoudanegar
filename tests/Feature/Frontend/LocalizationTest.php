@@ -49,7 +49,7 @@ test('a verified administrator can change backend language without overriding th
         ->assertSee('<html lang="ps-AF" dir="rtl">', false)->assertSee('ډشبورډ');
     $this->get(route('profile.edit'))->assertOk()->assertSee('<html lang="ps-AF" dir="rtl">', false);
     $this->get('/en')->assertOk()->assertSee('<html lang="en" dir="ltr">', false);
-    $this->get('/')->assertRedirect('/fa');
+    $this->get('/')->assertRedirect('/en');
     $this->get(route('backend.dashboard'))->assertOk()->assertSee('<html lang="ps-AF" dir="rtl">', false);
 });
 

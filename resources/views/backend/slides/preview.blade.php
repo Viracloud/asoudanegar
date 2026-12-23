@@ -15,17 +15,24 @@
             <p>{{ __('hero.fields.sort_order') }}: {{ $slide->sort_order }}</p>
             <p>{{ $slide->publication_slot ? __('hero.published') : __('hero.draft') }}</p>
             <div class="row g-3 mb-4">
-                @foreach ([$slide->desktopImage, $slide->mobileImage] as $image)
+                @foreach (['desktop_image_id' => $slide->desktopImage, 'mobile_image_id' => $slide->mobileImage, 'english_image_id' => $slide->englishImage] as $field => $image)
                     @if ($image)
-                        <div class="col-12 col-md-6"><img class="img-fluid" src="{{ route('backend.media.preview', $image) }}" alt="{{ $image->alt() ?? '' }}"></div>
+                        <div class="col-12 col-md-6">
+                            <p class="mb-1">{{ __('hero.fields.'.$field) }}</p>
+                            <img class="img-fluid" src="{{ route('backend.media.preview', $image) }}" alt="{{ $image->alt() ?? '' }}">
+                        </div>
                     @endif
                 @endforeach
             </div>
             @foreach (config('locales.supported') as $code => $language)
                 <section class="card-custom-p mb-3" lang="{{ $language['lang'] }}" dir="{{ $language['dir'] }}">
                     <h2 class="h5">{{ $slide->localized('headline', $code) ?? $language['label'] }}</h2>
-                    <h3 class="h6">{{ $slide->localized('subtitle', $code) }}</h3>
-                    <div>{!! app(\App\Services\RichTextSanitizer::class)->sanitize($slide->getAttribute('description_'.$code)) !!}</div>
+                    @if ($slide->subtitle_visible && filled($slide->localized('subtitle', $code)))
+                        <h3 class="h6">{{ $slide->localized('subtitle', $code) }}</h3>
+                    @endif
+                    @if ($slide->description_visible)
+                        <div>{!! app(\App\Services\RichTextSanitizer::class)->sanitize($slide->getAttribute('description_'.$code)) !!}</div>
+                    @endif
                 </section>
             @endforeach
         </div>

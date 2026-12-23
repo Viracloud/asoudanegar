@@ -3,6 +3,7 @@
 return [
     'referenced_image' => 'This image is used by a service. Remove the reference before deleting it.',
     'title' => 'Services',
+    'overview' => 'Service overview',
     'service_title' => 'Title',
     'summary' => 'Summary',
     'description' => 'Description',
@@ -22,6 +23,7 @@ return [
     'section' => 'Section content',
     'services_heading' => 'Section heading',
     'services_intro' => 'Section introduction',
+    'services_intro_visible' => 'Show cover subtitle',
     'publish_hint' => 'Publication requires all translations, a unique slug per language and an image.',
     'delete_hint' => 'Permanently delete this service? Its image stays in the media library.',
     'saved' => 'Service changes saved.',

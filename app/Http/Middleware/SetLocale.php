@@ -19,7 +19,7 @@ class SetLocale
             $preference = $request->session()->get('backend_locale');
             $locale = is_string($preference) && isset($supported[$preference])
                 ? $preference
-                : config('locales.default');
+                : config('locales.backend_default');
         }
 
         app()->setLocale($locale);

@@ -39,6 +39,21 @@
     box-shadow: none;
 }
 
+.quality-section-settings > summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.quality-section-settings .admin-form {
+    border: 0;
+    box-shadow: none;
+}
+
+.quality-editor__translations [data-settings-tabs] > .card-custom-p {
+    padding: 0;
+    border: 0;
+}
+
 .cms-picker-preview {
     width: 6rem;
     height: 4rem;
@@ -86,3 +101,8 @@
 [data-rich-text] + .tox.tox-tinymce.is-invalid {
     border-color: #dc3545;
 }
+/* About editor section tabs and repeatable content */
+.about-editor-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+.about-editor-tabs[hidden] { display: none; }
+.about-repeater__item { min-width: 0; }
+.about-repeater__item legend { float: none; width: auto; }

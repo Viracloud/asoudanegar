@@ -25,6 +25,10 @@ class PublicNavigation
 
     public function resolve(string $type, string $destination, string $locale, bool $validateOnly = false): ?string
     {
+        if ($type === 'anchor' && $destination === 'contact') {
+            return route('frontend.contact', ['locale' => $locale]).'#contact';
+        }
+
         return match ($type) {
             'route' => match ($destination) {
                 self::HOME_ROUTE => $this->home($locale),

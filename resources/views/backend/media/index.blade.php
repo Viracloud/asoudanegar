@@ -17,7 +17,7 @@
     </details>
     <form method="GET" action="{{ route('backend.media.index') }}" role="search" class="card-custom-p mb-4">
         <h2 class="section-title">{{ __('cms.search') }}</h2>
-        <label class="label-custom" for="media-search">{{ __('cms.search_name') }}</label>
+        <label class="label-custom" for="media-search">{{ __('cms.search') }}</label>
         <div class="d-flex flex-wrap gap-2">
             <input class="form-control-custom cms-search" type="search" id="media-search" name="q" maxlength="120" value="{{ $search }}">
             <button class="btn btn-outline-primary" type="submit">{{ __('cms.search') }}</button>

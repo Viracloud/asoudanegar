@@ -192,7 +192,8 @@ test('localized catalog search filters before pagination and preserves category 
         ->assertDontSee('Filter match 13')->assertSee('search=Filter&amp;category=category-en&amp;page=2', false);
     $this->get($url.'&page=2')->assertOk()->assertSee('Filter match 13')->assertDontSee('Filter match 14')
         ->assertDontSee('Filter match 15');
-    $this->get('/fa/products?search=Filter')->assertDontSee('Catalog record fa');
+    $this->get('/fa/products?search=Filter')->assertOk()->assertSee('Catalog record fa');
+    $this->get('/en/products?search%5B%5D=Filter&category%5B%5D=category-en')->assertOk();
     $this->get('/en/products?category=unknown')->assertSee('No products found.');
     $this->get('/en/products?search=%25')->assertSee('No products found.');
 });

@@ -2,7 +2,11 @@
 
 return [
     'home' => 'Home',
+    'breadcrumb' => 'Breadcrumb',
     'skip_to_content' => 'Skip to main content',
+    'back_to_top' => 'Back to top',
+    'read_more' => 'Read More',
+    'show_less' => 'Show Less',
     'sector' => 'Pharmaceuticals and international trade',
     'activities' => 'Business activities',
     'contact' => 'Contact',
